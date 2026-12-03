@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en-GB" data-type="service" data-radius="soft" data-accent="livery" data-pair="onest" data-hero="dusk" data-tone="livery">
+<html lang="en-GB" data-type="service" data-radius="soft" data-accent="livery" data-pair="onest" data-hero="dusk" data-tone="livery" data-tex="trexon">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var d=document.documentElement;try{var s=JSON.parse(localStorage.getItem('ws-playground-v4')||'{}');['accent','pair','hero','tone'].forEach(function(k){if(s[k])d.setAttribute('data-'+k,s[k]);});}catch(e){}var q=new URLSearchParams(location.search);['accent','pair','hero','tone'].forEach(function(k){if(q.get(k))d.setAttribute('data-'+k,q.get(k));});})();</script>
+<script>(function(){var d=document.documentElement;try{var s=JSON.parse(localStorage.getItem('ws-playground-v5')||'{}');['accent','pair','hero','tone','tex'].forEach(function(k){if(s[k])d.setAttribute('data-'+k,s[k]);});}catch(e){}var q=new URLSearchParams(location.search);['accent','pair','hero','tone','tex'].forEach(function(k){if(q.get(k))d.setAttribute('data-'+k,q.get(k));});})();</script>
 <title>Wallace School of Transport: HGV and LGV driver training (concept)</title>
 <meta name="description" content="HGV, LGV, Driver CPC, forklift, HIAB and ADR training from Wallace School of Transport. Our own lorries and instructors at seven centres across London and the South East since 1963.">
 <meta name="page-type" content="service">
@@ -87,13 +87,13 @@ em.hl{font-style:normal;color:var(--blue)}
 .link:hover svg{transform:translateX(3px)}
 
 /* Wordmark (client's own name and colours) */
-.mark{display:inline-flex;flex-direction:column;justify-content:center;line-height:1;text-decoration:none;min-height:44px}
-.mark b{font:700 23px/1 "Onest",system-ui,sans-serif;color:var(--red);letter-spacing:-.03em}
-.mark span{font:500 11px/1.1 "Onest",system-ui,sans-serif;color:#2463d6;margin-top:2px;letter-spacing:.01em}
+.mark{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;background:#fff;border-radius:var(--r);padding:6px 12px;transition:transform .3s var(--ease)}
+.mark:hover{transform:translateY(-1px)}
+.mark img{height:32px;width:auto;display:block}
 
 /* Header: a white bar */
 .top{position:fixed;left:0;right:0;top:12px;transition:top .35s var(--ease);z-index:50;pointer-events:none}
-.bar{pointer-events:auto;display:flex;align-items:center;gap:8px;max-width:1000px;margin:0 auto;background:#fff;border-radius:6px;padding:6px 6px 6px 18px;box-shadow:0 10px 30px -14px rgba(10,19,48,.35)}
+.bar{pointer-events:auto;display:flex;align-items:center;gap:8px;max-width:1000px;margin:0 auto;background:#fff;border-radius:6px;padding:6px 6px 6px 6px;box-shadow:0 10px 30px -14px rgba(10,19,48,.35)}
 .bar nav{display:flex;margin-left:auto}
 .bar nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;font-size:14.5px;text-decoration:none;color:var(--ink);border-radius:var(--r);transition:background-color .2s}
 .bar nav a:hover{background:var(--paper)}
@@ -107,7 +107,6 @@ em.hl{font-style:normal;color:var(--blue)}
 .top.over .bar{background:transparent;box-shadow:none;max-width:calc(var(--wrap) + 2*var(--gut));padding-left:var(--gut);padding-right:var(--gut);border-bottom:1px solid rgba(255,255,255,.16);border-radius:0}
 .top.over .bar nav a,.top.over .bar .tel{color:#fff}
 .top.over .bar nav a:hover{background:rgba(255,255,255,.1)}
-.top.over .mark span{color:rgba(255,255,255,.8)}
 .top.over .bar .btn .lb{background:#fff;color:var(--ink)}
 .top.over .bar .btn .ar{background:var(--red)}
 .top .bar{transition:background-color .35s,box-shadow .35s,max-width .45s var(--ease),border-color .35s}
@@ -116,7 +115,6 @@ em.hl{font-style:normal;color:var(--blue)}
 .sheet{position:fixed;inset:0;z-index:60;background:var(--night);color:#fff;padding:18px var(--gut) 28px;display:flex;flex-direction:column;transform:translateY(-100%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
 .sheet.open{transform:none;visibility:visible;transition:transform .45s var(--ease)}
 .sheet .row{display:flex;justify-content:space-between;align-items:center}
-.sheet .row .mark b{color:#fff}.sheet .row .mark span{color:var(--muted-night)}
 .sheet .menu-btn{display:grid;background:var(--night-3)}
 .sheet nav{display:flex;flex-direction:column;margin-top:28px}
 .sheet nav a{font-size:2rem;letter-spacing:-.03em;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line-night)}
@@ -161,6 +159,18 @@ html[data-hero="scania"] .frame>[data-k="scania"],html[data-hero="dusk"] .frame>
 .hero .facts b{color:#fff;font-weight:500}
 .hero .facts a{text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
 .hero .facts a:hover b{text-decoration:underline;text-underline-offset:4px}
+
+/* Hero texture (after the Trexon reference): blue light glows, fine diagonal light streaks,
+   two hairline rings and film grain over the duotone photo */
+.tex{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+html[data-tex="none"] .tex{display:none}
+.tex .glow{position:absolute;inset:-10%;background:radial-gradient(38% 46% at 72% 42%,rgba(58,130,255,.55),rgba(58,130,255,0) 70%),radial-gradient(30% 36% at 22% 70%,rgba(36,99,214,.38),rgba(36,99,214,0) 70%);mix-blend-mode:screen;animation:drift 18s ease-in-out infinite alternate}
+.tex .streaks{position:absolute;inset:-20%;background:repeating-linear-gradient(118deg,rgba(170,205,255,0) 0 22px,rgba(170,205,255,.16) 22px 23px,rgba(170,205,255,0) 23px 41px,rgba(170,205,255,.08) 41px 42px);-webkit-mask:radial-gradient(42% 52% at 70% 42%,#000 0%,rgba(0,0,0,.35) 55%,transparent 80%);mask:radial-gradient(42% 52% at 70% 42%,#000 0%,rgba(0,0,0,.35) 55%,transparent 80%);mix-blend-mode:screen}
+.tex .ring{position:absolute;border:1px solid rgba(255,255,255,.14);border-radius:50%}
+.tex .ring.a{width:78vmax;height:78vmax;left:38%;top:-30vmax}
+.tex .ring.b{width:62vmax;height:62vmax;left:-14vmax;top:12%}
+.tex .grain{position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes drift{from{transform:translate3d(-2%,0,0)}to{transform:translate3d(3%,-2%,0)}}
 [data-enter] .in>*,[data-enter] .facts{animation:rise 1s var(--ease) both}
 [data-enter] .in>*:nth-child(2){animation-delay:.15s}
 [data-enter] .facts{animation-delay:.3s}
@@ -310,7 +320,6 @@ html[data-hero="scania"] .frame>[data-k="scania"],html[data-hero="dusk"] .frame>
 /* Footer */
 .foot{background:var(--night);color:var(--muted-night);padding:72px 0 0;font-size:15px;overflow:hidden}
 .foot-grid{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2fr));gap:32px}
-.foot .mark b{color:#fff}.foot .mark span{color:var(--muted-night)}
 .foot p{margin-top:16px;max-width:34ch}
 .foot h3{font-size:14px;font-weight:500;color:#fff;letter-spacing:0;margin-bottom:8px}
 .foot ul{list-style:none;margin:0;padding:0}
@@ -395,6 +404,7 @@ html[data-hero="scania"] .frame>[data-k="scania"],html[data-hero="dusk"] .frame>
   .pg{bottom:126px}
 }
 @media (prefers-reduced-motion:reduce){
+  .tex .glow{animation:none}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
@@ -407,7 +417,7 @@ html[data-hero="scania"] .frame>[data-k="scania"],html[data-hero="dusk"] .frame>
 
 <header class="top" id="top">
   <div class="bar">
-    <a class="mark" href="#main" aria-label="Wallace School of Transport, home"><b>Wallace</b><span>School of Transport</span></a>
+    <a class="mark" href="#main" aria-label="Wallace School of Transport, home"><img src="https://www.wallaceschool.co.uk/assets/images/logo.png" alt="" width="196" height="49" referrerpolicy="no-referrer"></a>
     <nav aria-label="Main">
       <a href="#courses">Courses</a>
       <a href="#steps">How it works</a>
@@ -422,7 +432,7 @@ html[data-hero="scania"] .frame>[data-k="scania"],html[data-hero="dusk"] .frame>
 
 <div class="sheet" id="sheet" aria-label="Menu">
   <div class="row">
-    <a class="mark" href="#main"><b>Wallace</b><span>School of Transport</span></a>
+    <a class="mark" href="#main"><img src="https://www.wallaceschool.co.uk/assets/images/logo.png" alt="Wallace School of Transport" width="196" height="49" referrerpolicy="no-referrer"></a>
     <button class="menu-btn" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <nav aria-label="Menu">
@@ -456,6 +466,7 @@ html[data-hero="scania"] .frame>[data-k="scania"],html[data-hero="dusk"] .frame>
       <img data-k="scania" src="https://images.unsplash.com/photo-1643521935147-d4dca67b99da?auto=format&fit=crop&w=2400&q=72" alt="A blue tractor unit on an open road" loading="lazy">
       <img data-k="daf" src="img/daf-training-vehicle.svg" alt="A Wallace DAF training lorry with a trainee waving from the cab" loading="lazy">
       <img data-k="road" src="https://images.unsplash.com/photo-1695222833131-54ee679ae8e5?auto=format&fit=crop&w=2400&q=72" alt="An articulated lorry on an open road at sunrise" loading="lazy">
+      <div class="tex" aria-hidden="true"><span class="glow"></span><span class="streaks"></span><span class="ring a"></span><span class="ring b"></span><span class="grain"></span></div>
       <span class="guide v l" aria-hidden="true"></span><span class="guide v c" aria-hidden="true"></span><span class="guide v r" aria-hidden="true"></span>
       <div class="wrap in">
         <h1 id="hero-title">HGV and LGV driver training in London<span class="r">.</span></h1>
@@ -736,7 +747,7 @@ html[data-hero="scania"] .frame>[data-k="scania"],html[data-hero="dusk"] .frame>
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div><a class="mark" href="#main"><b>Wallace</b><span>School of Transport</span></a><p>HGV, LGV, CPC and plant training across London and the South East since 1963.</p></div>
+      <div><a class="mark" href="#main"><img src="https://www.wallaceschool.co.uk/assets/images/logo.png" alt="Wallace School of Transport" width="196" height="49" referrerpolicy="no-referrer"></a><p>HGV, LGV, CPC and plant training across London and the South East since 1963.</p></div>
       <div><h3>Lorry licences</h3><ul>
         <li><a href="https://www.wallaceschool.co.uk/driver-training/hgv-driver-training">HGV training</a></li>
         <li><a href="https://www.wallaceschool.co.uk/driver-training/lgv-driver-training">LGV training</a></li>
@@ -789,17 +800,21 @@ html[data-hero="scania"] .frame>[data-k="scania"],html[data-hero="dusk"] .frame>
     <option value="livery">1 · Livery blue with red lights</option>
     <option value="natural">2 · Natural colour</option>
   </select></label>
+  <label>Hero texture<select data-k="tex">
+    <option value="trexon">1 · Light streaks, rings and grain</option>
+    <option value="none">2 · None</option>
+  </select></label>
   <div class="row"><button class="reset" type="button">Reset to defaults</button><span class="hint">Saved in this browser</span></div>
 </form>
 
 <script>
 (function(){
-  var d=document.documentElement, KEY='ws-playground-v4';
-  var DEF={pair:'onest',accent:'livery',hero:'dusk',tone:'livery'};
+  var d=document.documentElement, KEY='ws-playground-v5';
+  var DEF={pair:'onest',accent:'livery',hero:'dusk',tone:'livery',tex:'trexon'};
   var FONTS={intertight:'family=Inter+Tight:wght@300..700',manrope:'family=Manrope:wght@300..700',geist:'family=Geist:wght@300..700'};
   var loaded={onest:true};
   function font(p){ if(loaded[p]||!FONTS[p])return; loaded[p]=true; var l=document.createElement('link'); l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?'+FONTS[p]+'&display=swap'; document.head.appendChild(l); }
-  function save(){ try{localStorage.setItem(KEY,JSON.stringify({pair:d.getAttribute('data-pair'),accent:d.getAttribute('data-accent'),hero:d.getAttribute('data-hero'),tone:d.getAttribute('data-tone')}));}catch(e){} }
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify({pair:d.getAttribute('data-pair'),accent:d.getAttribute('data-accent'),hero:d.getAttribute('data-hero'),tone:d.getAttribute('data-tone'),tex:d.getAttribute('data-tex')}));}catch(e){} }
   font(d.getAttribute('data-pair'));
   var tg=document.querySelector('.pg-toggle'), pg=document.getElementById('pg');
   tg.addEventListener('click',function(){ var o=pg.classList.toggle('open'); tg.setAttribute('aria-expanded',o); });
