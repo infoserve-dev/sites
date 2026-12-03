@@ -87,28 +87,27 @@ em.hl{font-style:normal;color:var(--blue)}
 .link:hover svg{transform:translateX(3px)}
 
 /* Wordmark (client's own name and colours) */
-.mark{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;background:#fff;border-radius:var(--r);padding:6px 12px;transition:transform .3s var(--ease)}
+.mark{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;transition:transform .3s var(--ease)}
 .mark:hover{transform:translateY(-1px)}
-.mark img{height:32px;width:auto;display:block}
+.mark img{height:46px;width:auto;display:block}
+.foot .mark img{height:54px}
 
-/* Header: a white bar */
-.top{position:fixed;left:0;right:0;top:12px;transition:top .35s var(--ease);z-index:50;pointer-events:none}
-.bar{pointer-events:auto;display:flex;align-items:center;gap:8px;max-width:1000px;margin:0 auto;background:#fff;border-radius:6px;padding:6px 6px 6px 6px;box-shadow:0 10px 30px -14px rgba(10,19,48,.35)}
-.bar nav{display:flex;margin-left:auto}
-.bar nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;font-size:14.5px;text-decoration:none;color:var(--ink);border-radius:var(--r);transition:background-color .2s}
-.bar nav a:hover{background:var(--paper)}
-.bar .tel{font-size:14.5px;font-weight:500;text-decoration:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;color:var(--ink)}
+/* Header: full-width over the hero (after the AXON reference), solid night once scrolled */
+.top{position:fixed;left:0;right:0;top:0;z-index:50;transition:background-color .35s,backdrop-filter .35s}
+.top:not(.over){background:rgba(10,19,48,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar{display:flex;align-items:center;gap:6px;height:80px;padding-left:max(var(--gut),calc((100vw - var(--wrap))/2));padding-right:max(var(--gut),calc((100vw - var(--wrap))/2));border-bottom:1px solid rgba(255,255,255,.16);color:#fff}
+.bar nav{display:flex;margin-left:auto;margin-right:12px}
+.bar nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;font-size:14.5px;text-decoration:none;color:#fff;border-radius:var(--r);transition:background-color .2s,color .2s}
+.bar nav a:hover{background:rgba(255,255,255,.1)}
+.bar .tel{font-size:14.5px;font-weight:500;text-decoration:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;color:#fff;border-radius:var(--r);background:rgba(255,255,255,.1);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background-color .2s}
+.bar .tel:hover{background:rgba(255,255,255,.18)}
 .bar .tel svg{width:16px;height:16px}
 .bar .btn{min-height:44px}
-.bar .btn .ar{width:44px}
-.bar .btn .lb,.bar .btn .ar{background:var(--night)}
-.bar .btn:hover .lb,.bar .btn:hover .ar{background:var(--night-3)}
-.top.over{top:0;padding:0!important}
-.top.over .bar{background:#fff;box-shadow:0 1px 0 rgba(11,20,48,.08);max-width:none;padding-left:max(var(--gut),calc((100vw - var(--wrap))/2));padding-right:max(var(--gut),calc((100vw - var(--wrap))/2));border-radius:0}
-.top.over .bar .btn .lb{background:var(--night);color:#fff}
-.top.over .bar .btn .ar{background:var(--red)}
-.top .bar{transition:background-color .35s,box-shadow .35s,max-width .45s var(--ease),border-color .35s}
-.menu-btn{display:none;margin-left:auto;width:44px;height:44px;border:0;border-radius:var(--r);background:var(--night);color:#fff;place-items:center;cursor:pointer}
+.bar .btn .ar{width:44px;background:var(--red);color:#fff}
+.bar .btn .lb{background:#fff;color:var(--ink)}
+.bar .btn:hover .lb{background:var(--mist)}
+.bar .btn:hover .ar{background:#c11d25}
+.menu-btn{display:none;margin-left:auto;width:44px;height:44px;border:0;border-radius:var(--r);background:rgba(255,255,255,.14);color:#fff;place-items:center;cursor:pointer}
 .menu-btn svg{width:20px;height:20px}
 .sheet{position:fixed;inset:0;z-index:60;background:var(--night);color:#fff;padding:18px var(--gut) 28px;display:flex;flex-direction:column;transform:translateY(-100%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
 .sheet.open{transform:none;visibility:visible;transition:transform .45s var(--ease)}
@@ -367,8 +366,8 @@ html[data-tex="none"] .tex{display:none}
 }
 @media (max-width:700px){
   body{font-size:16px}
-  .top{top:8px;padding:0 8px}
-  .bar{padding:4px 4px 4px 14px}
+  .bar{height:64px}
+  .mark img{height:36px}
   .bar .tel,.bar .btn{display:none}
   .menu-btn{display:grid}
   .hero .frame::before{background:linear-gradient(0deg,rgba(6,14,40,.92) 0%,rgba(6,14,40,.6) 55%,rgba(6,14,40,.35) 100%)}
@@ -376,7 +375,6 @@ html[data-tex="none"] .tex{display:none}
   .hero .facts{grid-template-columns:1fr 1fr}
   .hero .facts li:nth-child(3){padding-left:0;border-left:0}
   .hero .facts li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}
-  .top.over .bar{padding-left:8px;padding-right:8px}
   .hero .acts .btn{width:100%}.hero .acts .btn .lb{flex:1}
   .rings{flex-direction:column;align-items:center}
   .ring{margin:-14px 0;width:min(78vw,280px)}
@@ -414,7 +412,7 @@ html[data-tex="none"] .tex{display:none}
 
 <header class="top" id="top">
   <div class="bar">
-    <a class="mark" href="#main" aria-label="Wallace School of Transport, home"><img src="https://www.wallaceschool.co.uk/assets/images/logo.png" alt="" width="196" height="49" referrerpolicy="no-referrer"></a>
+    <a class="mark" href="#main" aria-label="Wallace School of Transport, home"><img src="img/wallace-logo-stroke.png" alt="" width="664" height="178"></a>
     <nav aria-label="Main">
       <a href="#courses">Courses</a>
       <a href="#steps">How it works</a>
@@ -429,7 +427,7 @@ html[data-tex="none"] .tex{display:none}
 
 <div class="sheet" id="sheet" aria-label="Menu">
   <div class="row">
-    <a class="mark" href="#main"><img src="https://www.wallaceschool.co.uk/assets/images/logo.png" alt="Wallace School of Transport" width="196" height="49" referrerpolicy="no-referrer"></a>
+    <a class="mark" href="#main"><img src="img/wallace-logo-stroke.png" alt="Wallace School of Transport" width="664" height="178"></a>
     <button class="menu-btn" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <nav aria-label="Menu">
@@ -744,7 +742,7 @@ html[data-tex="none"] .tex{display:none}
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div><a class="mark" href="#main"><img src="https://www.wallaceschool.co.uk/assets/images/logo.png" alt="Wallace School of Transport" width="196" height="49" referrerpolicy="no-referrer"></a><p>HGV, LGV, CPC and plant training across London and the South East since 1963.</p></div>
+      <div><a class="mark" href="#main"><img src="img/wallace-logo-stroke.png" alt="Wallace School of Transport" width="664" height="178"></a><p>HGV, LGV, CPC and plant training across London and the South East since 1963.</p></div>
       <div><h3>Lorry licences</h3><ul>
         <li><a href="https://www.wallaceschool.co.uk/driver-training/hgv-driver-training">HGV training</a></li>
         <li><a href="https://www.wallaceschool.co.uk/driver-training/lgv-driver-training">LGV training</a></li>
