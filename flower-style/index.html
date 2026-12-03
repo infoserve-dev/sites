@@ -308,10 +308,22 @@
     .copy > :nth-child(2) { animation-delay: .11s; }
     .copy > :nth-child(3) { animation-delay: .17s; }
     .copy > :nth-child(4) { animation-delay: .23s; }
-    .flower-pic { animation: bloom-in 1.1s cubic-bezier(0.23, 1, 0.32, 1) .12s both; transform-origin: 50% 100%; }
+    /* The bouquet stays hidden until the guard has placed it, then fades up into place (no jump on load) */
+    .flower-pic { opacity: 0; transform-origin: 50% 100%; }
+    .flower.is-placed .flower-pic { animation: bloom-in 1.2s cubic-bezier(0.23, 1, 0.32, 1) both; }
+    .hero.is-placed .sprig { animation: sprig-in 1.1s cubic-bezier(0.23, 1, 0.32, 1) .35s both; }
     @media (prefers-reduced-motion: reduce) {
-      .copy > *, .flower-pic { animation-name: fade-in; animation-duration: .4s; }
+      .copy > *, .flower.is-placed .flower-pic, .hero.is-placed .sprig { animation-name: fade-in; animation-duration: .4s; }
     }
+    @keyframes sprig-in { from { opacity: 0; translate: 0 30px; } to { opacity: 1; translate: 0 0; } }
+    /* Small strands and leaves tucked behind the buttons */
+    .hero .actions { position: relative; isolation: isolate; }
+    .sprigs { position: absolute; inset: 0; z-index: -1; pointer-events: none; display: none; }
+    .hero:not([data-sprigs="off"]) .sprigs { display: block; }
+    .sprig { position: absolute; top: calc(30% - var(--sprig-y, 0px)); width: 0; height: 0; opacity: 0; }
+    .sprig-l { left: calc(var(--sprig-x, 0px) * -1); rotate: calc(var(--sprig-tilt, 0deg) * -1); }
+    .sprig-r { right: calc(var(--sprig-x, 0px) * -1); rotate: var(--sprig-tilt, 0deg); }
+    .sprig img { position: absolute; left: 0; top: 0; height: var(--sprig-h, 130px); width: auto; max-width: none; transform-origin: 0 0; transform: rotate(var(--base, 0deg)) translate(-50%, -50%); filter: drop-shadow(0 4px 5px rgba(91,20,47,.2)); }
     @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
     /* ---------- Homepage sections below the hero ---------- */
@@ -753,6 +765,7 @@
           <p class="display" id="display">Flowers that say <em>everything</em></p>
           <p class="lede">Hand-tied in our Station Road shop from stems that arrive fresh each morning. We’ve been arranging them since 1997.</p>
           <div class="actions">
+            <span class="sprigs" aria-hidden="true"><span class="sprig sprig-l"><img id="sprig-l" alt=""></span><span class="sprig sprig-r"><img id="sprig-r" alt=""></span></span>
             <a class="btn" href="#">Shop flowers<svg width="9" height="14" viewBox="0 0 9 14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M1.5 1.5 C 4 4, 6 5.8, 7.6 7 C 6 8.2, 4 10, 1.5 12.5"/></svg></a>
             <a class="link" href="#">Weddings &amp; events<svg width="9" height="14" viewBox="0 0 9 14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M1.5 1.5 C 4 4, 6 5.8, 7.6 7 C 6 8.2, 4 10, 1.5 12.5"/></svg></a>
           </div>
@@ -1003,6 +1016,16 @@
       </select></label>
       <label class="check"><input type="checkbox" data-k="guard"> Sit the flowers a set distance below the buttons (turn off to place them freely with height and sink)</label>
       <label><span class="row"><span>Distance from the buttons</span><output data-o="btnGap"></output></span><input type="range" min="-120" max="160" step="2" data-k="btnGap"></label>
+      <label>Strands behind the buttons <select data-k="sprigs">
+        <option value="off">None</option>
+        <option value="astilbe">Astilbe plumes</option>
+        <option value="eucalyptus">Eucalyptus sprigs</option>
+        <option value="mix">Astilbe left, eucalyptus right</option>
+      </select></label>
+      <label><span class="row"><span>Strand size</span><output data-o="sprigH"></output></span><input type="range" min="50" max="280" step="2" data-k="sprigH"></label>
+      <label><span class="row"><span>Strands outwards</span><output data-o="sprigX"></output></span><input type="range" min="-120" max="160" step="2" data-k="sprigX"></label>
+      <label><span class="row"><span>Strands up</span><output data-o="sprigY"></output></span><input type="range" min="-60" max="160" step="2" data-k="sprigY"></label>
+      <label><span class="row"><span>Strands lean</span><output data-o="sprigTilt"></output></span><input type="range" min="-60" max="60" step="1" data-k="sprigTilt"></label>
       <label><span class="row"><span>Flower height</span><output data-o="flowerH"></output></span><input type="range" min="30" max="120" step="1" data-k="flowerH"></label>
       <label><span class="row"><span>Sink below the edge</span><output data-o="flowerDrop"></output></span><input type="range" min="0" max="65" step="1" data-k="flowerDrop"></label>
       <label><span class="row"><span>Move sideways</span><output data-o="flowerX"></output></span><input type="range" min="-300" max="300" step="5" data-k="flowerX"></label>
@@ -1141,7 +1164,7 @@
     var DEFAULTS = {
       theme: 'blush', layout: 'centre', flower: 'stock-set-pink', bg: 'blush', layer: 'front', flowerH: 85, flowerDrop: 25, flowerX: 0, shO: 0.68, shB: 5, shY: 12, shX: 0, logo: 'cofo-400', logoSize: 40, logoTrack: 0.03, logoStrokeTxt: 1.2, logoY: 5, nav: 'work-200', navSize: 16.5, navTrack: 0,
       msg: 'm1', ink: 'plum', head: 'daith-display-400', em: 'daith-display-400', emItalic: true, headSize: 100, headLh: 0.93, headTrack: -0.04,
-      body: 'raleway-200', gap: 26, occ: 'carousel', intro: 'photo', btn: 'petal', cursor: 'on', guard: true, btnGap: -16
+      body: 'raleway-200', gap: 26, occ: 'carousel', intro: 'photo', btn: 'petal', cursor: 'on', guard: true, btnGap: -16, sprigs: 'astilbe', sprigH: 130, sprigX: 10, sprigY: 0, sprigTilt: 0
     };
     var KEY = 'fs-type-playground-v25';
     var state = Object.assign({}, DEFAULTS);
@@ -1199,6 +1222,10 @@
       if (window.fsGuard) setTimeout(window.fsGuard, 0);
       document.documentElement.setAttribute('data-theme', state.theme);
       document.getElementById('flower-img').src = 'img/hero-' + state.flower + '.webp';
+      hero.setAttribute('data-sprigs', state.sprigs);
+      var SPR = { astilbe: [['astilbe-b', 0], ['astilbe-a', 0]], eucalyptus: [['eucalyptus-b', 45], ['eucalyptus-a', -90]], mix: [['astilbe-b', 0], ['eucalyptus-a', -90]] }[state.sprigs];
+      if (SPR) ['l', 'r'].forEach(function (side, i) { var im = document.getElementById('sprig-' + side); var src = 'img/sprig-' + SPR[i][0] + '.webp'; if (im.getAttribute('src') !== src) im.setAttribute('src', src); im.style.setProperty('--base', SPR[i][1] + 'deg'); });
+      hero.style.setProperty('--sprig-h', state.sprigH + 'px'); hero.style.setProperty('--sprig-x', state.sprigX + 'px'); hero.style.setProperty('--sprig-y', state.sprigY + 'px'); hero.style.setProperty('--sprig-tilt', state.sprigTilt + 'deg');
       hero.style.setProperty('--flower-h', state.flowerH + 'vh');
       hero.style.setProperty('--flower-drop', state.flowerDrop + '%');
       hero.style.setProperty('--flower-x', state.flowerX + 'px');
@@ -1233,7 +1260,7 @@
       });
       form.querySelectorAll('[data-o]').forEach(function (o) {
         var k = o.getAttribute('data-o'), v = state[k];
-        o.textContent = k === 'btnGap' ? (v < 0 ? 'overlap ' + (-v) + 'px' : v + 'px') : (k === 'logoStrokeTxt' || k === 'gap' || k === 'shB' || k === 'shY' || k === 'shX') ? v + 'px' : k === 'flowerH' ? v + 'vh' : (k === 'flowerDrop' ? v + '%' : (/Size|H$|X$/.test(k) ? v + 'px' : (/Track/.test(k) ? v + 'em' : v)));
+        o.textContent = k === 'sprigTilt' ? v + '°' : (k === 'sprigX' || k === 'sprigY' || k === 'sprigH') ? v + 'px' : k === 'btnGap' ? (v < 0 ? 'overlap ' + (-v) + 'px' : v + 'px') : (k === 'logoStrokeTxt' || k === 'gap' || k === 'shB' || k === 'shY' || k === 'shX') ? v + 'px' : k === 'flowerH' ? v + 'vh' : (k === 'flowerDrop' ? v + '%' : (/Size|H$|X$/.test(k) ? v + 'px' : (/Track/.test(k) ? v + 'em' : v)));
       });
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
     }
@@ -1465,7 +1492,7 @@
       }
       function guard() {
         fl.style.setProperty('--guard', '0px');
-        if (!cols || state.layer !== 'front' || !state.guard) return;
+        if (!cols || state.layer !== 'front' || !state.guard) { reveal(); return; }
         var fr = fl.getBoundingClientRect(), iw = img.offsetWidth, ih = fl.offsetHeight, left = fr.left + (fr.width - iw) / 2, top0 = fr.bottom - ih, need = -Infinity;
         document.querySelectorAll('.hero .actions > a').forEach(function (b) {
           var br = b.getBoundingClientRect(), y = b.offsetTop, el = b;
@@ -1474,16 +1501,20 @@
           var hi = Infinity; for (var i = a0; i <= a1; i++) hi = Math.min(hi, top0 + cols[i] * ih);
           var limit = br.bottom + state.btnGap; if (hi !== Infinity) need = Math.max(need, limit - hi);
         });
-        if (need === -Infinity) return;
+        if (need === -Infinity) { reveal(); return; }
         // can lift the flowers up, but never so far that the bottom of the picture shows above the hero edge
         var b0 = parseFloat(getComputedStyle(fl).bottom) || 0;
         fl.style.setProperty('--guard', Math.ceil(Math.max(need, b0)) + 'px');
+        reveal();
       }
+      // show the bouquet only once it's in its final spot, and only after the fonts have settled the button positions
+      var fontsOk = !(document.fonts && document.fonts.ready), revealed = false;
+      function reveal() { if (revealed || !fontsOk || (!cols && !gaveUp)) return; revealed = true; fl.classList.add('is-placed'); document.getElementById('hero').classList.add('is-placed'); }
+      var gaveUp = false; setTimeout(function () { gaveUp = true; fontsOk = true; guard(); }, 1800);
       window.fsGuard = guard;
       if (img.complete && img.naturalWidth) read(); img.addEventListener('load', read);
       window.addEventListener('resize', guard);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(guard, 50); });
-      setTimeout(guard, 1100); // after the entrance animation settles
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fontsOk = true; setTimeout(guard, 30); });
     })();
 
     // Tell Nick whether the Adobe kit actually loaded on this domain
