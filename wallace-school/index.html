@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en-GB" data-type="service" data-radius="soft" data-accent="livery" data-pair="onest" data-hero="scania">
+<html lang="en-GB" data-type="service" data-radius="soft" data-accent="livery" data-pair="onest" data-hero="dusk" data-tone="livery">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var d=document.documentElement;try{var s=JSON.parse(localStorage.getItem('ws-playground-v3')||'{}');['accent','pair','hero'].forEach(function(k){if(s[k])d.setAttribute('data-'+k,s[k]);});}catch(e){}var q=new URLSearchParams(location.search);['accent','pair','hero'].forEach(function(k){if(q.get(k))d.setAttribute('data-'+k,q.get(k));});})();</script>
+<script>(function(){var d=document.documentElement;try{var s=JSON.parse(localStorage.getItem('ws-playground-v4')||'{}');['accent','pair','hero','tone'].forEach(function(k){if(s[k])d.setAttribute('data-'+k,s[k]);});}catch(e){}var q=new URLSearchParams(location.search);['accent','pair','hero','tone'].forEach(function(k){if(q.get(k))d.setAttribute('data-'+k,q.get(k));});})();</script>
 <title>Wallace School of Transport: HGV and LGV driver training (concept)</title>
 <meta name="description" content="HGV, LGV, Driver CPC, forklift, HIAB and ADR training from Wallace School of Transport. Our own lorries and instructors at seven centres across London and the South East since 1963.">
 <meta name="page-type" content="service">
@@ -92,7 +92,7 @@ em.hl{font-style:normal;color:var(--blue)}
 .mark span{font:500 11px/1.1 "Onest",system-ui,sans-serif;color:#2463d6;margin-top:2px;letter-spacing:.01em}
 
 /* Header: a white bar */
-.top{position:fixed;left:0;right:0;top:12px;z-index:50;pointer-events:none}
+.top{position:fixed;left:0;right:0;top:12px;transition:top .35s var(--ease);z-index:50;pointer-events:none}
 .bar{pointer-events:auto;display:flex;align-items:center;gap:8px;max-width:1000px;margin:0 auto;background:#fff;border-radius:6px;padding:6px 6px 6px 18px;box-shadow:0 10px 30px -14px rgba(10,19,48,.35)}
 .bar nav{display:flex;margin-left:auto}
 .bar nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;font-size:14.5px;text-decoration:none;color:var(--ink);border-radius:var(--r);transition:background-color .2s}
@@ -103,6 +103,14 @@ em.hl{font-style:normal;color:var(--blue)}
 .bar .btn .ar{width:44px}
 .bar .btn .lb,.bar .btn .ar{background:var(--night)}
 .bar .btn:hover .lb,.bar .btn:hover .ar{background:var(--night-3)}
+.top.over{top:0}
+.top.over .bar{background:transparent;box-shadow:none;max-width:calc(var(--wrap) + 2*var(--gut));padding-left:var(--gut);padding-right:var(--gut);border-bottom:1px solid rgba(255,255,255,.16);border-radius:0}
+.top.over .bar nav a,.top.over .bar .tel{color:#fff}
+.top.over .bar nav a:hover{background:rgba(255,255,255,.1)}
+.top.over .mark span{color:rgba(255,255,255,.8)}
+.top.over .bar .btn .lb{background:#fff;color:var(--ink)}
+.top.over .bar .btn .ar{background:var(--red)}
+.top .bar{transition:background-color .35s,box-shadow .35s,max-width .45s var(--ease),border-color .35s}
 .menu-btn{display:none;margin-left:auto;width:44px;height:44px;border:0;border-radius:var(--r);background:var(--night);color:#fff;place-items:center;cursor:pointer}
 .menu-btn svg{width:20px;height:20px}
 .sheet{position:fixed;inset:0;z-index:60;background:var(--night);color:#fff;padding:18px var(--gut) 28px;display:flex;flex-direction:column;transform:translateY(-100%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
@@ -119,28 +127,44 @@ em.hl{font-style:normal;color:var(--blue)}
 main>section{position:relative;min-height:calc(var(--h,1) * 100svh);display:flex;flex-direction:column;justify-content:center;padding:clamp(88px,11vh,128px) 0}
 .sec-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(36px,6vh,64px)}
 
-/* Hero: inset rounded photograph */
-.hero{padding:12px!important;background:var(--paper)}
-.hero .frame{position:relative;min-height:calc(100svh - 24px);border-radius:var(--r-lg);overflow:hidden;background:var(--night);color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
-.hero .frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
-html[data-hero="scania"] .frame>[data-k="scania"],html[data-hero="dusk"] .frame>[data-k="dusk"],html[data-hero="road"] .frame>[data-k="road"]{display:block}
+/* Hero: full-bleed photograph in a livery duotone (after the AXON reference):
+   the photo is mapped to Wallace blue, and only its warm lights stay, pushed to Wallace red */
+.hero{padding:0!important;background:var(--night);min-height:100svh}
+.hero .frame{position:relative;min-height:100svh;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.hero .frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;filter:url(#livery)}
+html[data-tone="natural"] .hero .frame>img{filter:none}
+html[data-hero="scania"] .frame>[data-k="scania"],html[data-hero="dusk"] .frame>[data-k="dusk"],html[data-hero="road"] .frame>[data-k="road"],html[data-hero="daf"] .frame>[data-k="daf"]{display:block}
+.frame>[data-k="daf"]{object-position:70% 50%}
 .frame>[data-k="scania"]{object-position:50% 60%}
-.hero .frame::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,19,48,.82) 0%,rgba(10,19,48,.5) 42%,rgba(10,19,48,.05) 75%),linear-gradient(0deg,rgba(10,19,48,.65) 0%,rgba(10,19,48,0) 45%)}
-.guide{position:absolute;z-index:1;background:rgba(255,255,255,.18);pointer-events:none}
-.guide.v{top:0;bottom:0;left:50%;width:1px}
-.guide.h{left:0;right:0;height:1px}
-.hero .in{position:relative;z-index:2;padding:0 clamp(20px,4vw,56px) clamp(28px,5vh,56px)}
-.hero h1{max-width:12.5ch}
-.hero .sub{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:24px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18)}
-.hero .sub p{color:rgba(255,255,255,.86);max-width:40ch}
+.frame>[data-k="dusk"]{object-position:62% 55%}
+.hero .frame::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,14,40,.7) 0%,rgba(6,14,40,0) 26%),linear-gradient(0deg,rgba(6,14,40,.88) 0%,rgba(6,14,40,.35) 42%,rgba(6,14,40,0) 70%)}
+.guide{position:absolute;z-index:1;background:rgba(255,255,255,.14);pointer-events:none}
+.guide.v{top:0;bottom:0;width:1px}
+.guide.v.l{left:max(var(--gut),calc((100vw - var(--wrap))/2))}
+.guide.v.r{right:max(var(--gut),calc((100vw - var(--wrap))/2))}
+.guide.v.c{left:50%;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(224,38,47,.75) 70%,rgba(255,255,255,.14))}
+.hero .in{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;padding-top:140px;padding-bottom:clamp(28px,5vh,48px)}
+.hero h1{font-size:clamp(2.5rem,4.4vw,4.4rem);max-width:13ch}
+.hero h1 .r{color:#ff4b52}
+.hero .side{padding-left:clamp(0px,1.5vw,24px);max-width:44ch}
+.hero .side p{color:rgba(255,255,255,.84);font-size:15.5px}
 .hero .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.hero .badges{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}
-.hero .badges a{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border-radius:var(--r);background:rgba(10,19,48,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none;font-size:13.5px;color:#fff;transition:background-color .2s,transform .3s var(--ease)}
-.hero .badges a:hover{background:rgba(26,39,84,.85);transform:translateY(-2px)}
-.hero .badges i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;font-style:normal;font-size:11px}
-[data-enter] .in>*{animation:rise 1s var(--ease) both}
+.hero .btn.white{color:var(--ink)}
+.hero .btn.white .lb{background:#fff}
+.hero .btn.white .ar{background:var(--red);color:#fff}
+.hero .btn.white:hover .lb{background:var(--mist)}
+.hero .btn.white:hover .ar{background:#c11d25}
+.hero .facts{position:relative;z-index:2;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.16)}
+.hero .facts li{display:flex;align-items:center;gap:10px;min-height:64px;font-size:14px;color:rgba(255,255,255,.82)}
+.hero .facts li+li{padding-left:20px;border-left:1px solid rgba(255,255,255,.16)}
+.hero .facts svg{width:10px;height:10px;flex:none;color:var(--red)}
+.hero .facts b{color:#fff;font-weight:500}
+.hero .facts a{text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
+.hero .facts a:hover b{text-decoration:underline;text-underline-offset:4px}
+[data-enter] .in>*,[data-enter] .facts{animation:rise 1s var(--ease) both}
 [data-enter] .in>*:nth-child(2){animation-delay:.15s}
-[data-enter] .frame>img{animation:settle 2s var(--ease) both}
+[data-enter] .facts{animation-delay:.3s}
+[data-enter] .frame>img{animation:settle 2.2s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes settle{from{transform:scale(1.06)}to{transform:none}}
 
@@ -326,10 +350,10 @@ html[data-hero="scania"] .frame>[data-k="scania"],html[data-hero="dusk"] .frame>
   .nums .cell:nth-child(even){padding-left:20px;border-left:1px solid var(--line)!important}
   .rcards,.posts{grid-template-columns:1fr 1fr}
   .rcards .rcard:nth-child(3),.posts .post:nth-child(3){display:none}
-  .hero .sub{grid-template-columns:1fr}
-  .hero .badges{justify-content:flex-start}
+  .hero .in{grid-template-columns:1fr;gap:20px}
+  .hero .side{padding-left:0}
   main>section{min-height:auto}
-  .hero .frame,.close .panel{min-height:calc(100svh - 24px)}
+  .close .panel{min-height:calc(100svh - 24px)}
   .rings{flex-wrap:wrap}
   .foot-grid{grid-template-columns:1fr 1fr}
   .foot-grid>div:first-child{grid-column:1/-1}
@@ -340,10 +364,13 @@ html[data-hero="scania"] .frame>[data-k="scania"],html[data-hero="dusk"] .frame>
   .bar{padding:4px 4px 4px 14px}
   .bar .tel,.bar .btn{display:none}
   .menu-btn{display:grid}
-  .hero{padding:8px!important}
-  .hero .frame{min-height:calc(100svh - 16px)}
-  .hero .frame::before{background:linear-gradient(0deg,rgba(10,19,48,.9) 0%,rgba(10,19,48,.6) 55%,rgba(10,19,48,.3) 100%)}
+  .hero .frame::before{background:linear-gradient(0deg,rgba(6,14,40,.92) 0%,rgba(6,14,40,.6) 55%,rgba(6,14,40,.35) 100%)}
   .guide.v{display:none}
+  .hero .facts{grid-template-columns:1fr 1fr}
+  .hero .facts li:nth-child(3){padding-left:0;border-left:0}
+  .hero .facts li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}
+  .top.over .bar{padding-left:14px;padding-right:4px}
+  .top.over .menu-btn{background:rgba(255,255,255,.14)}
   .hero .acts .btn{width:100%}.hero .acts .btn .lb{flex:1}
   .rings{flex-direction:column;align-items:center}
   .ring{margin:-14px 0;width:min(78vw,280px)}
@@ -358,6 +385,8 @@ html[data-hero="scania"] .frame>[data-k="scania"],html[data-hero="dusk"] .frame>
   .close .acts .btn{width:100%}.close .acts .btn .lb{flex:1}
   .foot-grid{grid-template-columns:1fr}
   .actbar{display:flex;gap:2px;position:fixed;left:8px;right:8px;bottom:8px;z-index:40}
+  .actbar{transition:transform .4s var(--ease),opacity .3s}
+  .actbar.away{transform:translateY(120%);opacity:0;pointer-events:none}
   .actbar .btn{flex:1}.actbar .btn .lb{flex:1}
   .actbar .call{width:52px;display:grid;place-items:center;border-radius:var(--r);background:#fff;color:var(--ink);box-shadow:0 8px 20px -10px rgba(10,19,48,.4)}
   .actbar .call svg{width:20px;height:20px}
@@ -409,25 +438,42 @@ html[data-hero="scania"] .frame>[data-k="scania"],html[data-hero="dusk"] .frame>
 
   <section class="hero" data-enter aria-labelledby="hero-title">
     <div class="frame">
-      <img data-k="scania" src="https://images.unsplash.com/photo-1643521935147-d4dca67b99da?auto=format&fit=crop&w=2400&q=72" alt="A blue tractor unit on an open road" fetchpriority="high">
-      <img data-k="dusk" src="https://images.unsplash.com/photo-1651928977880-ffb2d963b6b4?auto=format&fit=crop&w=2400&q=72" alt="A lorry on a coast road at dusk" loading="lazy">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <filter id="livery" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+          <feColorMatrix in="SourceGraphic" type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0" result="lum"/>
+          <feComponentTransfer in="lum" result="duo">
+            <feFuncR type="table" tableValues="0.016 0.06 0.141 0.55 0.92"/>
+            <feFuncG type="table" tableValues="0.04 0.16 0.388 0.68 0.95"/>
+            <feFuncB type="table" tableValues="0.13 0.38 0.839 0.95 1"/>
+          </feComponentTransfer>
+          <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.6 -1.6 -1.2 0 -0.12" result="warm"/>
+          <feColorMatrix in="SourceGraphic" type="matrix" values="0.9 0.5 0.1 0 0.12  0.05 0.08 0.02 0 0.02  0.06 0.08 0.04 0 0.04  0 0 0 1 0" result="redtone"/>
+          <feComposite in="redtone" in2="warm" operator="in" result="red"/>
+          <feMerge><feMergeNode in="duo"/><feMergeNode in="red"/></feMerge>
+        </filter>
+      </svg>
+      <img data-k="dusk" src="https://images.unsplash.com/photo-1651928977880-ffb2d963b6b4?auto=format&fit=crop&w=2400&q=72" alt="A lorry on a coast road at dusk with its lights on" fetchpriority="high">
+      <img data-k="scania" src="https://images.unsplash.com/photo-1643521935147-d4dca67b99da?auto=format&fit=crop&w=2400&q=72" alt="A blue tractor unit on an open road" loading="lazy">
+      <img data-k="daf" src="img/daf-training-vehicle.svg" alt="A Wallace DAF training lorry with a trainee waving from the cab" loading="lazy">
       <img data-k="road" src="https://images.unsplash.com/photo-1695222833131-54ee679ae8e5?auto=format&fit=crop&w=2400&q=72" alt="An articulated lorry on an open road at sunrise" loading="lazy">
-      <span class="guide v" aria-hidden="true"></span>
-      <div class="in">
-        <h1 id="hero-title">HGV and LGV driver training in London and the South East</h1>
-        <div class="sub">
-          <div>
-            <p>Training drivers since 1963, in our own lorries with our own instructors, at seven centres from Croydon to Luton.</p>
-            <div class="acts">
-              <a class="btn" href="#courses"><span class="lb">Find your course</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-              <a class="btn line tnum" href="tel:02084533440"><span class="lb">Call 0208 453 3440</span></a>
-            </div>
-          </div>
-          <div class="badges">
-            <a href="https://www.wallaceschool.co.uk/finance"><i>£</i>Train now, pay later</a>
-            <a href="https://www.wallaceschool.co.uk/driver-training/hgv-class-1-lgv-c-e-training"><i>A</i>Automatic lorries</a>
+      <span class="guide v l" aria-hidden="true"></span><span class="guide v c" aria-hidden="true"></span><span class="guide v r" aria-hidden="true"></span>
+      <div class="wrap in">
+        <h1 id="hero-title">HGV and LGV driver training in London<span class="r">.</span></h1>
+        <div class="side">
+          <p>Training drivers since 1963, in our own lorries with our own instructors, at seven centres from Croydon to Luton.</p>
+          <div class="acts">
+            <a class="btn white" href="#courses"><span class="lb">Find your course</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            <a class="btn line tnum" href="tel:02084533440"><span class="lb">Call 0208 453 3440</span></a>
           </div>
         </div>
+      </div>
+      <div class="wrap" style="position:relative;z-index:2">
+        <ul class="facts">
+          <li><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M10 0v10H0z" fill="currentColor"/></svg><span><b>Since 1963</b> · 60+ years</span></li>
+          <li><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M10 0v10H0z" fill="currentColor"/></svg><span><b>7 centres</b> around the M25</span></li>
+          <li><a href="https://www.wallaceschool.co.uk/driver-training/hgv-class-1-lgv-c-e-training"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M10 0v10H0z" fill="currentColor"/></svg><span><b>Automatic</b> training lorries</span></a></li>
+          <li><a href="https://www.wallaceschool.co.uk/finance"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M10 0v10H0z" fill="currentColor"/></svg><span><b>Train now</b>, pay later</span></a></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -734,21 +780,26 @@ html[data-hero="scania"] .frame>[data-k="scania"],html[data-hero="dusk"] .frame>
     <option value="red">3 · Wordmark red</option>
   </select></label>
   <label>Hero photo<select data-k="hero">
-    <option value="scania">1 · Blue tractor unit</option>
-    <option value="dusk">2 · Lorry at dusk</option>
+    <option value="dusk">1 · Lorry at dusk</option>
+    <option value="scania">2 · Blue tractor unit</option>
     <option value="road">3 · Artic at sunrise</option>
+    <option value="daf">4 · Wallace DAF (low-res stand-in)</option>
+  </select></label>
+  <label>Hero photo colour<select data-k="tone">
+    <option value="livery">1 · Livery blue with red lights</option>
+    <option value="natural">2 · Natural colour</option>
   </select></label>
   <div class="row"><button class="reset" type="button">Reset to defaults</button><span class="hint">Saved in this browser</span></div>
 </form>
 
 <script>
 (function(){
-  var d=document.documentElement, KEY='ws-playground-v3';
-  var DEF={pair:'onest',accent:'livery',hero:'scania'};
+  var d=document.documentElement, KEY='ws-playground-v4';
+  var DEF={pair:'onest',accent:'livery',hero:'dusk',tone:'livery'};
   var FONTS={intertight:'family=Inter+Tight:wght@300..700',manrope:'family=Manrope:wght@300..700',geist:'family=Geist:wght@300..700'};
   var loaded={onest:true};
   function font(p){ if(loaded[p]||!FONTS[p])return; loaded[p]=true; var l=document.createElement('link'); l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?'+FONTS[p]+'&display=swap'; document.head.appendChild(l); }
-  function save(){ try{localStorage.setItem(KEY,JSON.stringify({pair:d.getAttribute('data-pair'),accent:d.getAttribute('data-accent'),hero:d.getAttribute('data-hero')}));}catch(e){} }
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify({pair:d.getAttribute('data-pair'),accent:d.getAttribute('data-accent'),hero:d.getAttribute('data-hero'),tone:d.getAttribute('data-tone')}));}catch(e){} }
   font(d.getAttribute('data-pair'));
   var tg=document.querySelector('.pg-toggle'), pg=document.getElementById('pg');
   tg.addEventListener('click',function(){ var o=pg.classList.toggle('open'); tg.setAttribute('aria-expanded',o); });
@@ -757,6 +808,12 @@ html[data-hero="scania"] .frame>[data-k="scania"],html[data-hero="dusk"] .frame>
     s.addEventListener('change',function(){ d.setAttribute('data-'+s.dataset.k,s.value); if(s.dataset.k==='pair')font(s.value); save(); });
   });
   pg.querySelector('.reset').addEventListener('click',function(){ Object.keys(DEF).forEach(function(k){ d.setAttribute('data-'+k,DEF[k]); pg.querySelector('[data-k="'+k+'"]').value=DEF[k]; }); try{localStorage.removeItem(KEY);}catch(e){} });
+
+  /* header: transparent over the hero */
+  var top=document.getElementById('top'), hero=document.querySelector('.hero');
+  var bar=document.querySelector('.actbar');
+  function hdr(){ var o=window.scrollY < hero.offsetHeight-90; top.classList.toggle('over',o); bar.classList.toggle('away',window.scrollY < hero.offsetHeight*0.6); }
+  hdr(); window.addEventListener('scroll',hdr,{passive:true});
 
   /* menu */
   var sheet=document.getElementById('sheet'), mb=document.querySelector('.bar .menu-btn');
