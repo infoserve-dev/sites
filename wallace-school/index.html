@@ -103,11 +103,9 @@ em.hl{font-style:normal;color:var(--blue)}
 .bar .btn .ar{width:44px}
 .bar .btn .lb,.bar .btn .ar{background:var(--night)}
 .bar .btn:hover .lb,.bar .btn:hover .ar{background:var(--night-3)}
-.top.over{top:0}
-.top.over .bar{background:transparent;box-shadow:none;max-width:calc(var(--wrap) + 2*var(--gut));padding-left:var(--gut);padding-right:var(--gut);border-bottom:1px solid rgba(255,255,255,.16);border-radius:0}
-.top.over .bar nav a,.top.over .bar .tel{color:#fff}
-.top.over .bar nav a:hover{background:rgba(255,255,255,.1)}
-.top.over .bar .btn .lb{background:#fff;color:var(--ink)}
+.top.over{top:0;padding:0!important}
+.top.over .bar{background:#fff;box-shadow:0 1px 0 rgba(11,20,48,.08);max-width:none;padding-left:max(var(--gut),calc((100vw - var(--wrap))/2));padding-right:max(var(--gut),calc((100vw - var(--wrap))/2));border-radius:0}
+.top.over .bar .btn .lb{background:var(--night);color:#fff}
 .top.over .bar .btn .ar{background:var(--red)}
 .top .bar{transition:background-color .35s,box-shadow .35s,max-width .45s var(--ease),border-color .35s}
 .menu-btn{display:none;margin-left:auto;width:44px;height:44px;border:0;border-radius:var(--r);background:var(--night);color:#fff;place-items:center;cursor:pointer}
@@ -141,7 +139,7 @@ html[data-hero="scania"] .frame>[data-k="scania"],html[data-hero="dusk"] .frame>
 .guide.v.l{left:max(var(--gut),calc((100vw - var(--wrap))/2))}
 .guide.v.r{right:max(var(--gut),calc((100vw - var(--wrap))/2))}
 .guide.v.c{left:50%;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(224,38,47,.75) 70%,rgba(255,255,255,.14))}
-.hero .in{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;padding-top:140px;padding-bottom:clamp(28px,5vh,48px)}
+.hero .in{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;padding-top:150px;padding-bottom:clamp(28px,5vh,48px)}
 .hero h1{font-size:clamp(2.5rem,4.4vw,4.4rem);max-width:13ch}
 .hero h1 .r{color:#ff4b52}
 .hero .side{padding-left:clamp(0px,1.5vw,24px);max-width:44ch}
@@ -378,8 +376,7 @@ html[data-tex="none"] .tex{display:none}
   .hero .facts{grid-template-columns:1fr 1fr}
   .hero .facts li:nth-child(3){padding-left:0;border-left:0}
   .hero .facts li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}
-  .top.over .bar{padding-left:14px;padding-right:4px}
-  .top.over .menu-btn{background:rgba(255,255,255,.14)}
+  .top.over .bar{padding-left:8px;padding-right:8px}
   .hero .acts .btn{width:100%}.hero .acts .btn .lb{flex:1}
   .rings{flex-direction:column;align-items:center}
   .ring{margin:-14px 0;width:min(78vw,280px)}
