@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <script>(function(){var d=document.documentElement;d.classList.add('preload');try{var st=JSON.parse(localStorage.getItem('fs-type-playground-v30')||'{}');var q=new URLSearchParams(location.search).get('theme');d.setAttribute('data-theme',q||st.theme||'blush');}catch(e){d.setAttribute('data-theme','blush');}})();</script>
+  <script>(function(){var d=document.documentElement;d.classList.add('preload');var adm=new URLSearchParams(location.search).get('user')==='admin';if(adm)d.classList.add('is-admin');try{var st=adm?JSON.parse(localStorage.getItem('fs-type-playground-v30')||'{}'):{};var q=new URLSearchParams(location.search).get('theme');d.setAttribute('data-theme',q||st.theme||'blush');}catch(e){d.setAttribute('data-theme','blush');}})();</script>
   <title>Flower Style hero: type playground (sandbox)</title>
   <link rel="stylesheet" href="https://use.typekit.net/oqe4hjz.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -570,6 +570,8 @@
     }
 
     /* Type panel (sandbox tool, not part of the design) */
+    /* The settings panel only shows with ?user=admin in the address */
+    html:not(.is-admin) .tp-toggle, html:not(.is-admin) .tp { display: none !important; }
     .tp-toggle { position: fixed; right: 20px; bottom: 20px; z-index: 50; height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--ink); color: var(--cream); font: 500 14px 'Instrument Sans', system-ui, sans-serif; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
     .tp { position: fixed; right: 20px; bottom: 76px; z-index: 50; width: 320px; max-height: calc(100vh - 100px); overflow: auto; background: #fff; color: #1C2B24; border-radius: 14px; box-shadow: 0 16px 48px rgba(0,0,0,.22); padding: 18px; font: 400 13px/1.4 'Instrument Sans', system-ui, sans-serif; }
     .tp[hidden] { display: none; }
@@ -1179,9 +1181,11 @@
       msg: 'm1', ink: 'plum', head: 'daith-display-400', em: 'daith-display-400', emItalic: true, headSize: 100, headLh: 0.93, headTrack: -0.04,
       body: 'raleway-200', gap: 26, occ: 'carousel', intro: 'photo', btn: 'petal', cursor: 'on', guard: true, btnGap: -14, btnGapEnd: 1, sprigs: 'botanical', sprigMX: 36, sprigMY: -28, sprigH: 98, sprigX: -40, sprigY: -60, sprigTilt: 2
     };
+    var ADMIN = new URLSearchParams(location.search).get('user') === 'admin';
     var KEY = 'fs-type-playground-v30';
     var state = Object.assign({}, DEFAULTS);
     try {
+      if (!ADMIN) throw 0; // visitors always see the defaults; only ?user=admin uses saved settings
       var saved = localStorage.getItem(KEY);
       if (saved) Object.assign(state, JSON.parse(saved));
       else {
@@ -1287,7 +1291,7 @@
         var k = o.getAttribute('data-o'), v = state[k];
         o.textContent = k === 'btnGapEnd' ? (v < 0 ? 'overlap ' + (-v) + 'px' : v + 'px') : k === 'sprigTilt' ? v + '°' : (k === 'sprigX' || k === 'sprigY' || k === 'sprigH' || k === 'sprigMX' || k === 'sprigMY') ? v + 'px' : k === 'btnGap' ? (v < 0 ? 'overlap ' + (-v) + 'px' : v + 'px') : (k === 'logoStrokeTxt' || k === 'gap' || k === 'shB' || k === 'shY' || k === 'shX') ? v + 'px' : k === 'flowerH' ? v + 'vh' : (k === 'flowerDrop' ? v + '%' : (/Size|H$|X$/.test(k) ? v + 'px' : (/Track/.test(k) ? v + 'em' : v)));
       });
-      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      if (ADMIN) try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
     }
 
     // Each new bouquet has its own size and sink, so the flower heads land in the same place and the stems sit below the edge
