@@ -140,10 +140,13 @@ main>section{position:relative;min-height:calc(var(--h,1) * 100svh);display:flex
 .shot::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(10,19,48,.95) 0%,rgba(10,19,48,.86) 30%,rgba(10,19,48,.55) 48%,rgba(10,19,48,.2) 70%,rgba(10,19,48,.15) 100%),radial-gradient(55% 70% at 78% 40%,rgba(36,99,214,.38),rgba(36,99,214,0) 72%),linear-gradient(180deg,rgba(10,19,48,.55) 0%,rgba(10,19,48,0) 22%,rgba(10,19,48,0) 62%,rgba(10,19,48,.92) 100%)}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;filter:url(#livery);transition:transform 1.2s var(--ease)}
 html[data-tone="natural"] .shot img{filter:none}
-html[data-hero="night"] .shot [data-k="night"],html[data-hero="actros"] .shot [data-k="actros"],html[data-hero="mountain"] .shot [data-k="mountain"],html[data-hero="depot"] .shot [data-k="depot"],html[data-hero="daf"] .shot [data-k="daf"]{display:block}
+html[data-hero="night"] .shot [data-k="night"],html[data-hero="actros"] .shot [data-k="actros"],html[data-hero="mountain"] .shot [data-k="mountain"],html[data-hero="depot"] .shot [data-k="depot"],html[data-hero="scania"] .shot [data-k="scania"],html[data-hero="port"] .shot [data-k="port"],html[data-hero="tipper"] .shot [data-k="tipper"],html[data-hero="daf"] .shot [data-k="daf"]{display:block}
 .shot [data-k="night"]{object-position:58% 50%;scale:-1 1}
 .shot [data-k="actros"]{object-position:30% 60%}
 .shot [data-k="mountain"]{object-position:45% 60%}
+.shot [data-k="scania"]{object-position:50% 45%}
+.shot [data-k="port"]{object-position:62% 60%}
+.shot [data-k="tipper"]{object-position:40% 60%}
 .shot [data-k="depot"]{object-position:35% 60%}
 .shot [data-k="daf"]{object-position:70% 50%}
 .hero .facts{position:relative;z-index:2;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.16)}
@@ -493,6 +496,9 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
       <img data-k="actros" src="https://images.unsplash.com/photo-1780172168795-decc9e244af6?auto=format&fit=crop&w=2400&q=72" alt="A white Mercedes-Benz Actros tractor unit with a curtainsider trailer" loading="lazy">
       <img data-k="mountain" src="https://images.unsplash.com/photo-1485575301924-6891ef935dcd?auto=format&fit=crop&w=2400&q=72" alt="A lorry with its lights on, rounding a mountain road at dusk" loading="lazy">
       <img data-k="depot" src="https://images.unsplash.com/photo-1720759043544-4d43459f3388?auto=format&fit=crop&w=2400&q=72" alt="Lorries backed onto a loading bay at night" loading="lazy">
+      <img data-k="scania" src="https://images.unsplash.com/photo-1670509295484-df0c2512fec4?auto=format&fit=crop&w=2400&q=72" alt="A Scania tractor unit with its lights on, driving along a dual carriageway at dusk" loading="lazy">
+      <img data-k="port" src="https://images.unsplash.com/photo-1596475522275-4c86d9dd84d3?auto=format&fit=crop&w=2400&q=72" alt="An articulated lorry moving through a lit freight yard at night" loading="lazy">
+      <img data-k="tipper" src="https://images.unsplash.com/photo-1627408840712-d008e21dfdd5?auto=format&fit=crop&w=2400&q=72" alt="A tipper lorry speeding through city lights at night" loading="lazy">
       <img data-k="daf" src="img/daf-training-vehicle.svg" alt="A Wallace DAF training lorry with a trainee waving from the cab" loading="lazy">
         </figure>
       <div class="wrap in">
@@ -826,7 +832,10 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
     <option value="actros">2 · Mercedes Actros, clean studio-style</option>
     <option value="mountain">3 · Lorry on a mountain road</option>
     <option value="depot">4 · Loading bay at night</option>
-    <option value="daf">5 · Wallace DAF (low-res stand-in)</option>
+    <option value="scania">5 · Scania on the move at dusk</option>
+    <option value="port">6 · Artic in a freight yard at night</option>
+    <option value="tipper">7 · Tipper lorry in night traffic</option>
+    <option value="daf">8 · Wallace DAF (low-res stand-in)</option>
   </select></label>
   <label>Hero photo colour<select data-k="tone">
     <option value="livery">1 · Livery blue with red lights</option>
