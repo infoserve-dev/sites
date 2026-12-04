@@ -96,7 +96,7 @@ em.hl{font-style:normal;color:var(--blue)}
 /* Header: full-width over the hero (after the AXON reference), solid night once scrolled */
 .top{position:fixed;left:0;right:0;top:0;z-index:50;transition:background-color .35s,backdrop-filter .35s}
 .top:not(.over){background:rgba(10,19,48,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.bar{display:flex;align-items:center;gap:6px;height:92px;padding-left:max(var(--gut),calc((100vw - var(--wrap))/2));padding-right:max(var(--gut),calc((100vw - var(--wrap))/2));color:#fff}
+.bar{display:flex;align-items:center;gap:6px;height:92px;padding-left:var(--gut);padding-right:var(--gut);color:#fff}
 .bar nav{display:flex;margin-left:auto;margin-right:12px}
 .bar nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;font-size:14.5px;text-decoration:none;color:#fff;border-radius:var(--r);transition:background-color .2s,color .2s}
 .bar nav a:hover{background:rgba(255,255,255,.1)}
@@ -127,17 +127,20 @@ main>section{position:relative;min-height:calc(var(--h,1) * 100svh);display:flex
    framed photograph right. The photo keeps the livery duotone with red lights. */
 .hero{padding:0!important;background:var(--night);min-height:100svh}
 .hero .frame{position:relative;min-height:100svh;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(55% 70% at 78% 40%,rgba(36,99,214,.62),rgba(36,99,214,0) 72%),radial-gradient(40% 55% at 8% 95%,rgba(36,99,214,.28),rgba(36,99,214,0) 70%),var(--night)}
-.hero .in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(120px,16vh,150px);padding-bottom:clamp(28px,5vh,48px)}
-.hero .kicker{display:inline-flex;align-items:center;gap:10px;font:500 13px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.86);margin-bottom:22px}
-.hero .kicker::before{content:"";width:8px;height:8px;background:var(--red);flex:none}
-.hero .display{font-family:var(--f);font-weight:var(--h-weight);letter-spacing:var(--h-track);line-height:1.02;font-size:clamp(2.7rem,6vw,6rem);margin:0;max-width:14ch;color:#fff}
+.hero .wrap{max-width:none}
+.hero .frame{justify-content:stretch}
+.hero .in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding-top:clamp(128px,22vh,220px);padding-bottom:clamp(28px,5vh,52px)}
+.hero .tops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr);align-items:end;gap:20px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.22);font-size:clamp(1rem,1.5vw,1.5rem);font-weight:500;letter-spacing:-.01em;line-height:1.1}
+.hero .tops>*{margin:0;overflow:hidden}
+.hero .tops>*>span{display:block}
+.hero .tops h1{font:inherit;text-align:right;letter-spacing:inherit}
+.hero .tops .r{color:#ff4b52}
+.hero .base{margin-top:auto;padding-top:clamp(40px,8vh,96px);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:end}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero .display{font-family:var(--f);font-weight:var(--h-weight);letter-spacing:var(--h-track);line-height:1.02;font-size:clamp(2.8rem,7.4vw,8.4rem);margin:0;max-width:11ch;color:#fff}
 .hero .display .sx{display:block}
-.rot{display:grid;perspective:900px}
-.rw{grid-area:1/1;white-space:nowrap;transform-origin:50% 50% -.45em;transform:rotateX(-90deg);opacity:0;transition:transform .85s cubic-bezier(.65,0,.35,1),opacity .5s ease;backface-visibility:hidden}
-.rw.on{transform:none;opacity:1}
-.rw.out{transform:rotateX(90deg);opacity:0}
 .hero .display .r{color:#ff4b52}
-.hero .copy .sub{color:rgba(255,255,255,.84);font-size:clamp(1rem,1.2vw,1.1rem);margin-top:22px;max-width:42ch}
+.hero .side .sub{color:rgba(255,255,255,.84);font-size:clamp(1rem,1.2vw,1.15rem);margin:0;max-width:40ch}
 .hero .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
 .hero .btn.white{color:var(--ink)}
 .hero .btn.white .lb{background:#fff}
@@ -145,7 +148,7 @@ main>section{position:relative;min-height:calc(var(--h,1) * 100svh);display:flex
 .hero .btn.white:hover .lb{background:var(--mist)}
 .hero .btn.white:hover .ar{background:#c11d25}
 .shot{position:absolute;inset:0;z-index:0;margin:0;overflow:hidden;background:var(--night)}
-.shot::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(10,19,48,.95) 0%,rgba(10,19,48,.86) 30%,rgba(10,19,48,.55) 48%,rgba(10,19,48,.2) 70%,rgba(10,19,48,.15) 100%),radial-gradient(55% 70% at 78% 40%,rgba(36,99,214,.38),rgba(36,99,214,0) 72%),linear-gradient(180deg,rgba(10,19,48,.55) 0%,rgba(10,19,48,0) 22%,rgba(10,19,48,0) 62%,rgba(10,19,48,.92) 100%)}
+.shot::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(42% 58% at 80% 34%,rgba(40,60,140,.62),rgba(40,60,140,0) 72%),linear-gradient(90deg,rgba(13,19,49,.97) 0%,rgba(13,19,49,.95) 38%,rgba(13,19,49,.84) 62%,rgba(13,19,49,.76) 100%),linear-gradient(180deg,rgba(13,19,49,.4) 0%,rgba(13,19,49,0) 25%,rgba(13,19,49,0) 70%,rgba(13,19,49,.85) 100%)}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:url(#livery);opacity:0;transition:opacity 1.6s ease}
 .shot img.on{opacity:1;animation:drift-in 9s linear both}
 @keyframes drift-in{from{transform:scale(1.07)}to{transform:scale(1)}}
@@ -206,18 +209,21 @@ html[data-tone="natural"] .shot img{filter:none}
 .post.fx:hover{background-image:none}
 
 /* Text motion (after the MVP Logistics reference) */
-.sx .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.sx .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.16em;margin-bottom:-.16em}
+.hero .tops>*>span{transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.js-motion .hero:not(.go) .tops>*>span{transform:translateY(110%)}
+.hero .tops>*:nth-child(2)>span{transition-delay:.08s}.hero .tops>*:nth-child(3)>span{transition-delay:.16s}.hero .tops>*:nth-child(4)>span{transition-delay:.24s}
 .sx .ch{display:inline-block;transform-origin:50% 100%}
-.js-motion .sx:not(.is-in) .ch{transform:translateY(105%) scaleY(1.7)}
+.js-motion .sx:not(.is-in) .ch{transform:translateY(110%) rotate(4deg)}
 .js-motion .sx .ch{transition:transform 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*18ms)}
 .scrub .wd{transition:color .25s linear}
 .js-motion .scrub .wd{color:var(--scrub-dim,rgba(11,20,48,.2))}
 .js-motion .night .scrub .wd,.js-motion .scrub.on-night .wd{--scrub-dim:rgba(255,255,255,.22)}
 .js-motion .scrub .wd.lit{color:inherit}
-.band{overflow:hidden;padding:clamp(28px,5vh,56px) 0;background:var(--night);color:rgba(255,255,255,.08);border-block:1px solid var(--line-night)}
+.band{overflow:hidden;padding:clamp(28px,5vh,56px) 0;background:var(--night);color:#fff;border-block:1px solid var(--line-night)}
 .band .track{display:flex;width:max-content;animation:roll 60s linear infinite}
 .band span{font-family:var(--f);font-weight:var(--h-weight);font-size:clamp(3.6rem,10vw,9.5rem);line-height:.9;letter-spacing:-.04em;white-space:nowrap;padding-right:.4em;text-transform:none}
-.band b{color:var(--red);font-weight:inherit;opacity:.7}
+.band b{color:var(--red);font-weight:inherit}
 @keyframes roll{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.band .track{animation:none}.rw{transition:none}}
 
@@ -258,8 +264,8 @@ html[data-tone="natural"] .shot img{filter:none}
 .cgrid .card:nth-child(even){margin-top:56px}
 .card{background:var(--night-2);border:1px solid var(--line-night);border-radius:12px;padding:22px 22px 10px;transition:transform .35s var(--ease),border-color .3s,background-color .3s}
 .card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.28);background:var(--night-3)}
-.card .ic{width:48px;height:48px;border-radius:50%;background:var(--blue);display:grid;place-items:center;margin-bottom:22px}
-.card .ic svg{width:24px;height:24px;color:#fff}
+.card .ic{width:auto;height:auto;background:none;border-radius:0;display:block;margin-bottom:22px;color:#8fb2ff}
+.card .ic svg{width:52px;height:52px;color:inherit;stroke-width:.75;display:block}
 .card h3{margin-bottom:6px}
 .card .note{font-size:14px;color:var(--muted-night);margin-bottom:12px}
 .card ul{list-style:none;margin:0;padding:0}
@@ -444,8 +450,10 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
   .nums .cell:nth-child(even){padding-left:20px;border-left:1px solid var(--line)!important}
   .rcards,.posts{grid-template-columns:1fr 1fr}
   .rcards .rcard:nth-child(3),.posts .post:nth-child(3){display:none}
-  .hero .in{grid-template-columns:1fr;gap:32px}
-  .shot::before{background:linear-gradient(180deg,rgba(10,19,48,.7) 0%,rgba(10,19,48,.6) 35%,rgba(10,19,48,.82) 70%,rgba(10,19,48,.96) 100%)}
+  .hero .base{grid-template-columns:1fr;gap:26px}
+  .hero .tops{grid-template-columns:repeat(3,auto);justify-content:space-between}
+  .hero .tops h1{grid-column:1/-1;text-align:left;font-size:.8em;color:rgba(255,255,255,.8)}
+  .shot::before{background:radial-gradient(70% 40% at 80% 25%,rgba(40,60,140,.55),rgba(40,60,140,0) 72%),linear-gradient(180deg,rgba(13,19,49,.9),rgba(13,19,49,.86) 50%,rgba(13,19,49,.97))}
   .who .top-row{grid-template-columns:1fr}
   .aud{grid-template-columns:1fr}
   .crow{grid-template-columns:1fr}
@@ -553,13 +561,20 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
       <img data-k="tipper" src="https://images.unsplash.com/photo-1627408840712-d008e21dfdd5?auto=format&fit=crop&w=2400&q=72" alt="" loading="lazy">
         </figure>
       <div class="wrap in">
-        <div class="copy">
-          <h1 id="hero-title" class="kicker">HGV and LGV driver training in London</h1>
-          <p class="display" aria-label="Your licence to a new career, a better wage and the open road."><span class="sx" aria-hidden="true">Your licence to</span><span class="rot" aria-hidden="true"><span class="rw on">a new career<span class="r">.</span></span><span class="rw">a better wage<span class="r">.</span></span><span class="rw">the open road<span class="r">.</span></span></span></p>
-          <p class="sub">Training drivers since 1963, in our own lorries with our own instructors, at seven centres from Croydon to Luton.</p>
-          <div class="acts">
+        <div class="tops">
+          <p><span>Wallace<span class="r">.</span></span></p>
+          <p><span>Since 1963<span class="r">.</span></span></p>
+          <p><span>Seven centres<span class="r">.</span></span></p>
+          <h1 id="hero-title"><span>HGV and LGV driver training in London</span></h1>
+        </div>
+        <div class="base">
+          <p class="display"><span class="vh">Your licence to a new career.</span><span class="sx" aria-hidden="true">Your licence to a new career<span class="r">.</span></span></p>
+          <div class="side">
+            <p class="sub">Training drivers since 1963, in our own lorries with our own instructors, at seven centres from Croydon to Luton.</p>
+            <div class="acts">
             <a class="btn white" href="#courses"><span class="lb">Find your course</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
             <a class="btn line tnum" href="tel:02084533440"><span class="lb">Call 0208 453 3440</span></a>
+            </div>
           </div>
         </div>
       </div>
@@ -601,21 +616,21 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
         <p class="lede">You learn in the lorries, vans and cranes you see here, with L-plates fitted and an instructor beside you.</p>
       </div>
     </div>
-    <div class="strip" data-drift="-1">
-      <figure class="s-m"><img src="https://www.wallaceschool.co.uk/assets/images/training-c1e-trailer-training.webp?1" alt="A Wallace van and trailer used for C1E training" loading="lazy" referrerpolicy="no-referrer"></figure>
-      <figure class="s-w lift"><img src="img/daf-training-vehicle.svg" alt="A Wallace DAF training lorry with a curtain-side trailer, a trainee waving from the cab" loading="lazy"></figure>
-      <figure class="s-n"><img src="https://images.unsplash.com/photo-1564182843062-67664a64c9b8?auto=format&fit=crop&w=600&q=72" alt="A forklift operator at the controls in a warehouse" loading="lazy"></figure>
-      <figure class="s-w"><img src="https://www.wallaceschool.co.uk/assets/images/training-hiab.jpg?1" alt="A Wallace HIAB training lorry with its crane raised" loading="lazy" referrerpolicy="no-referrer"></figure>
-      <figure class="s-m lift"><img src="https://www.wallaceschool.co.uk/assets/images/training-c1.jpg?1" alt="A Wallace instructor in hi-vis beside a blue C1 training van" loading="lazy" referrerpolicy="no-referrer" style="object-position:50% 35%"></figure>
-      <figure class="s-w"><img src="https://images.unsplash.com/photo-1670509295484-df0c2512fec4?auto=format&fit=crop&w=900&q=72" alt="A white tractor unit outside a depot" loading="lazy"></figure>
+    <div class="strip" data-drift="-1" style="margin-left:-12vw">
+      <figure class="s-m"><img src="https://www.wallaceschool.co.uk/assets/images/training-c1e-trailer-training.webp?1" alt="A Wallace van and trailer used for C1E training" loading="eager" referrerpolicy="no-referrer"></figure>
+      <figure class="s-w lift"><img src="img/daf-training-vehicle.svg" alt="A Wallace DAF training lorry with a curtain-side trailer, a trainee waving from the cab" loading="eager"></figure>
+      <figure class="s-n"><img src="https://images.unsplash.com/photo-1564182843062-67664a64c9b8?auto=format&fit=crop&w=600&q=72" alt="A forklift operator at the controls in a warehouse" loading="eager"></figure>
+      <figure class="s-w"><img src="https://www.wallaceschool.co.uk/assets/images/training-hiab.jpg?1" alt="A Wallace HIAB training lorry with its crane raised" loading="eager" referrerpolicy="no-referrer"></figure>
+      <figure class="s-m lift"><img src="https://www.wallaceschool.co.uk/assets/images/training-c1.jpg?1" alt="A Wallace instructor in hi-vis beside a blue C1 training van" loading="eager" referrerpolicy="no-referrer" style="object-position:50% 35%"></figure>
+      <figure class="s-w"><img src="https://images.unsplash.com/photo-1670509295484-df0c2512fec4?auto=format&fit=crop&w=900&q=72" alt="A white tractor unit outside a depot" loading="eager"></figure>
     </div>
-    <div class="strip" data-drift="1" style="margin-left:-8vw">
-      <figure class="s-w lift"><img src="https://www.wallaceschool.co.uk/assets/images/training-hgv.jpg?1" alt="A Wallace rigid training lorry with L-plates" loading="lazy" referrerpolicy="no-referrer"></figure>
-      <figure class="s-n"><img src="https://images.unsplash.com/photo-1762095996527-126e49ef9d72?auto=format&fit=crop&w=600&q=72" alt="A smiling driver at the wheel of a white van" loading="lazy"></figure>
-      <figure class="s-w"><img src="https://images.unsplash.com/photo-1780172168795-decc9e244af6?auto=format&fit=crop&w=900&q=72" alt="A white articulated lorry on a concrete yard" loading="lazy"></figure>
-      <figure class="s-m lift"><img src="https://www.wallaceschool.co.uk/upload/images/blog/tail-lift-removal-truck.webp?r=a1-s768.510-o" alt="A lorry with its tail-lift lowered outside a house" loading="lazy" referrerpolicy="no-referrer"></figure>
-      <figure class="s-w"><img src="https://images.unsplash.com/photo-1689942007186-099d175dd491?auto=format&fit=crop&w=900&q=72" alt="A forklift moving timber in a warehouse" loading="lazy"></figure>
-      <figure class="s-n lift"><img src="https://images.unsplash.com/photo-1766785368863-f2188a8c8b32?auto=format&fit=crop&w=600&q=72" alt="Lorries on a motorway" loading="lazy"></figure>
+    <div class="strip" data-drift="1" style="margin-left:-30vw">
+      <figure class="s-w lift"><img src="https://www.wallaceschool.co.uk/assets/images/training-hgv.jpg?1" alt="A Wallace rigid training lorry with L-plates" loading="eager" referrerpolicy="no-referrer"></figure>
+      <figure class="s-n"><img src="https://images.unsplash.com/photo-1762095996527-126e49ef9d72?auto=format&fit=crop&w=600&q=72" alt="A smiling driver at the wheel of a white van" loading="eager"></figure>
+      <figure class="s-w"><img src="https://images.unsplash.com/photo-1780172168795-decc9e244af6?auto=format&fit=crop&w=900&q=72" alt="A white articulated lorry on a concrete yard" loading="eager"></figure>
+      <figure class="s-m lift"><img src="https://www.wallaceschool.co.uk/upload/images/blog/tail-lift-removal-truck.webp?r=a1-s768.510-o" alt="A lorry with its tail-lift lowered outside a house" loading="eager" referrerpolicy="no-referrer"></figure>
+      <figure class="s-w"><img src="https://images.unsplash.com/photo-1689942007186-099d175dd491?auto=format&fit=crop&w=900&q=72" alt="A forklift moving timber in a warehouse" loading="eager"></figure>
+      <figure class="s-n lift"><img src="https://images.unsplash.com/photo-1766785368863-f2188a8c8b32?auto=format&fit=crop&w=600&q=72" alt="Lorries on a motorway" loading="eager"></figure>
     </div>
   </section>
 
@@ -946,6 +961,7 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
     });
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target);} }); },{rootMargin:'0px 0px -12% 0px'});
     heads.forEach(function(h){ io.observe(h); });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ var hh=document.querySelector('.hero'); if(hh) hh.classList.add('go'); }); });
 
     // hero phrase flip
     var rws=[].slice.call(document.querySelectorAll('.rot .rw')), ri=0;
@@ -1047,6 +1063,7 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
 
   /* moments: collage rows drift apart; pins light in turn */
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [].slice.call(document.querySelectorAll('.strip')).forEach(function(st){ [].slice.call(st.children).forEach(function(f){ var c=f.cloneNode(true); c.setAttribute('aria-hidden','true'); var im=c.querySelector('img'); if(im) im.alt=''; st.appendChild(c); }); });
   var strips=[].slice.call(document.querySelectorAll('.strip')), collage=document.querySelector('.collage'), centres=document.getElementById('centres');
   var order=['luton','watford','enfield','parkroyal','slough','croydon','dartford'];
   function prog(el,a,b){ var r=el.getBoundingClientRect(), vh=window.innerHeight; return Math.min(1,Math.max(0,(vh*a-r.top)/(r.height*b))); }
