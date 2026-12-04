@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en-GB" data-type="service" data-radius="soft" data-accent="livery" data-pair="onest" data-hero="night" data-tone="livery" data-courses="cards">
+<html lang="en-GB" data-type="service" data-radius="soft" data-accent="livery" data-pair="onest" data-tone="livery" data-courses="cards">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var d=document.documentElement;try{var s=JSON.parse(localStorage.getItem('ws-playground-v7')||'{}');['accent','pair','hero','tone','tex','courses'].forEach(function(k){if(s[k])d.setAttribute('data-'+k,s[k]);});}catch(e){}var q=new URLSearchParams(location.search);['accent','pair','hero','tone','tex','courses'].forEach(function(k){if(q.get(k))d.setAttribute('data-'+k,q.get(k));});})();</script>
+<script>(function(){var d=document.documentElement;try{var s=JSON.parse(localStorage.getItem('ws-playground-v8')||'{}');['accent','pair','hero','tone','tex','courses'].forEach(function(k){if(s[k])d.setAttribute('data-'+k,s[k]);});}catch(e){}var q=new URLSearchParams(location.search);['accent','pair','hero','tone','tex','courses'].forEach(function(k){if(q.get(k))d.setAttribute('data-'+k,q.get(k));});})();</script>
 <title>Wallace School of Transport: HGV and LGV driver training (concept)</title>
 <meta name="description" content="HGV, LGV, Driver CPC, forklift, HIAB and ADR training from Wallace School of Transport. Our own lorries and instructors at seven centres across London and the South East since 1963.">
 <meta name="page-type" content="service">
@@ -138,17 +138,26 @@ main>section{position:relative;min-height:calc(var(--h,1) * 100svh);display:flex
 .hero .btn.white:hover .ar{background:#c11d25}
 .shot{position:absolute;inset:0;z-index:0;margin:0;overflow:hidden;background:var(--night)}
 .shot::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(10,19,48,.95) 0%,rgba(10,19,48,.86) 30%,rgba(10,19,48,.55) 48%,rgba(10,19,48,.2) 70%,rgba(10,19,48,.15) 100%),radial-gradient(55% 70% at 78% 40%,rgba(36,99,214,.38),rgba(36,99,214,0) 72%),linear-gradient(180deg,rgba(10,19,48,.55) 0%,rgba(10,19,48,0) 22%,rgba(10,19,48,0) 62%,rgba(10,19,48,.92) 100%)}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;filter:url(#livery);transition:transform 1.2s var(--ease)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:url(#livery);opacity:0;transition:opacity 1.6s ease}
+.shot img.on{opacity:1;animation:drift-in 9s linear both}
+@keyframes drift-in{from{transform:scale(1.07)}to{transform:scale(1)}}
 html[data-tone="natural"] .shot img{filter:none}
-html[data-hero="night"] .shot [data-k="night"],html[data-hero="actros"] .shot [data-k="actros"],html[data-hero="mountain"] .shot [data-k="mountain"],html[data-hero="depot"] .shot [data-k="depot"],html[data-hero="scania"] .shot [data-k="scania"],html[data-hero="port"] .shot [data-k="port"],html[data-hero="tipper"] .shot [data-k="tipper"],html[data-hero="daf"] .shot [data-k="daf"]{display:block}
 .shot [data-k="night"]{object-position:58% 50%;scale:-1 1}
-.shot [data-k="actros"]{object-position:30% 60%}
-.shot [data-k="mountain"]{object-position:45% 60%}
-.shot [data-k="scania"]{object-position:50% 45%}
-.shot [data-k="port"]{object-position:62% 60%}
+.shot [data-k="scania"]{object-position:60% 40%}
 .shot [data-k="tipper"]{object-position:40% 60%}
-.shot [data-k="depot"]{object-position:35% 60%}
-.shot [data-k="daf"]{object-position:70% 50%}
+.reel{position:absolute;right:max(var(--gut),calc((100vw - var(--wrap))/2));bottom:calc(64px + clamp(20px,4vh,36px));z-index:3;display:flex;align-items:center;gap:10px}
+.reel .bars{display:flex;gap:6px}
+.reel .bars button{width:44px;height:28px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.reel .bars button::before,.reel .bars button i{content:"";position:absolute;left:0;right:0;top:13px;height:2px;border-radius:2px;background:rgba(255,255,255,.28)}
+.reel .bars button i{right:auto;width:0;background:#fff}
+.reel .bars button.on i{animation:fill var(--dwell,6s) linear forwards}
+.reel .bars button.done i{width:100%}
+.reel.paused .bars button.on i{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.reel .pp{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,19,48,.35);color:#fff;display:grid;place-items:center;cursor:pointer}
+.reel .pp svg{width:14px;height:14px}
+.reel .pp .play{display:none}.reel.paused .pp .play{display:block}.reel.paused .pp .pause{display:none}
+.reel .pp:focus-visible,.reel .bars button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .hero .facts{position:relative;z-index:2;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.16)}
 .hero .facts li{display:flex;align-items:center;gap:10px;min-height:64px;font-size:14px;color:rgba(255,255,255,.82)}
 .hero .facts li+li{padding-left:20px;border-left:1px solid rgba(255,255,255,.16)}
@@ -162,7 +171,6 @@ html[data-hero="night"] .shot [data-k="night"],html[data-hero="actros"] .shot [d
 [data-enter] .in>*,[data-enter] .facts{animation:rise 1s var(--ease) both}
 [data-enter] .in>*:nth-child(2){animation-delay:.15s}
 [data-enter] .facts{animation-delay:.3s}
-[data-enter] .shot img{animation:settle 2.2s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes settle{from{transform:scale(1.06)}to{transform:none}}
 
@@ -408,6 +416,7 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
   .bar .tel,.bar .btn{display:none}
   .menu-btn{display:grid}
   .hero .facts{grid-template-columns:1fr 1fr}
+  .reel{bottom:auto;top:88px}
   .hero .facts li:nth-child(3){padding-left:0;border-left:0}
   .hero .facts li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}
   .hero .acts .btn{width:100%}.hero .acts .btn .lb{flex:1}
@@ -491,16 +500,15 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
           <feMerge><feMergeNode in="duo"/><feMergeNode in="red"/></feMerge>
         </filter>
       </svg>
-      <figure class="shot">
-      <img data-k="night" src="https://images.unsplash.com/photo-1610793148376-2b2b64b1bbb6?auto=format&fit=crop&w=2400&q=72" alt="A box lorry moving through blue city lights at night" fetchpriority="high">
-      <img data-k="actros" src="https://images.unsplash.com/photo-1780172168795-decc9e244af6?auto=format&fit=crop&w=2400&q=72" alt="A white Mercedes-Benz Actros tractor unit with a curtainsider trailer" loading="lazy">
-      <img data-k="mountain" src="https://images.unsplash.com/photo-1485575301924-6891ef935dcd?auto=format&fit=crop&w=2400&q=72" alt="A lorry with its lights on, rounding a mountain road at dusk" loading="lazy">
-      <img data-k="depot" src="https://images.unsplash.com/photo-1720759043544-4d43459f3388?auto=format&fit=crop&w=2400&q=72" alt="Lorries backed onto a loading bay at night" loading="lazy">
-      <img data-k="scania" src="https://images.unsplash.com/photo-1670509295484-df0c2512fec4?auto=format&fit=crop&w=2400&q=72" alt="A Scania tractor unit with its lights on, driving along a dual carriageway at dusk" loading="lazy">
-      <img data-k="port" src="https://images.unsplash.com/photo-1596475522275-4c86d9dd84d3?auto=format&fit=crop&w=2400&q=72" alt="An articulated lorry moving through a lit freight yard at night" loading="lazy">
-      <img data-k="tipper" src="https://images.unsplash.com/photo-1627408840712-d008e21dfdd5?auto=format&fit=crop&w=2400&q=72" alt="A tipper lorry speeding through city lights at night" loading="lazy">
-      <img data-k="daf" src="img/daf-training-vehicle.svg" alt="A Wallace DAF training lorry with a trainee waving from the cab" loading="lazy">
+      <figure class="shot" aria-hidden="true">
+      <img data-k="night" class="on" src="https://images.unsplash.com/photo-1610793148376-2b2b64b1bbb6?auto=format&fit=crop&w=2400&q=72" alt="" fetchpriority="high">
+      <img data-k="scania" alt="" data-clean="https://images.unsplash.com/photo-1670509295484-df0c2512fec4?auto=format&fit=crop&w=2400&q=80">
+      <img data-k="tipper" src="https://images.unsplash.com/photo-1627408840712-d008e21dfdd5?auto=format&fit=crop&w=2400&q=72" alt="" loading="lazy">
         </figure>
+      <div class="reel" role="group" aria-label="Background photos">
+        <div class="bars"><button type="button" class="on" aria-label="Photo 1 of 3"><i></i></button><button type="button" aria-label="Photo 2 of 3"><i></i></button><button type="button" aria-label="Photo 3 of 3"><i></i></button></div>
+        <button type="button" class="pp" aria-label="Pause photos"><svg class="pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg></button>
+      </div>
       <div class="wrap in">
         <div class="copy">
           <h1 id="hero-title">HGV and LGV driver training in London<span class="r">.</span></h1>
@@ -827,16 +835,6 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
     <option value="deep">2 · Deep fleet blue</option>
     <option value="red">3 · Wordmark red</option>
   </select></label>
-  <label>Hero photo<select data-k="hero">
-    <option value="night">1 · Lorry in blue night traffic</option>
-    <option value="actros">2 · Mercedes Actros, clean studio-style</option>
-    <option value="mountain">3 · Lorry on a mountain road</option>
-    <option value="depot">4 · Loading bay at night</option>
-    <option value="scania">5 · Scania on the move at dusk</option>
-    <option value="port">6 · Artic in a freight yard at night</option>
-    <option value="tipper">7 · Tipper lorry in night traffic</option>
-    <option value="daf">8 · Wallace DAF (low-res stand-in)</option>
-  </select></label>
   <label>Hero photo colour<select data-k="tone">
     <option value="livery">1 · Livery blue with red lights</option>
     <option value="natural">2 · Natural colour</option>
@@ -851,12 +849,12 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
 
 <script>
 (function(){
-  var d=document.documentElement, KEY='ws-playground-v7';
-  var DEF={pair:'onest',accent:'livery',hero:'night',tone:'livery',courses:'cards'};
+  var d=document.documentElement, KEY='ws-playground-v8';
+  var DEF={pair:'onest',accent:'livery',tone:'livery',courses:'cards'};
   var FONTS={intertight:'family=Inter+Tight:wght@300..700',manrope:'family=Manrope:wght@300..700',geist:'family=Geist:wght@300..700'};
   var loaded={onest:true};
   function font(p){ if(loaded[p]||!FONTS[p])return; loaded[p]=true; var l=document.createElement('link'); l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?'+FONTS[p]+'&display=swap'; document.head.appendChild(l); }
-  function save(){ try{localStorage.setItem(KEY,JSON.stringify({pair:d.getAttribute('data-pair'),accent:d.getAttribute('data-accent'),hero:d.getAttribute('data-hero'),tone:d.getAttribute('data-tone'),courses:d.getAttribute('data-courses')}));}catch(e){} }
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify({pair:d.getAttribute('data-pair'),accent:d.getAttribute('data-accent'),tone:d.getAttribute('data-tone'),courses:d.getAttribute('data-courses')}));}catch(e){} }
   font(d.getAttribute('data-pair'));
   var tg=document.querySelector('.pg-toggle'), pg=document.getElementById('pg');
   tg.addEventListener('click',function(){ var o=pg.classList.toggle('open'); tg.setAttribute('aria-expanded',o); });
@@ -865,6 +863,63 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
     s.addEventListener('change',function(){ d.setAttribute('data-'+s.dataset.k,s.value); if(s.dataset.k==='pair')font(s.value); save(); });
   });
   pg.querySelector('.reset').addEventListener('click',function(){ Object.keys(DEF).forEach(function(k){ d.setAttribute('data-'+k,DEF[k]); pg.querySelector('[data-k="'+k+'"]').value=DEF[k]; }); try{localStorage.removeItem(KEY);}catch(e){} });
+
+
+  /* hero: crossfade carousel */
+  (function(){
+    var shot=document.querySelector('.shot'); if(!shot) return;
+    var reel=document.querySelector('.reel'), bars=[].slice.call(reel.querySelectorAll('.bars button')), pp=reel.querySelector('.pp');
+    var imgs=[].slice.call(shot.querySelectorAll('img')), cur=0, timer=null, DWELL=6000;
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches, paused=reduce;
+    reel.style.setProperty('--dwell',DWELL+'ms');
+    function ready(im){ return im.getAttribute('src') && im.complete && im.naturalWidth>0; }
+    function go(i){
+      var n=(i+imgs.length)%imgs.length, tries=0;
+      while(!ready(imgs[n]) && tries<imgs.length){ n=(n+1)%imgs.length; tries++; }
+      imgs.forEach(function(im,j){ im.classList.toggle('on',j===n); });
+      bars.forEach(function(b,j){ b.classList.toggle('on',j===n); b.classList.toggle('done',j<n); var c=b.querySelector('i'); c.style.animation='none'; c.offsetWidth; c.style.animation=''; b.setAttribute('aria-current',j===n?'true':'false'); });
+      cur=n; schedule();
+    }
+    function schedule(){ clearTimeout(timer); if(!paused) timer=setTimeout(function(){ go(cur+1); },DWELL); }
+    function setPaused(v){ paused=v; reel.classList.toggle('paused',v); pp.setAttribute('aria-label',v?'Play photos':'Pause photos'); schedule(); }
+    bars.forEach(function(b,j){ b.addEventListener('click',function(){ go(j); }); });
+    pp.addEventListener('click',function(){ setPaused(!paused); });
+    document.addEventListener('visibilitychange',function(){ if(document.hidden) clearTimeout(timer); else schedule(); });
+    imgs.slice(1).forEach(function(im){ if(im.getAttribute('src')) im.loading='eager'; });
+    setPaused(paused);
+
+    /* Stand-in photo clean-up: the Scania stock shot carries another haulier's name, number plate and mud-flap text.
+       Paint them out in the browser (fixed 2400x1470 frame) until a licensed clean photo replaces it. */
+    var sc=shot.querySelector('[data-clean]'); if(!sc) return;
+    var src=new Image(); src.crossOrigin='anonymous';
+    src.onload=function(){
+      try{
+        var W=src.naturalWidth,H=src.naturalHeight; if(W!==2400) throw 0;
+        var c=document.createElement('canvas'); c.width=W; c.height=H; var x=c.getContext('2d'); x.drawImage(src,0,0);
+        function soft(w,h,f){ var m=document.createElement('canvas'); m.width=w; m.height=h; var s=document.createElement('canvas'); s.width=Math.max(2,Math.round(w/f)); s.height=Math.max(2,Math.round(h/f)); var sx=s.getContext('2d'); sx.fillStyle='#000'; var p=Math.max(1,Math.round(2*f/f)); sx.fillRect(1,1,s.width-2,s.height-2); var mx=m.getContext('2d'); mx.imageSmoothingQuality='high'; mx.drawImage(s,0,0,w,h); return m; }
+        function blurRect(rx,ry,rw,rh,f){ var pad=Math.round(f*2); var w=rw+2*pad,h=rh+2*pad;
+          var s=document.createElement('canvas'); s.width=Math.max(2,Math.round(w/f)); s.height=Math.max(2,Math.round(h/f)); var sx=s.getContext('2d'); sx.imageSmoothingQuality='high'; sx.drawImage(c,rx-pad,ry-pad,w,h,0,0,s.width,s.height);
+          var u=document.createElement('canvas'); u.width=w; u.height=h; var ux=u.getContext('2d'); ux.imageSmoothingQuality='high'; ux.drawImage(s,0,0,w,h);
+          ux.globalCompositeOperation='destination-in'; ux.drawImage(soft(w,h,pad/2),0,0); x.drawImage(u,rx-pad,ry-pad); }
+        // name panel on the sun visor: rebuild from the clean rows above and below
+        var rx=1228,ry=431,rw=338,rh=100, d=x.getImageData(rx,ry,rw,rh), p=d.data;
+        function row(j0){ var a=[]; for(var i=0;i<rw;i++){ var t=[0,0,0]; for(var j=0;j<3;j++) for(var k=0;k<3;k++) t[k]+=p[((j0+j)*rw+i)*4+k]/3; a.push(t);} return a; }
+        function fix(a){ var g=a.filter(function(t){return Math.max.apply(0,t)-Math.min.apply(0,t)<22;}); var mg=[0,1,2].map(function(k){return g.reduce(function(s,t){return s+t[k];},0)/g.length;}); return a.map(function(t){return Math.max.apply(0,t)-Math.min.apply(0,t)>=22?mg:t;}); }
+        function sm(a,w){ return a.map(function(_,i){ var s=[0,0,0],n=0; for(var q=Math.max(0,i-w);q<=Math.min(a.length-1,i+w);q++){ for(var k=0;k<3;k++) s[k]+=a[q][k]; n++; } return s.map(function(v){return v/n;}); }); }
+        var T=sm(fix(row(0)),40), B=sm(fix(row(rh-3)),40), seed=7;
+        function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647-.5; }
+        for(var i=0;i<rw;i++) for(var j=0;j<rh;j++){ var f=j/(rh-1); for(var k=0;k<3;k++) p[(j*rw+i)*4+k]=T[i][k]*(1-f)+B[i][k]*f+rnd()*5; }
+        var pad=24, u=document.createElement('canvas'); u.width=rw+2*pad; u.height=rh+2*pad; var ux=u.getContext('2d');
+        ux.drawImage(c,rx-pad,ry-pad,u.width,u.height,0,0,u.width,u.height); ux.putImageData(d,pad,pad);
+        var m=document.createElement('canvas'); m.width=u.width; m.height=u.height; var mx=m.getContext('2d'); var ms=soft(rw-8,rh-6,6); mx.drawImage(ms,pad+4,pad+3);
+        ux.globalCompositeOperation='destination-in'; ux.drawImage(m,0,0); x.drawImage(u,rx-pad,ry-pad);
+        // plate, mud flaps, door and window decals, building sign: soften past reading
+        [[1298,1237,148,52,10],[1172,1266,135,52,10],[1502,1292,176,63,10],[1669,428,189,122,14],[1814,610,52,96,9],[185,601,334,176,18]].forEach(function(r){ blurRect(r[0],r[1],r[2],r[3],r[4]); });
+        c.toBlob(function(b){ if(!b) return; sc.src=URL.createObjectURL(b); },'image/jpeg',.86);
+      }catch(e){}
+    };
+    src.src=sc.getAttribute('data-clean');
+  })();
 
   /* header: transparent over the hero */
   var top=document.getElementById('top'), hero=document.querySelector('.hero');
