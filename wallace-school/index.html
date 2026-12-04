@@ -145,7 +145,7 @@ html[data-tone="natural"] .shot img{filter:none}
 .shot [data-k="night"]{object-position:58% 50%;scale:-1 1}
 .shot [data-k="scania"]{object-position:60% 40%}
 .shot [data-k="tipper"]{object-position:40% 60%}
-.reel{position:absolute;right:max(var(--gut),calc((100vw - var(--wrap))/2));bottom:calc(64px + clamp(20px,4vh,36px));z-index:3;display:flex;align-items:center;gap:10px}
+.reel{position:absolute;right:var(--gut);bottom:calc(100% + 14px);z-index:3;display:flex;align-items:center;gap:10px}
 .reel .bars{display:flex;gap:6px}
 .reel .bars button{width:44px;height:28px;border:0;background:none;padding:0;cursor:pointer;position:relative}
 .reel .bars button::before,.reel .bars button i{content:"";position:absolute;left:0;right:0;top:13px;height:2px;border-radius:2px;background:rgba(255,255,255,.28)}
@@ -416,7 +416,7 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
   .bar .tel,.bar .btn{display:none}
   .menu-btn{display:grid}
   .hero .facts{grid-template-columns:1fr 1fr}
-  .reel{bottom:auto;top:88px}
+  .hero .in{padding-bottom:76px}
   .hero .facts li:nth-child(3){padding-left:0;border-left:0}
   .hero .facts li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}
   .hero .acts .btn{width:100%}.hero .acts .btn .lb{flex:1}
@@ -505,10 +505,6 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
       <img data-k="scania" alt="" data-clean="https://images.unsplash.com/photo-1670509295484-df0c2512fec4?auto=format&fit=crop&w=2400&q=80">
       <img data-k="tipper" src="https://images.unsplash.com/photo-1627408840712-d008e21dfdd5?auto=format&fit=crop&w=2400&q=72" alt="" loading="lazy">
         </figure>
-      <div class="reel" role="group" aria-label="Background photos">
-        <div class="bars"><button type="button" class="on" aria-label="Photo 1 of 3"><i></i></button><button type="button" aria-label="Photo 2 of 3"><i></i></button><button type="button" aria-label="Photo 3 of 3"><i></i></button></div>
-        <button type="button" class="pp" aria-label="Pause photos"><svg class="pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg></button>
-      </div>
       <div class="wrap in">
         <div class="copy">
           <h1 id="hero-title">HGV and LGV driver training in London<span class="r">.</span></h1>
@@ -519,7 +515,11 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
           </div>
         </div>
       </div>
-      <div class="wrap" style="position:relative;z-index:2">
+      <div class="wrap" style="position:relative;z-index:3">
+        <div class="reel" role="group" aria-label="Background photos">
+        <div class="bars"><button type="button" class="on" aria-label="Photo 1 of 3"><i></i></button><button type="button" aria-label="Photo 2 of 3"><i></i></button><button type="button" aria-label="Photo 3 of 3"><i></i></button></div>
+        <button type="button" class="pp" aria-label="Pause photos"><svg class="pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg></button>
+      </div>
         <ul class="facts">
           <li><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M10 0v10H0z" fill="currentColor"/></svg><span><b>Since 1963</b> · 60+ years</span></li>
           <li><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M10 0v10H0z" fill="currentColor"/></svg><span><b>7 centres</b> around the M25</span></li>
