@@ -126,8 +126,8 @@ main>section{position:relative;min-height:calc(var(--h,1) * 100svh);display:flex
    framed photograph right. The photo keeps the livery duotone with red lights. */
 .hero{padding:0!important;background:var(--night);min-height:100svh}
 .hero .frame{position:relative;min-height:100svh;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(55% 70% at 78% 40%,rgba(36,99,214,.62),rgba(36,99,214,0) 72%),radial-gradient(40% 55% at 8% 95%,rgba(36,99,214,.28),rgba(36,99,214,0) 70%),var(--night)}
-.hero .in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(120px,16vh,150px);padding-bottom:clamp(28px,5vh,48px)}
-.hero h1{font-size:clamp(2.5rem,4.6vw,4.6rem);max-width:12ch}
+.hero .in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(120px,16vh,150px);padding-bottom:clamp(28px,5vh,48px)}
+.hero h1{font-size:clamp(2.6rem,5.4vw,5.4rem);max-width:12ch}
 .hero h1 .r{color:#ff4b52}
 .hero .copy p{color:rgba(255,255,255,.84);font-size:clamp(1rem,1.2vw,1.1rem);margin-top:22px;max-width:42ch}
 .hero .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
@@ -136,17 +136,16 @@ main>section{position:relative;min-height:calc(var(--h,1) * 100svh);display:flex
 .hero .btn.white .ar{background:var(--red);color:#fff}
 .hero .btn.white:hover .lb{background:var(--mist)}
 .hero .btn.white:hover .ar{background:#c11d25}
-.shot{position:relative;margin:0;aspect-ratio:5/4;border-radius:16px;overflow:hidden;background:var(--night-2);box-shadow:0 40px 80px -40px rgba(0,0,0,.75)}
+.shot{position:absolute;inset:0;z-index:0;margin:0;overflow:hidden;background:var(--night)}
+.shot::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(10,19,48,.95) 0%,rgba(10,19,48,.86) 30%,rgba(10,19,48,.55) 48%,rgba(10,19,48,.2) 70%,rgba(10,19,48,.15) 100%),radial-gradient(55% 70% at 78% 40%,rgba(36,99,214,.38),rgba(36,99,214,0) 72%),linear-gradient(180deg,rgba(10,19,48,.55) 0%,rgba(10,19,48,0) 22%,rgba(10,19,48,0) 62%,rgba(10,19,48,.92) 100%)}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;filter:url(#livery);transition:transform 1.2s var(--ease)}
-.shot:hover img{transform:scale(1.03)}
 html[data-tone="natural"] .shot img{filter:none}
 html[data-hero="night"] .shot [data-k="night"],html[data-hero="actros"] .shot [data-k="actros"],html[data-hero="mountain"] .shot [data-k="mountain"],html[data-hero="depot"] .shot [data-k="depot"],html[data-hero="daf"] .shot [data-k="daf"]{display:block}
-.shot [data-k="night"]{object-position:42% 50%}
+.shot [data-k="night"]{object-position:58% 50%;scale:-1 1}
 .shot [data-k="actros"]{object-position:30% 60%}
 .shot [data-k="mountain"]{object-position:45% 60%}
 .shot [data-k="depot"]{object-position:35% 60%}
 .shot [data-k="daf"]{object-position:70% 50%}
-.shot::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);pointer-events:none}
 .hero .facts{position:relative;z-index:2;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.16)}
 .hero .facts li{display:flex;align-items:center;gap:10px;min-height:64px;font-size:14px;color:rgba(255,255,255,.82)}
 .hero .facts li+li{padding-left:20px;border-left:1px solid rgba(255,255,255,.16)}
@@ -388,6 +387,7 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
   .rcards,.posts{grid-template-columns:1fr 1fr}
   .rcards .rcard:nth-child(3),.posts .post:nth-child(3){display:none}
   .hero .in{grid-template-columns:1fr;gap:32px}
+  .shot::before{background:linear-gradient(180deg,rgba(10,19,48,.7) 0%,rgba(10,19,48,.6) 35%,rgba(10,19,48,.82) 70%,rgba(10,19,48,.96) 100%)}
   .who .top-row{grid-template-columns:1fr}
   .aud{grid-template-columns:1fr}
   .crow{grid-template-columns:1fr}
@@ -488,6 +488,13 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
           <feMerge><feMergeNode in="duo"/><feMergeNode in="red"/></feMerge>
         </filter>
       </svg>
+      <figure class="shot">
+      <img data-k="night" src="https://images.unsplash.com/photo-1610793148376-2b2b64b1bbb6?auto=format&fit=crop&w=2400&q=72" alt="A box lorry moving through blue city lights at night" fetchpriority="high">
+      <img data-k="actros" src="https://images.unsplash.com/photo-1780172168795-decc9e244af6?auto=format&fit=crop&w=2400&q=72" alt="A white Mercedes-Benz Actros tractor unit with a curtainsider trailer" loading="lazy">
+      <img data-k="mountain" src="https://images.unsplash.com/photo-1485575301924-6891ef935dcd?auto=format&fit=crop&w=2400&q=72" alt="A lorry with its lights on, rounding a mountain road at dusk" loading="lazy">
+      <img data-k="depot" src="https://images.unsplash.com/photo-1720759043544-4d43459f3388?auto=format&fit=crop&w=2400&q=72" alt="Lorries backed onto a loading bay at night" loading="lazy">
+      <img data-k="daf" src="img/daf-training-vehicle.svg" alt="A Wallace DAF training lorry with a trainee waving from the cab" loading="lazy">
+        </figure>
       <div class="wrap in">
         <div class="copy">
           <h1 id="hero-title">HGV and LGV driver training in London<span class="r">.</span></h1>
@@ -497,13 +504,6 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
             <a class="btn line tnum" href="tel:02084533440"><span class="lb">Call 0208 453 3440</span></a>
           </div>
         </div>
-        <figure class="shot">
-      <img data-k="night" src="https://images.unsplash.com/photo-1610793148376-2b2b64b1bbb6?auto=format&fit=crop&w=2000&q=72" alt="A box lorry moving through blue city lights at night" fetchpriority="high">
-      <img data-k="actros" src="https://images.unsplash.com/photo-1780172168795-decc9e244af6?auto=format&fit=crop&w=2000&q=72" alt="A white Mercedes-Benz Actros tractor unit with a curtainsider trailer" loading="lazy">
-      <img data-k="mountain" src="https://images.unsplash.com/photo-1485575301924-6891ef935dcd?auto=format&fit=crop&w=2000&q=72" alt="A lorry with its lights on, rounding a mountain road at dusk" loading="lazy">
-      <img data-k="depot" src="https://images.unsplash.com/photo-1720759043544-4d43459f3388?auto=format&fit=crop&w=2000&q=72" alt="Lorries backed onto a loading bay at night" loading="lazy">
-      <img data-k="daf" src="img/daf-training-vehicle.svg" alt="A Wallace DAF training lorry with a trainee waving from the cab" loading="lazy">
-        </figure>
       </div>
       <div class="wrap" style="position:relative;z-index:2">
         <ul class="facts">
