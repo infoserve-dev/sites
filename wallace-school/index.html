@@ -27,6 +27,7 @@
    staggered photo collage, offset course cards, split stepper, numbers grid.
    Colour taken from the Wallace livery: royal blue body, red wordmark, white. */
 :root{
+  --glow-bg:radial-gradient(60% 120% at 88% 0%,rgba(36,99,214,.5),rgba(36,99,214,0) 70%),var(--night);
   --night:#0a1330; --night-2:#121d42; --night-3:#1a2754; --on-night:#eef2fb; --muted-night:#a9b4cf; --line-night:rgba(255,255,255,.12);
   --paper:#f4f6fb; --mist:#dde7f7; --white:#fff; --ink:#0b1430; --muted:#4c5675; --line:rgba(11,20,48,.14);
   --blue:#2463d6; --blue-hover:#1b52b8; --on-blue:#fff; --blue-soft:#e6eefc;
@@ -63,7 +64,7 @@ em.hl{font-style:normal;color:var(--blue)}
 .wrap{width:100%;max-width:calc(var(--wrap) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
 .skip{position:absolute;left:12px;top:-70px;z-index:100;background:var(--ink);color:#fff;padding:12px 18px;border-radius:var(--r);font-weight:500;text-decoration:none}
 .skip:focus{top:12px}
-.night{background:var(--night);color:var(--on-night)}
+.night{background:radial-gradient(55% 60% at 90% 10%,rgba(36,99,214,.42),rgba(36,99,214,0) 70%),radial-gradient(40% 50% at 0% 100%,rgba(36,99,214,.16),rgba(36,99,214,0) 70%),var(--night);color:var(--on-night)}
 .mist{background:var(--mist)}
 
 /* Buttons: label box + attached arrow box */
@@ -90,8 +91,11 @@ em.hl{font-style:normal;color:var(--blue)}
 /* Wordmark (client's own name and colours) */
 .mark{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;transition:transform .3s var(--ease)}
 .mark:hover{transform:translateY(-1px)}
-.mark img{height:70px;width:auto;display:block}
-.foot .mark img{height:64px}
+.lg{display:inline-flex;flex-direction:column;align-items:flex-end;color:#fff;line-height:1}
+.lg-w{font:600 clamp(30px,2.7vw,40px)/.9 "Onest",system-ui,sans-serif;letter-spacing:-.055em}
+.lg-w i{font-style:normal;color:var(--red)}
+.lg-s{font:500 clamp(11px,.85vw,13px)/1 "Onest",system-ui,sans-serif;letter-spacing:.01em;margin-top:5px;margin-right:.9em;color:rgba(255,255,255,.88)}
+.foot .lg-w{font-size:44px}
 
 /* Header: full-width over the hero (after the AXON reference), solid night once scrolled */
 .top{position:fixed;left:0;right:0;top:0;z-index:50;transition:background-color .35s,backdrop-filter .35s}
@@ -128,11 +132,20 @@ main>section{position:relative;min-height:calc(var(--h,1) * 100svh);display:flex
 .hero{padding:0!important;background:var(--night);min-height:100svh}
 .hero .frame{position:relative;min-height:100svh;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(55% 70% at 78% 40%,rgba(36,99,214,.62),rgba(36,99,214,0) 72%),radial-gradient(40% 55% at 8% 95%,rgba(36,99,214,.28),rgba(36,99,214,0) 70%),var(--night)}
 .hero .frame{justify-content:stretch}
-.hero .in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding-top:clamp(140px,19vh,200px);padding-bottom:clamp(76px,10vh,100px)}
+.hero .in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:clamp(124px,15vh,150px);padding-bottom:clamp(84px,11vh,110px)}
+.hero .copy{position:relative;padding:clamp(28px,4vw,52px) clamp(24px,3.4vw,48px);margin-left:calc(-1 * clamp(24px,3.4vw,48px))}
+.hero .copy::after{content:"";position:absolute;inset:0;pointer-events:none;--cc:var(--red);--ct:2px;--cl:28px;
+  background:
+   linear-gradient(var(--cc),var(--cc)) 0 0/var(--cl) var(--ct) no-repeat,linear-gradient(var(--cc),var(--cc)) 0 0/var(--ct) var(--cl) no-repeat,
+   linear-gradient(var(--cc),var(--cc)) 100% 0/var(--cl) var(--ct) no-repeat,linear-gradient(var(--cc),var(--cc)) 100% 0/var(--ct) var(--cl) no-repeat,
+   linear-gradient(var(--cc),var(--cc)) 0 100%/var(--cl) var(--ct) no-repeat,linear-gradient(var(--cc),var(--cc)) 0 100%/var(--ct) var(--cl) no-repeat,
+   linear-gradient(var(--cc),var(--cc)) 100% 100%/var(--cl) var(--ct) no-repeat,linear-gradient(var(--cc),var(--cc)) 100% 100%/var(--ct) var(--cl) no-repeat;
+  transition:inset 1.1s cubic-bezier(.16,1,.3,1) .3s,opacity .6s ease .3s}
+.js-motion .hero:not(.go) .copy::after{inset:26px;opacity:0}
 .hero .head{max-width:none}
-.hero .kicker{display:inline-flex;align-items:center;gap:10px;font:500 13.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.88);margin:0 0 22px}
-.hero .kicker::before{content:"";width:8px;height:8px;background:var(--red);flex:none}
-.hero .side{margin-top:auto;align-self:flex-end;max-width:440px;padding-top:clamp(36px,7vh,90px)}
+.hero .kicker{display:inline-flex;align-items:center;gap:12px;font:500 clamp(14px,1.1vw,16px)/1.3 var(--f);letter-spacing:.02em;color:rgba(255,255,255,.9);margin:0 0 20px}
+.hero .kicker::before{content:"";width:22px;height:2px;background:var(--red);flex:none}
+.hero .side{max-width:520px;margin-top:clamp(22px,3.4vh,34px)}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero .display{font-family:var(--f);font-weight:var(--h-weight);letter-spacing:var(--h-track);line-height:1.02;font-size:clamp(2.8rem,6.6vw,7rem);margin:0;max-width:12ch;color:#fff}
 .hero .display .sx{display:block}
@@ -214,9 +227,9 @@ html[data-tone="natural"] .shot img{filter:none}
 .js-motion .scrub .wd{color:var(--scrub-dim,rgba(11,20,48,.2))}
 .js-motion .night .scrub .wd,.js-motion .scrub.on-night .wd{--scrub-dim:rgba(255,255,255,.22)}
 .js-motion .scrub .wd.lit{color:inherit}
-.band{overflow:hidden;padding:clamp(28px,5vh,56px) 0;background:var(--night);color:#fff;border-block:1px solid var(--line-night)}
+.band{overflow:hidden;padding:clamp(22px,3.4vh,36px) 0;background:var(--glow-bg);color:#fff;border-block:1px solid var(--line-night)}
 .band .track{display:flex;width:max-content;animation:roll 60s linear infinite}
-.band span{font-family:var(--f);font-weight:var(--h-weight);font-size:clamp(3.6rem,10vw,9.5rem);line-height:.9;letter-spacing:-.04em;white-space:nowrap;padding-right:.4em;text-transform:none}
+.band span{font-family:var(--f);font-weight:var(--h-weight);font-size:clamp(2rem,4.6vw,4.4rem);line-height:1;letter-spacing:-.04em;white-space:nowrap;padding-right:.4em;text-transform:none}
 .band b{color:var(--red);font-weight:inherit}
 @keyframes roll{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.band .track{animation:none}.rw{transition:none}}
@@ -403,7 +416,7 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
 .close figure:hover img{transform:scale(1.03)}
 
 /* Footer */
-.foot{background:var(--night);color:var(--muted-night);padding:72px 0 0;font-size:15px;overflow:hidden}
+.foot{background:radial-gradient(50% 80% at 85% 0%,rgba(36,99,214,.32),rgba(36,99,214,0) 70%),var(--night);color:var(--muted-night);padding:72px 0 44px;font-size:15px;overflow:hidden}
 .foot-grid{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2fr));gap:32px}
 .foot p{margin-top:16px;max-width:34ch}
 .foot h3{font-size:14px;font-weight:500;color:#fff;letter-spacing:0;margin-bottom:8px}
@@ -411,8 +424,6 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
 .foot li a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .foot li a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:44px;padding:22px 0;border-top:1px solid var(--line-night);font-size:13px}
-.giant{font:600 clamp(5rem,23vw,22rem)/.74 "Onest",system-ui,sans-serif;letter-spacing:-.06em;color:#fff;margin:10px 0 0;white-space:nowrap;user-select:none;opacity:.96}
-.giant span{color:var(--red)}
 
 .actbar{display:none}
 
@@ -444,7 +455,8 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
   .nums .cell:nth-child(even){padding-left:20px;border-left:1px solid var(--line)!important}
   .rcards,.posts{grid-template-columns:1fr 1fr}
   .rcards .rcard:nth-child(3),.posts .post:nth-child(3){display:none}
-  .hero .side{align-self:stretch;max-width:none}
+  .hero .side{max-width:none}
+  .hero .copy{margin-left:0;padding:24px 18px;width:100%}
       .shot::before{background:radial-gradient(70% 40% at 80% 25%,rgba(40,60,140,.55),rgba(40,60,140,0) 72%),linear-gradient(180deg,rgba(13,19,49,.9),rgba(13,19,49,.86) 50%,rgba(13,19,49,.97))}
   .who .top-row{grid-template-columns:1fr}
   .aud{grid-template-columns:1fr}
@@ -459,7 +471,7 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
 @media (max-width:700px){
   body{font-size:16px}
   .bar{height:72px}
-  .mark img{height:52px}
+  .lg-w{font-size:30px}
   .bar .tel,.bar .btn{display:none}
   .menu-btn{display:grid}
   .hero .facts{grid-template-columns:1fr 1fr}
@@ -502,7 +514,7 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
 
 <header class="top" id="top">
   <div class="bar">
-    <a class="mark" href="#main" aria-label="Wallace School of Transport, home"><img src="img/wallace-logo-white.png" alt="" width="607" height="180"></a>
+    <a class="mark" href="#main" aria-label="Wallace School of Transport, home"><span class="lg"><span class="lg-w">Wallace<i>.</i></span><span class="lg-s">School of Transport</span></span></a>
     <nav aria-label="Main">
       <a href="#courses">Courses</a>
       <a href="#steps">How it works</a>
@@ -517,7 +529,7 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
 
 <div class="sheet" id="sheet" aria-label="Menu">
   <div class="row">
-    <a class="mark" href="#main"><img src="img/wallace-logo-white.png" alt="Wallace School of Transport" width="607" height="180"></a>
+    <a class="mark" href="#main" aria-label="Wallace School of Transport, home"><span class="lg"><span class="lg-w">Wallace<i>.</i></span><span class="lg-s">School of Transport</span></span></a>
     <button class="menu-btn" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <nav aria-label="Menu">
@@ -553,6 +565,7 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
       <img data-k="tipper" src="https://images.unsplash.com/photo-1627408840712-d008e21dfdd5?auto=format&fit=crop&w=2400&q=72" alt="" loading="lazy">
         </figure>
       <div class="wrap in">
+        <div class="copy">
         <div class="head">
           <h1 id="hero-title" class="kicker">HGV and LGV driver training in London</h1>
           <p class="display"><span class="vh">Your licence to a new career.</span><span class="sx" aria-hidden="true">Your licence to a new career<span class="r">.</span></span></p>
@@ -564,6 +577,7 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
             <a class="btn line tnum" href="tel:02084533440"><span class="lb">Call 0208 453 3440</span></a>
             </div>
           </div>
+        </div>
       </div>
       <div class="wrap" style="position:relative;z-index:3">
         <div class="reel" role="group" aria-label="Background photos">
@@ -844,7 +858,7 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div><a class="mark" href="#main"><img src="img/wallace-logo-white.png" alt="Wallace School of Transport" width="607" height="180"></a><p>HGV, LGV, CPC and plant training across London and the South East since 1963.</p></div>
+      <div><a class="mark" href="#main" aria-label="Wallace School of Transport, home"><span class="lg"><span class="lg-w">Wallace<i>.</i></span><span class="lg-s">School of Transport</span></span></a><p>HGV, LGV, CPC and plant training across London and the South East since 1963.</p></div>
       <div><h3>Lorry licences</h3><ul>
         <li><a href="https://www.wallaceschool.co.uk/driver-training/hgv-driver-training">HGV training</a></li>
         <li><a href="https://www.wallaceschool.co.uk/driver-training/lgv-driver-training">LGV training</a></li>
@@ -863,7 +877,6 @@ html:not([data-courses]) .cv-cards.cgrid,html[data-courses="cards"] .cv-cards.cg
       </ul></div>
     </div>
     <div class="legal"><span>© 2026 Wallace School of Transport · Photographs: Wallace School of Transport, with stand-ins from Unsplash</span><span>Homepage concept by Infoserve</span></div>
-    <p class="giant" aria-hidden="true">Wallace<span>.</span></p>
   </div>
 </footer>
 
