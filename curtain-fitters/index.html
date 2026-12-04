@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Curtain Fitters | Curtains, Blinds &amp; Shutters</title>
+<meta name="description" content="Made-to-measure curtains, blinds and shutters fitted across Manchester, Stockport and Cheshire. Arrange a free initial consultation with The Curtain Fitters.">
+<style>
+@font-face{font-family:Instrument;src:url('assets/serif.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Instrument;src:url('assets/serif-italic.woff2') format('woff2');font-style:italic;font-display:swap}
+@font-face{font-family:DM;src:url('assets/dm.woff2') format('woff2');font-weight:400 700;font-display:swap}
+:root{--ink:#102b2b;--deep:#031e24;--paper:#f7f4ec;--gold:#e9b64e;--gold-hover:#f3c873;--gold-ink:#80551a;--line:#d6cfc0;--olive:#526548;--pad:clamp(24px,5vw,78px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.6 DM,Arial,sans-serif}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:Instrument,Georgia,serif;font-weight:400;line-height:.99}
+a{color:inherit;text-underline-offset:.24em}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ad7440;outline-offset:5px}
+img{display:block;width:100%}
+.wrap{max-width:var(--content-width,1600px);margin-inline:auto;padding-inline:var(--pad)}
+.skip{position:absolute;top:10px;left:10px;transform:translateY(-180%);z-index:5;background:var(--paper);padding:10px}
+.skip:focus{transform:none}
+header,footer{background:var(--deep);color:var(--paper)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:26px;min-height:104px;position:relative}
+.brand{display:block;flex:none;width:145px;aspect-ratio:496/210;overflow:hidden}
+.brand img{width:114.92%;max-width:none;height:auto;transform:translate(-6.49%,-10.4%);filter:url(#brand-wordmark-gold)}
+.nav{display:flex;align-items:center;gap:clamp(14px,2vw,34px)}
+.nav a,.nav summary{font-size:clamp(.9375rem,1.35vw,1.15rem);font-weight:500;text-decoration:none;white-space:nowrap}
+.nav>a,.nav summary{min-height:44px;display:flex;align-items:center;position:relative}
+.nav a[aria-current="page"]::after{content:"";position:absolute;bottom:2px;left:0;right:0;height:2px;background:var(--gold)}
+.nav a:hover,.nav summary:hover{color:var(--gold)}
+.nav details{position:relative}
+.nav summary{cursor:pointer;gap:9px;list-style:none}
+.nav summary::-webkit-details-marker{display:none}
+.nav summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.nav details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.nav summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.subnav{position:absolute;top:100%;left:0;z-index:3;min-width:235px;margin:0;padding:7px 12px;list-style:none;background:var(--deep);border:1px solid #48605e;border-top:2px solid var(--gold)}
+.subnav a{font-size:.9375rem;display:flex;align-items:center;min-height:44px;padding-inline:7px}
+.button{min-height:52px;padding:12px 20px;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-weight:700;font-size:.9375rem;line-height:1.25;border:1px solid transparent;background:var(--gold);color:var(--deep)}
+.button:hover{background:#fff;color:var(--deep)}
+.toggle{display:none}
+.hero{display:grid;grid-template-columns:.87fr 1.13fr;align-items:stretch;padding-block:32px 26px}
+.hero-copy{align-self:center;padding:36px clamp(22px,4vw,64px) 36px 0}
+.kicker{font-size:.875rem;line-height:1.35;font-weight:700;letter-spacing:.135em;text-transform:uppercase}
+.hero .kicker{display:flex;align-items:center;gap:12px}
+h1{font-size:clamp(3.65rem,6.9vw,7.15rem);letter-spacing:-.022em;margin-block:23px 22px}
+h1 em{color:var(--olive)}
+.hero-copy>p:not(.kicker){font-size:clamp(1rem,1.35vw,1.18rem);max-width:34ch}
+.hero .button{margin-top:26px}
+.brand-curve{display:block;flex:none;width:100%;height:auto;color:var(--gold-ink);pointer-events:none}
+.curve-definitions{position:absolute;width:0;height:0;overflow:hidden}
+.properties-heading{position:relative;isolation:isolate}
+.properties-heading .brand-curve{position:absolute;z-index:-1;right:0;bottom:-14px;width:clamp(100px,13.5vw,210px);color:var(--gold);opacity:.35}
+.properties-heading h2{position:relative}
+.hero figure{position:relative;min-width:0;background:#c9c5b6}
+.hero figure img{height:100%;min-height:495px;max-height:680px;object-fit:cover;object-position:43% center}
+.hero-slide{opacity:0}
+.hero-slide:not(:first-child){position:absolute;inset:0}
+.hero-slide.is-current{opacity:1}
+
+.facts{padding-block:0 0}
+.facts ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
+.facts li{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;padding:18px 10px;font-weight:600;font-size:.9375rem}
+.facts svg{width:22px;height:22px;flex:none;color:var(--gold-ink);fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.facts li+li{border-left:1px solid var(--line)}
+.services{padding-block:clamp(54px,7vw,108px)}
+.section-head{margin-bottom:33px;display:flex;justify-content:space-between;align-items:end;gap:24px}
+.section-head>p{max-width:30ch;color:#3d4c43}
+h2{font-size:clamp(3.1rem,5.5vw,5.3rem);margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{border-bottom:1px solid var(--line);padding-bottom:24px;scroll-margin-top:16px}
+.card img{aspect-ratio:1.38;object-fit:cover}
+.card h3{font-size:2.5rem;margin:19px 0 8px}
+.card p{max-width:34ch}
+.detail{background:#eae4d5}
+.detail-inner{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:clamp(28px,7.5vw,120px);padding-block:clamp(46px,7vw,105px)}
+.detail figure{padding:0 24px 24px 0;position:relative;isolation:isolate}
+.detail figure::before{content:"";position:absolute;inset:24px 0 0 24px;background:#c09255;z-index:-1}
+.detail figure img{aspect-ratio:1.24;object-fit:cover;object-position:center 17%;clip-path:url(#logo-photo-corner)}
+.detail h2{max-width:12ch}
+.detail p:not(.kicker){max-width:38ch;margin-top:20px}
+.detail .detail-link{display:inline-flex;align-items:center;min-height:44px;margin-top:11px;font-weight:700}
+.detail h2 em{color:var(--olive)}
+.properties{background:var(--deep);color:var(--paper)}
+.properties-inner{padding-block:clamp(48px,6.5vw,96px);display:grid;grid-template-columns:1fr 1.06fr;gap:clamp(32px,6vw,90px)}
+.properties .kicker{color:var(--gold)}
+.properties h2{max-width:13ch}
+.property-list{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-self:center}
+.property-list article{border-top:1px solid #9d916f;padding-top:16px}
+.property-list h3{font-size:clamp(1.85rem,3vw,2.8rem);margin-bottom:9px}
+.property-list p{color:#e0e2d8}
+.consult{padding:clamp(32px,5vw,72px) var(--page-gutter);background:var(--paper)}
+.consult-inner{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);padding:0;max-width:none;border:1px solid #d8d4c9;border-radius:24px;overflow:hidden;background:#fffdf8}
+.consult-copy{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-width:0;padding:clamp(24px,4vw,60px);color:var(--paper);background:linear-gradient(0deg,#051e23 4%,#051e23f0 38%,#051e2399 64%,#051e2320 100%),url('assets/consultation-curtain.jpg') 42% 46% / cover,#051e23}
+.consult-copy .kicker{color:var(--gold)}
+.consult h2{max-width:13ch;font-size:clamp(2.65rem,4.1vw,4.6rem);line-height:1.02}
+.consult-copy>p:not(.kicker){margin:15px 0 24px;max-width:36ch;color:#e8e8df}
+.consult-contact{border-top:1px solid #ffffff45;padding-top:12px;width:100%;display:grid;gap:0}
+.consult-contact a{width:fit-content;max-width:100%;display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere;text-decoration-color:var(--gold)}
+.consult-contact address{margin-top:5px;font-style:normal;color:#e8e8df}
+.consult-phones{display:flex;flex-wrap:wrap;column-gap:18px}
+.enquiry-form{display:grid;gap:17px;align-content:center;min-width:0;padding:clamp(24px,4.5vw,70px)}
+.enquiry-form[hidden]{display:none}
+.enquiry-form h3{font:500 clamp(1.8rem,2.9vw,3.1rem)/1.04 DM,Arial,sans-serif;letter-spacing:-.045em;margin-bottom:4px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.enquiry-form label{display:grid;gap:6px;font-size:.9375rem;font-weight:600;min-width:0}
+.enquiry-form input,.enquiry-form textarea{width:100%;min-height:48px;border:1px solid #8b938a;background:#f5f4ee;color:var(--deep);padding:11px 13px;font:inherit;border-radius:9px}
+.enquiry-form input:focus,.enquiry-form textarea:focus{background:#fff}
+.enquiry-form textarea{min-height:112px;resize:vertical}
+.enquiry-form .button{justify-self:start;cursor:pointer;font-family:inherit}
+.form-note{font-size:.875rem;color:#3d4c43}
+.enquiry-form [role=status]:empty{display:none}
+.consult-inner noscript{padding:24px}
+@media(max-width:760px){.consult-copy{padding-top:clamp(96px,24vw,155px)}}
+@media(prefers-reduced-motion:no-preference){
+  .hero-slide{transition:opacity .75s ease}
+  .button,.toggle{transition:background-color .22s ease,border-color .22s ease}
+  .card img{transition:filter .35s ease}
+  @media(hover:hover) and (pointer:fine){
+    .card{transition:transform .28s ease,border-color .28s ease}
+    .card:hover{transform:translateY(-7px);border-color:var(--gold-ink)}
+    .card:hover img{filter:brightness(1.055)}
+  }
+  .enter{animation:enter .65s cubic-bezier(.2,.65,.3,1)}
+  @keyframes enter{from{opacity:.78;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+}
+.footer-main{display:grid;grid-template-columns:1.32fr .76fr 1.12fr .8fr;gap:clamp(22px,4vw,60px);padding-block:clamp(38px,5vw,72px)}
+.footer-main h2{font:700 1rem/1.4 DM,Arial,sans-serif;margin:0 0 12px;color:var(--gold)}
+.footer-main address{font-style:normal;margin-top:12px}
+.footer-main address,.footer-intro p{color:#dae0d9}
+.footer-intro .brand{width:154px;margin:5px 0 16px}
+.footer-intro p{max-width:28ch}
+.footer-links{margin:0;padding:0;list-style:none}
+.footer-links a,.footer-base a{display:inline-flex;align-items:center;min-height:44px;line-height:1.25;overflow-wrap:anywhere}
+.footer-links a{text-decoration-color:#8e9b93}
+.footer-links a:hover,.footer-base a:hover{color:var(--gold)}
+.footer-base{border-top:1px solid #48605e}
+.footer-base-inner{display:flex;justify-content:space-between;align-items:center;gap:6px 22px;flex-wrap:wrap;padding-block:10px;font-size:.9375rem;color:#dae0d9}
+.footer-base-links{display:flex;gap:clamp(16px,3vw,38px);flex-wrap:wrap}
+@media(max-width:1050px){.footer-main{grid-template-columns:1.1fr 1fr}}
+@media(max-width:520px){
+  .footer-main{grid-template-columns:1fr;gap:26px}
+  .footer-main nav .footer-links{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+  .footer-social .footer-links{display:flex;flex-wrap:wrap;gap:0 24px}
+}
+@media(max-width:920px){
+  .hero figure img{min-height:440px}
+  h1{font-size:clamp(3.25rem,7.5vw,5.7rem)}
+}
+@media(max-width:1190px){.header-cta{display:none}}
+@media(max-width:900px){
+  .header-inner{min-height:82px;gap:12px;flex-wrap:wrap}
+  .header-inner .brand{margin-block:7px}
+  .nav{width:100%;display:grid;align-items:start;gap:0;padding-bottom:14px}
+  .nav>a{width:fit-content}
+  .nav details{width:100%}
+  .subnav{position:static;border:0;border-left:1px solid #8b794f;padding:0 0 0 11px;margin-left:2px}
+  .js .toggle{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;color:var(--paper);background:transparent;border:1px solid #78898a;font:600 1rem DM,Arial,sans-serif;cursor:pointer}
+  .js .nav{display:none}
+  .js .nav[data-open]{display:grid}
+}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;gap:25px;padding-block:0 19px}
+  .hero-copy{padding:31px 0 0}
+  h1{font-size:clamp(3.45rem,10vw,5.45rem);margin-block:16px}
+  .hero .button{margin-top:19px}
+  .properties-heading .brand-curve{right:6px;width:clamp(86px,24vw,154px);bottom:-12px}
+  .hero figure img{min-height:0;height:auto;aspect-ratio:1.22;object-position:45% center}
+
+
+  .facts li{flex-direction:column;gap:7px;font-size:.875rem;padding:12px 5px;line-height:1.3}
+  .cards{gap:20px}
+  .section-head{display:block}
+  .section-head>p{margin-top:12px}
+  .detail-inner,.properties-inner,.consult-inner{grid-template-columns:1fr}
+  .detail-copy{grid-row:1}
+  .detail figure{max-width:560px;padding:0 14px 14px 0}
+  .detail figure::before{inset:14px 0 0 14px}
+}
+@media(max-width:560px){
+  .form-row{grid-template-columns:1fr}
+  .cards,.property-list{grid-template-columns:1fr;gap:25px}
+  .card img{aspect-ratio:1.62}
+}
+@media(max-width:340px){h1{font-size:3rem}}
+
+/* The photography sets the pace for this layout. */
+:root{--paper:#f5f4ef;--pad:clamp(18px,4.2vw,72px);--content-width:1600px;--page-gutter:max(var(--pad),calc((100% - var(--content-width)) / 2 + var(--pad)))}
+h1,h2,.card h3{font-family:DM,Arial,sans-serif;font-weight:500;letter-spacing:-.055em}
+header{position:absolute;z-index:5;inset:0 0 auto;background:transparent}
+.header-inner{min-height:84px;gap:16px}
+.header-inner>.nav{margin-left:auto}
+.header-inner .brand{width:154px;margin-block:12px 4px}
+.nav{gap:5px}
+.nav>a,.nav summary{border-radius:30px;padding:0 clamp(10px,1.1vw,17px);font-size:clamp(.875rem,1.1vw,1rem);background:rgb(255 255 255 / 30%);color:#fff;}
+.nav a[aria-current="page"]{background:#fff;color:var(--deep);box-shadow:inset 0 -2px 0 var(--gold)}
+.nav a[aria-current="page"]::after{display:none}
+.nav summary:hover,.nav>a:hover{background:#fff;color:var(--deep);}
+.nav a[aria-current="page"]:hover{background:var(--gold)}
+.subnav{border:1px solid #ffffff5c;border-radius:15px;background:#0b2225f5;margin-top:5px}
+.button{border-radius:32px;padding-inline:23px}
+.hero{display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;position:relative;overflow:hidden;max-width:none;min-height:clamp(630px,55vw,790px);border-radius:0 0 25px 25px;padding:116px var(--page-gutter) 24px;color:#fff;background:#172826;gap:25px}
+.hero figure{position:absolute;inset:0;z-index:-1}
+.hero figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100e0bb0 0%,#1c181467 48%,#201b160e 88%),linear-gradient(0deg,#14120ed1,transparent 67%),linear-gradient(180deg,#1b181272,transparent 28%);pointer-events:none}
+.hero figure img{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto;object-position:center}
+.hero-copy{align-self:stretch;padding:0}
+.hero-copy .kicker{color:var(--gold)}
+.hero h1{font-size:clamp(3rem,5.05vw,5.3rem);font-weight:400;letter-spacing:-.06em;line-height:1.04;max-width:18ch;margin-block:12px}
+.hero h1 br{display:none}
+.hero h1 em{display:inline-block;color:inherit;font-style:normal}
+.hero-copy>p:not(.kicker){color:#f3f0e7;max-width:39ch}
+.hero .button{margin-top:22px;margin-bottom:clamp(14px,2vw,26px);border:1px solid #ffffff9c;background:#ffffff24;color:#fff;backdrop-filter:blur(13px);box-shadow:inset 0 1px 0 #ffffff29}
+.hero .button:hover{background:#fff;color:var(--deep)}
+
+.facts ul{gap:0;border:0;border-top:1px solid #ffffff54;padding-top:14px}
+.facts li,.facts li+li{border:0;min-height:52px;justify-content:flex-start;padding:5px 0;text-align:left;gap:12px}
+.facts li+li{border-left:1px solid #ffffff40;padding-left:clamp(12px,2vw,28px)}
+.facts li span{display:grid;gap:3px;line-height:1.22}
+.facts li strong{font-size:clamp(1rem,1.45vw,1.3rem);font-weight:600;letter-spacing:-.025em}
+.facts li small{font-size:.84rem;font-weight:400;color:#eeeae0}
+.facts svg{color:var(--gold)}
+.section-head{margin-bottom:32px}
+.services h2{font-size:clamp(2.8rem,5vw,5rem);line-height:1.02}
+.cards{gap:28px 16px}
+.card{border:0;padding-bottom:4px}
+.card img{border-radius:17px;aspect-ratio:1.4;background:#dedbd2}
+.card h3{font-size:clamp(1.3rem,2vw,1.85rem);letter-spacing:-.035em;line-height:1.14;margin:13px 0 5px}
+.card a{text-decoration:none}
+.card a:hover{text-decoration:underline}
+.card p{font-size:.9375rem;color:#43524c}
+.card .service-more{display:inline-flex;align-items:center;min-height:44px;margin-top:1px;color:var(--gold-ink);font-size:.875rem;font-weight:700;text-decoration:underline;text-decoration-color:var(--gold)}
+.card .service-more:hover{color:#583900;text-decoration-color:currentColor}
+.detail{background:var(--paper);padding-inline:var(--page-gutter);padding-bottom:clamp(38px,6vw,82px)}
+.detail-inner{position:relative;max-width:none;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:480px;border-radius:23px;background:#102b2b;padding:clamp(25px,4vw,60px)}
+.detail figure{position:absolute;z-index:-1;inset:0 0 0 32%;padding:0;max-width:none}
+.detail figure::before{display:none}
+.detail figure img{height:100%;aspect-ratio:auto;clip-path:none;object-position:center 24%}
+.detail-inner::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#0a2426 12%,#0a2426dc 40%,transparent 82%);pointer-events:none}
+.detail-copy{max-width:520px;color:#fff;border:1px solid #ffffff52;border-radius:18px;padding:clamp(18px,3vw,43px);background:#082223aa;backdrop-filter:blur(12px)}
+.detail h2{font-size:clamp(2.4rem,4.5vw,4.4rem)}
+.detail h2 em{font-style:normal;color:var(--gold)}
+@media(max-width:900px){
+  .header-inner{min-height:79px}
+  .header-inner .brand{width:124px}
+  .nav{gap:3px;padding:10px;border-radius:16px;background:#0b2225fa}
+  .js .nav[data-open]{position:absolute;top:100%;left:var(--pad);right:var(--pad);width:auto;max-height:calc(100dvh - 100px);overflow:auto}
+  .nav>a,.nav summary{width:100%;padding-left:12px;background:transparent;color:var(--paper)}
+  .nav summary:hover,.nav>a:hover{background:#ffffff14;color:var(--paper)}
+  .subnav{background:transparent;margin-top:0;border:0;border-left:1px solid #8b794f;border-radius:0}
+  .js .toggle{border-radius:25px;background:#092124cf;border-color:#ffffff69}
+
+}
+@media(max-width:760px){
+  .hero{min-height:640px;padding-top:125px;gap:19px}
+  .hero figure img{object-position:43% center}
+  .hero figure::after{background:linear-gradient(0deg,#071716f5 0%,#071716b8 44%,#07171620 77%),linear-gradient(180deg,#0b1717ae,transparent 31%)}
+  .hero h1{font-size:clamp(2.75rem,8.8vw,4.35rem)}
+
+  .facts li,.facts li+li{align-items:flex-start;gap:7px;padding:0 6px 0 0}
+  .facts li+li{padding-left:8px}
+  .facts li strong{font-size:clamp(.95rem,3.2vw,1.2rem)}
+  .facts li small{font-size:.75rem}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 12px}
+  .card img{aspect-ratio:1.02}
+  .detail-inner{min-height:440px;align-items:flex-end}
+  .detail figure{inset:0}
+  .detail-inner::after{background:linear-gradient(0deg,#0a2426df,transparent 95%)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .detail-copy{transition:translate .25s ease}
+  .detail-panel:hover .detail-copy{translate:8px 0}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(circle 180px at var(--glow-x,50%) var(--glow-y,50%),rgb(233 182 78 / 19%) 0%,rgb(233 182 78 / 7%) 48%,transparent 100%)}
+  .hero[data-pointer-glow]::after{opacity:1}
+}
+.site-curtains{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .site-curtains{display:block;position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:none}
+  .site-curtains::before,.site-curtains::after{
+    content:"";position:absolute;inset-block:0;width:calc(50% + 1px);
+    background:linear-gradient(180deg,#051a1f80,transparent 38%,#03151ca8),
+      repeating-linear-gradient(93deg,#08232a 0%,#0b272d 1.6%,#133138 4.1%,#0a262c 7%,#08232a 9%);
+    box-shadow:inset -2px 0 rgb(233 182 78 / 50%);
+    translate:var(--curtain-start) 0;
+    scale:var(--curtain-facing) 1;
+    animation:curtain-open 2.25s cubic-bezier(.4,.04,.23,1) .18s both;
+  }
+  .site-curtains::before{left:0;--curtain-start:0%;--curtain-gather:-44%;--curtain-travel:-104%;--curtain-facing:1}
+  .site-curtains::after{right:0;--curtain-start:0%;--curtain-gather:44%;--curtain-travel:104%;--curtain-facing:-1}
+  @keyframes curtain-open{
+    0%{
+      translate:var(--curtain-start) 0;
+      clip-path:polygon(0 0,100% 0,100% 12%,100% 25%,100% 40%,100% 56%,100% 72%,100% 87%,100% 100%,0 100%);
+    }
+    56%{
+      translate:var(--curtain-gather) 0;
+      clip-path:polygon(0 0,96% 0,96% 12%,90% 25%,81% 40%,72% 56%,65% 72%,61% 87%,59% 100%,0 100%);
+    }
+    100%{
+      translate:var(--curtain-travel) 0;
+      clip-path:polygon(0 0,82% 0,77% 12%,66% 25%,57% 40%,50% 56%,43% 72%,40% 87%,38% 100%,0 100%);
+      visibility:hidden;
+    }
+  }
+}
+@supports (clip-path:shape(from 0 0, line to 100% 0, close)){
+  @media (prefers-reduced-motion:no-preference){
+    .site-curtains::before,.site-curtains::after{animation-name:curtain-drape}
+    @keyframes curtain-drape{
+      0%{
+        translate:var(--curtain-start) 0;
+        clip-path:shape(from 0 0, line to 100% 0, curve to 100% 53% with 100% 19% / 100% 37%, curve to 100% 100% with 100% 70% / 100% 88%, line to 0 100%, close);
+      }
+      49%{
+        translate:var(--curtain-gather) 0;
+        clip-path:shape(from 0 0, line to 96% 0, curve to 79% 53% with 97% 16% / 90% 37%, curve to 61% 100% with 69% 68% / 57% 89%, line to 0 100%, close);
+      }
+      100%{
+        translate:var(--curtain-travel) 0;
+        clip-path:shape(from 0 0, line to 79% 0, curve to 55% 53% with 79% 17% / 66% 37%, curve to 39% 100% with 46% 67% / 35% 89%, line to 0 100%, close);
+        visibility:hidden;
+      }
+    }
+  }
+}
+.site-curtains[data-cloth]::before,.site-curtains[data-cloth]::after{display:none}
+@media (hover:hover) and (pointer:fine){
+  .hero h1 [data-service-preview]:hover{color:var(--gold)}
+}
+.hero[data-service-hover] .hero-slide.is-current{opacity:0}
+.hero[data-service-hover] .hero-slide.is-hover-preview{opacity:1}
+.button-surface{display:none}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .button{position:relative;isolation:isolate}
+  .button-surface{display:grid;grid-template-rows:repeat(5,1fr);position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none}
+  .button-surface i{
+    --slat-delay:0ms;opacity:0;
+    background:linear-gradient(to bottom,#fff5,transparent 60%,#80551a20),var(--gold);
+    transform-origin:center 42%;
+  }
+  .hero .button-surface i{background:linear-gradient(to bottom,#fff5,transparent 60%,#80551a20),#e9dfcc}
+  .button-surface i:nth-child(2){--slat-delay:30ms}
+  .button-surface i:nth-child(3){--slat-delay:60ms}
+  .button-surface i:nth-child(4){--slat-delay:90ms}
+  .button-surface i:nth-child(5){--slat-delay:120ms}
+  .button:hover .button-surface i{animation:button-surface-open 1.4s cubic-bezier(.37,0,.24,1) var(--slat-delay) both}
+  @keyframes button-surface-open{
+    0%{opacity:1;transform:perspective(62px) rotateX(0deg)}
+    100%{opacity:0;transform:perspective(62px) rotateX(-88deg)}
+  }
+}
+.detail-link:focus-visible{color:var(--gold)}
+@media (hover:hover){
+  .detail-panel:hover .detail-link{color:var(--gold)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .detail-link{transition:color .22s ease}
+}
+</style>
+</head>
+<body id="top">
+<div class="site-curtains" aria-hidden="true"></div>
+<svg class="curve-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <filter id="brand-wordmark-gold" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.6 0 0 0 -.32"/></filter>
+  <symbol id="logo-curve" viewBox="0 0 130 118">
+    <path d="M127 3 C132 26 126 59 110 73 C97 86 84 88 65 91 C40 95 20 101 4 116" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <clipPath id="logo-photo-corner" clipPathUnits="objectBoundingBox">
+    <path d="M0 0 H1 V.55 C1 .67 .982 .756 .946 .809 C.912 .861 .879 .871 .83 .884 C.77 .9 .718 .927 .674 1 H0 Z"/>
+  </clipPath>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="The Curtain Fitters home"><img src="assets/curtain-wordmark.png" width="570" height="272" alt="The Curtain Fitters"></a>
+    <button class="toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <a href="#top" aria-current="page">Home</a>
+      <a href="https://www.thecurtainfitters.com/about">About</a>
+      <details name="header-services"><summary>Curtains</summary>
+        <ul class="subnav">
+          <li><a href="https://www.thecurtainfitters.com/curtains">Curtain Fitting</a></li>
+          <li><a href="https://www.thecurtainfitters.com/curtain-tracks">Curtain Tracks</a></li>
+          <li><a href="https://www.thecurtainfitters.com/curtain-poles">Curtain Poles</a></li>
+          <li><a href="https://www.thecurtainfitters.com/motorised-curtain-tracks">Motorised Curtain Tracks</a></li>
+        </ul>
+      </details>
+      <details name="header-services"><summary>Blinds</summary>
+        <ul class="subnav">
+          <li><a href="https://www.thecurtainfitters.com/vertical-blinds">Vertical Blinds</a></li>
+          <li><a href="https://www.thecurtainfitters.com/roman-blinds">Roman Blinds</a></li>
+          <li><a href="https://www.thecurtainfitters.com/roller-blinds">Roller Blinds</a></li>
+          <li><a href="https://www.thecurtainfitters.com/motorised-roller-blinds">Motorised Roller Blinds</a></li>
+          <li><a href="https://www.thecurtainfitters.com/blackout-blinds">Blackout Blinds</a></li>
+          <li><a href="https://www.thecurtainfitters.com/pleated-blinds">Pleated Blinds</a></li>
+          <li><a href="https://www.thecurtainfitters.com/venetian-blinds">Venetian Blinds</a></li>
+          <li><a href="https://www.thecurtainfitters.com/wooden-blinds">Wooden Blinds</a></li>
+          <li><a href="https://www.thecurtainfitters.com/motorised-blinds">Motorised Blinds</a></li>
+          <li><a href="https://www.thecurtainfitters.com/blind-track">Blind Tracks</a></li>
+        </ul>
+      </details>
+      <a href="#shutters">Shutters</a>
+      <a href="https://www.thecurtainfitters.com/trade-fitting">Trade Fitting</a>
+      <a href="#consultation">Contact</a>
+    </nav>
+    <a class="button header-cta" href="#consultation">Arrange a free consultation<span class="button-surface" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a>
+  </div>
+</header>
+<main id="main">
+  <section class="wrap hero" aria-labelledby="hero-heading">
+    <div class="hero-copy">
+      <p class="kicker">Made to measure</p>
+      <h1 id="hero-heading"><span data-service-preview="curtains">Curtains</span>, <span data-service-preview="blinds">blinds</span> <br><em>&amp; <span data-service-preview="shutters">shutters</span>.</em></h1>
+      <p>Expertly fitted for homes and businesses across Manchester, Stockport and Cheshire.</p>
+      <a class="button" href="#consultation">Arrange a free consultation<span class="button-surface" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a>
+    </div>
+    <figure aria-label="Curtain, blind and shutter fitting examples">
+      <img class="hero-slide is-current" src="assets/shutters.jpg" data-preview-image="shutters" alt="White shutters with adjustable louvres fitted along a row of windows" fetchpriority="high">
+      <img class="hero-slide" src="assets/alt.jpg" data-preview-image="curtains" alt="Full-height wave curtains hanging from a track that follows the corner of the room" aria-hidden="true" decoding="async" fetchpriority="low">
+      <img class="hero-slide" src="assets/pole.jpg" alt="White pinch-pleat curtains hung from rings on a black pole" aria-hidden="true" decoding="async" fetchpriority="low">
+      <img class="hero-slide" src="assets/roman.jpg" data-preview-image="blinds" alt="A grey Roman blind with neatly stacked folds" aria-hidden="true" decoding="async" fetchpriority="low">
+    </figure>
+  <div class="facts">
+    <ul aria-label="What to expect">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-2 7 3.5-1.8 2 1.8 2-1.8 3.5 1.8-2-7M10 9l1.3 1.3L14 7.7"/></svg><span><strong>Over 25 years</strong><small>of fitting experience</small></span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 20.5h19M4 20.5V12l5-4 5 4v8.5M14 20.5V4h6v16.5M8 20.5v-5h2v5M17 8h.1M17 12h.1M17 16h.1"/></svg><span><strong>Home &amp; commercial</strong><small>Professional fitting</small></span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H6a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5V9zM14 3.5V9h5.5M8 12h8M8 16h5"/></svg><span><strong>Bespoke quotes</strong><small>Tailored to your project</small></span></li>
+    </ul>
+  </div>
+  </section>
+  <section class="wrap services" aria-labelledby="services-heading">
+    <div class="section-head"><div><p class="kicker">What we fit</p><h2 id="services-heading">Find the right fit<br>for your windows.</h2></div><p>From a single blind to curtains and shutters throughout your property.</p></div>
+    <div class="cards">
+      <article class="card" id="curtains"><img src="assets/pole.jpg" alt="White pinch-pleat curtains on a black pole" loading="lazy"><h3><a href="https://www.thecurtainfitters.com/curtains">Curtains</a></h3><p>Made-to-measure curtains with tracks and poles fitted to suit your window.</p><a class="service-more" href="https://www.thecurtainfitters.com/curtains" aria-label="Read more about curtains">Read more</a></article>
+      <article class="card" id="blinds"><img src="assets/roman.jpg" alt="Grey Roman blind with neatly stacked folds" loading="lazy"><h3><a href="https://www.thecurtainfitters.com/roman-blinds">Roman blinds</a></h3><p>Soft folds and a tailored finish.</p><a class="service-more" href="https://www.thecurtainfitters.com/roman-blinds" aria-label="Read more about roman blinds">Read more</a></article>
+      <article class="card" id="shutters"><img src="assets/shutters.jpg" alt="White shutters with adjustable louvres" loading="lazy"><h3><a href="https://www.thecurtainfitters.com/shutters">Shutters</a></h3><p>Made to measure for control over light and privacy.</p><a class="service-more" href="https://www.thecurtainfitters.com/shutters" aria-label="Read more about shutters">Read more</a></article>
+      <article class="card" id="curtain-tracks"><img src="assets/hero.jpg" alt="Blue curtain fitted to a ceiling track" loading="lazy"><h3><a href="https://www.thecurtainfitters.com/curtain-tracks">Curtain tracks</a></h3><p>Made-to-measure tracks for straight and shaped windows.</p><a class="service-more" href="https://www.thecurtainfitters.com/curtain-tracks" aria-label="Read more about curtain tracks">Read more</a></article>
+      <article class="card" id="roller-blinds"><img src="assets/roller.jpg" alt="Roller blind fitted at a window" loading="lazy"><h3><a href="https://www.thecurtainfitters.com/roller-blinds">Roller blinds</a></h3><p>A simple style with blackout and motorised options.</p><a class="service-more" href="https://www.thecurtainfitters.com/roller-blinds" aria-label="Read more about roller blinds">Read more</a></article>
+      <article class="card" id="venetian-blinds"><img src="assets/venetian.jpg" alt="Venetian blinds with horizontal slats" loading="lazy"><h3><a href="https://www.thecurtainfitters.com/venetian-blinds">Venetian blinds</a></h3><p>Adjustable slats to let in as much light as you need.</p><a class="service-more" href="https://www.thecurtainfitters.com/venetian-blinds" aria-label="Read more about venetian blinds">Read more</a></article>
+    </div>
+  </section>
+  <section class="detail" aria-labelledby="detail-heading">
+    <div class="wrap detail-inner">
+      <figure>
+        <img src="assets/hero.jpg" alt="Detail of a blue curtain and the ceiling-mounted track it hangs from" loading="lazy">
+      </figure>
+      <div class="detail-panel">
+        <div class="detail-copy">
+          <p class="kicker">A closer look</p>
+          <h2 id="detail-heading">A track that follows <em>your window.</em></h2>
+          <p>From angled bays to straight runs, we fit made-to-measure tracks to suit the shape of your window. Choose from hand-operated, corded or electric options.</p>
+          <a class="detail-link" href="#curtains">Explore curtain fitting</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="properties" aria-labelledby="properties-heading">
+    <div class="wrap properties-inner">
+      <div class="properties-heading">
+        <p class="kicker">Manchester, Stockport &amp; Cheshire</p>
+        <h2 id="properties-heading">For homes &amp; businesses.</h2>
+        <svg class="brand-curve" viewBox="0 0 130 118" aria-hidden="true" focusable="false"><use href="#logo-curve"/></svg>
+      </div>
+      <div class="property-list">
+        <article><h3>At home</h3><p>From privacy in a front room to blackout blinds in a bedroom, find a fitting that suits the way you use the room.</p></article>
+        <article><h3>Commercial spaces</h3><p>Fitting for offices, schools, shops and restaurants, from a single blind to a full commercial specification.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="consult" id="consultation" aria-labelledby="consult-heading">
+    <div class="wrap consult-inner">
+      <div class="consult-copy">
+        <h2 id="consult-heading">Book a free consultation.</h2>
+        <p>We’ll visit your property, talk through your options and put together a quote for your windows.</p>
+        <div class="consult-contact">
+          <div class="consult-phones">
+            <a href="tel:+447973345477">07973 345 477</a>
+            <a href="tel:+441614459752">0161 445 9752</a>
+          </div>
+          <a href="mailto:mark@thecurtainfitters.com">mark@thecurtainfitters.com</a>
+          <address>22 Heyscroft Road, Manchester M20 4XL</address>
+        </div>
+      </div>
+      <form class="enquiry-form" id="enquiry-form" aria-labelledby="form-heading" hidden>
+        <h3 id="form-heading">Tell us what you’re planning.</h3>
+        <div class="form-row">
+          <label>Your name <input name="name" autocomplete="name" required></label>
+          <label>Email address <input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label>Phone number (optional) <input name="phone" type="tel" autocomplete="tel"></label>
+        <label>What would you like fitted? <textarea name="message" required></textarea></label>
+        <p class="form-note" id="form-note">The button opens an email draft. You can also use our <a href="https://www.thecurtainfitters.com/contact">online contact form</a>.</p>
+        <button class="button" type="submit" aria-describedby="form-note">Open email enquiry<span class="button-surface" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
+        <p class="form-note" role="status"></p>
+      </form>
+      <noscript><p><a href="https://www.thecurtainfitters.com/contact">Arrange a free consultation online</a></p></noscript>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-main">
+    <div class="footer-intro">
+      <a class="brand" href="#top" aria-label="The Curtain Fitters home"><img src="assets/curtain-wordmark.png" width="570" height="272" alt="The Curtain Fitters" loading="lazy"></a>
+      <p>Made-to-measure curtains, blinds and shutters, fitted across Manchester, Stockport and Cheshire.</p>
+    </div>
+    <nav aria-labelledby="footer-services">
+      <h2 id="footer-services">Fitting services</h2>
+      <ul class="footer-links">
+        <li><a href="#curtains">Curtains &amp; tracks</a></li>
+        <li><a href="#blinds">Blinds</a></li>
+        <li><a href="#shutters">Shutters</a></li>
+        <li><a href="https://www.thecurtainfitters.com/trade-fitting">Trade fitting</a></li>
+      </ul>
+    </nav>
+    <div class="footer-contact">
+      <h2>Contact</h2>
+      <ul class="footer-links">
+        <li><a href="tel:+447973345477">07973 345 477</a></li>
+        <li><a href="tel:+441614459752">0161 445 9752</a></li>
+        <li><a href="mailto:mark@thecurtainfitters.com">mark@thecurtainfitters.com</a></li>
+      </ul>
+      <address>22 Heyscroft Road<br>Manchester M20 4XL</address>
+    </div>
+    <div class="footer-social">
+      <h2>Follow us</h2>
+      <ul class="footer-links">
+        <li><a href="https://www.instagram.com/thecurtainfitters/">Instagram</a></li>
+        <li><a href="https://www.facebook.com/people/The-Curtain-FittersCom/100064171568196/">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-base">
+    <div class="wrap footer-base-inner">
+      <p>© The Curtain Fitters</p>
+      <div class="footer-base-links">
+        <a href="https://www.thecurtainfitters.com/privacy-policy">Privacy policy</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+  document.documentElement.classList.add('js');
+  const toggle = document.querySelector('.toggle');
+  const nav = document.querySelector('#site-nav');
+  function closeDropdowns() {
+    nav.querySelectorAll('details[open]').forEach(item => { item.open = false; });
+  }
+  function setMenu(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.toggleAttribute('data-open', open);
+    if (!open) closeDropdowns();
+  }
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') === 'false'));
+  nav.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || !link.getAttribute('href').startsWith('#')) return;
+    if (toggle.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      const destination = document.querySelector(link.hash);
+      destination.setAttribute('tabindex', '-1');
+      destination.focus({preventScroll:true});
+    }
+    closeDropdowns();
+  });
+  document.addEventListener('click', event => {
+    if (!nav.contains(event.target)) closeDropdowns();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const openDropdown = nav.querySelector('details[open]');
+    if (openDropdown) {
+      closeDropdowns();
+      openDropdown.querySelector('summary').focus();
+    } else if (toggle.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+  matchMedia('(max-width: 900px)').addEventListener('change', () => setMenu(false));
+  const form = document.querySelector('#enquiry-form');
+  form.hidden = false;
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const details = new FormData(form);
+    const body = [
+      'Hello The Curtain Fitters,',
+      '',
+      details.get('message').trim(),
+      '',
+      'Name: ' + details.get('name').trim(),
+      'Email: ' + details.get('email').trim(),
+      'Phone: ' + (details.get('phone').trim() || 'Not supplied')
+    ].join('\r\n');
+    const subject = encodeURIComponent('Free consultation enquiry');
+    form.querySelector('[role="status"]').textContent = 'If your email app did not open, you can use the online contact form above.';
+    location.href = 'mailto:mark@thecurtainfitters.com?subject=' + subject + '&body=' + encodeURIComponent(body);
+  });
+  const curtainLayer = document.querySelector('.site-curtains');
+  const curtainMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!curtainMotion.matches) {
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    if (context) {
+      canvas.width = Math.ceil(innerWidth * Math.min(devicePixelRatio, 1.5));
+      canvas.height = Math.ceil(innerHeight * Math.min(devicePixelRatio, 1.5));
+      canvas.style.cssText = 'display:block;width:100%;height:100%';
+      curtainLayer.append(canvas);
+      curtainLayer.dataset.cloth = '';
+
+      const width = canvas.width;
+      const height = canvas.height;
+      const columns = 136;
+      const rows = 20;
+      const weave = document.createElement('canvas');
+      weave.width = weave.height = 12;
+      const thread = weave.getContext('2d');
+      thread.fillStyle = '#d8ece814';
+      thread.fillRect(1, 0, 1, 12);
+      thread.fillRect(7, 0, 1, 12);
+      thread.fillRect(0, 3, 12, 1);
+      thread.fillStyle = '#01141630';
+      thread.fillRect(4, 0, 1, 12);
+      thread.fillRect(0, 9, 12, 1);
+      const fabricPattern = context.createPattern(weave, 'repeat');
+      let started;
+      const smooth = t => t * t * (3 - 2 * t);
+
+      function drawPanel(opening, mirror) {
+        context.save();
+        if (mirror) {
+          context.translate(width, 0);
+          context.scale(-1, 1);
+        }
+        const half = width / 2 + 2;
+        const gather = smooth(Math.min(1, opening * 1.13));
+        const panelWidth = half * (1 - .64 * gather);
+        const phase = mirror ? .42 : 0;
+        const points = [];
+        const lag = Math.sin(Math.PI * opening);
+        const flutter = v => lag * Math.sin(v * 8 - opening * 10 + phase) * (.012 + v * .026);
+        const folds = 10;
+
+        for (let col = 0; col <= columns; col++) {
+          const u = col / columns;
+          const edge = Math.sin(Math.PI * u);
+          const line = [];
+          for (let row = 0; row <= rows; row++) {
+            const v = row / rows;
+            const wave = u * Math.PI * 2 * folds + phase + v * (.34 + gather * 1.1) + lag * .24 * Math.sin(v * 5);
+            const depth = Math.sin(wave) * edge;
+            const sweep = half * (lag * (.15 * smooth(v) + .04 * Math.sin(Math.PI * v)) * u + flutter(v) * u * u);
+            const x = u * panelWidth - half * .42 * gather - sweep + depth * panelWidth * (.002 + gather * .004);
+            line.push([x, v * height]);
+          }
+          points.push(line);
+        }
+
+        for (let col = 0; col < columns; col++) {
+          const u = (col + .5) / columns;
+          const ridge = u * Math.PI * 2 * folds + phase;
+          const shade = v => {
+            const light = .5 + .5 * Math.cos(ridge + v * (.34 + gather * 1.1) + lag * .24 * Math.sin(v * 5));
+            return Math.pow(light, 1.45) * (20 + gather * 11) + 5 * (1 - v);
+          };
+          const gradient = context.createLinearGradient(0, 0, 0, height);
+          for (const stop of [0, .36, .7, 1]) {
+            const light = shade(stop);
+            const seam = col === columns - 1;
+            gradient.addColorStop(stop, seam
+              ? `rgb(${96 + light} ${78 + light} ${45 + light})`
+              : `rgb(${5 + light * .44} ${27 + light} ${32 + light * .94})`);
+          }
+          const left = points[col];
+          const right = points[col + 1];
+          context.beginPath();
+          context.moveTo(left[0][0], 0);
+          for (let row = 1; row <= rows; row++) context.lineTo(...left[row]);
+          for (let row = rows; row >= 0; row--) context.lineTo(right[row][0] + (col < columns - 1 ? .8 : 0), right[row][1]);
+          context.closePath();
+          context.fillStyle = gradient;
+          context.fill();
+        }
+        if (fabricPattern) {
+          const edge = points[columns];
+          context.save();
+          context.beginPath();
+          context.moveTo(0, 0);
+          for (const point of edge) context.lineTo(...point);
+          context.lineTo(0, height);
+          context.closePath();
+          context.clip();
+          context.globalAlpha = .46;
+          context.translate(-half * .42 * gather, 0);
+          context.fillStyle = fabricPattern;
+          context.fillRect(0, 0, half * 1.5, height);
+          context.restore();
+        }
+        context.restore();
+      }
+
+      function animateCurtains(now) {
+        if (curtainMotion.matches) {
+          curtainLayer.remove();
+          return;
+        }
+        started ??= now;
+        const elapsed = Math.max(0, now - started - 140);
+        const time = Math.min(1, elapsed / 2250);
+        const opening = smooth(time);
+        context.clearRect(0, 0, width, height);
+        drawPanel(opening, false);
+        drawPanel(smooth(Math.max(0, (time - .035) / .965)), true);
+        if (time < 1) requestAnimationFrame(animateCurtains);
+        else curtainLayer.remove();
+      }
+      animateCurtains(performance.now());
+    }
+  }
+
+  const hero = document.querySelector('.hero');
+  const pointerGlow = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  function hidePointerGlow() {
+    hero.removeAttribute('data-pointer-glow');
+  }
+  hero.addEventListener('pointermove', event => {
+    if (!pointerGlow.matches || event.pointerType !== 'mouse') return;
+    const bounds = hero.getBoundingClientRect();
+    hero.style.setProperty('--glow-x', (event.clientX - bounds.left) + 'px');
+    hero.style.setProperty('--glow-y', (event.clientY - bounds.top) + 'px');
+    hero.setAttribute('data-pointer-glow', '');
+  });
+  hero.addEventListener('pointerleave', hidePointerGlow);
+  pointerGlow.addEventListener('change', hidePointerGlow);
+  const slideshow = hero.querySelector('figure');
+  const slides = [...slideshow.querySelectorAll('.hero-slide')];
+  const serviceHover = matchMedia('(hover: hover) and (pointer: fine)');
+  let previewSlide;
+  function clearServicePreview() {
+    if (previewSlide) previewSlide.classList.remove('is-hover-preview');
+    previewSlide = undefined;
+    hero.removeAttribute('data-service-hover');
+  }
+  for (const item of hero.querySelectorAll('h1 [data-service-preview]')) {
+    const image = slides.find(slide => slide.dataset.previewImage === item.dataset.servicePreview);
+    item.addEventListener('pointerenter', event => {
+      if (!serviceHover.matches || event.pointerType !== 'mouse' || !image) return;
+      clearServicePreview();
+      previewSlide = image;
+      previewSlide.classList.add('is-hover-preview');
+      hero.setAttribute('data-service-hover', '');
+    });
+    item.addEventListener('pointerleave', () => {
+      if (previewSlide === image) clearServicePreview();
+    });
+  }
+  serviceHover.addEventListener('change', clearServicePreview);
+
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let currentSlide = 0;
+  let slideTimer;
+
+  function nextSlide() {
+    slides[currentSlide].classList.remove('is-current');
+    slides[currentSlide].setAttribute('aria-hidden', 'true');
+    currentSlide = (currentSlide + 1) % slides.length;
+    const active = slides[currentSlide];
+    active.classList.add('is-current');
+    active.removeAttribute('aria-hidden');
+  }
+  function updateSlideshow() {
+    clearInterval(slideTimer);
+    if (!motion.matches && !document.hidden) slideTimer = setInterval(nextSlide, 4500);
+  }
+  motion.addEventListener('change', updateSlideshow);
+  document.addEventListener('visibilitychange', updateSlideshow);
+  updateSlideshow();
+
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('enter');
+          reveal.unobserve(entry.target);
+        }
+      }
+    }, {threshold: .14});
+    document.querySelectorAll('.hero-copy, .section-head, .card, .detail figure, .detail-copy, .properties-inner > *').forEach(element => reveal.observe(element));
+  }
+
+</script>
+</body>
+</html>
