@@ -251,9 +251,9 @@ html[data-width="wide"] .hero{--wl:max(var(--gut),(100vw - 1560px) / 2)}
 html[data-width="full"] .hero{--wl:var(--gut)}
 .hero .head{position:relative}
 .hchev{--ah:min(78vh,760px);position:absolute;z-index:1;top:0;bottom:0;left:calc(-1 * min(44vh,420px));width:calc(var(--ah) * 1.36);pointer-events:none;transform:translate3d(calc(var(--sy,0) * .9px),0,0);opacity:calc(1 - var(--sy,0) / 900);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 26%,#000 74%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 26%,#000 74%,transparent 100%)}
-.hchev svg{position:absolute;top:0;height:100%;width:calc(var(--ah) * .8);overflow:visible}
-.hchev .h2c{left:0;fill:url(#hcFillB);animation:chev-in 1.6s cubic-bezier(.16,1,.3,1) .2s both}
-.hchev .h1c{left:36%;fill:url(#hcFillA);animation:chev-in 1.6s cubic-bezier(.16,1,.3,1) .05s both}
+.hchev svg{position:absolute;top:50%;height:calc(var(--ah) * 2.2);width:calc(var(--ah) * 1.4);margin-top:calc(var(--ah) * -1.1);overflow:visible}
+.hchev .h2c{left:calc(var(--ah) * -.6);fill:url(#hcFillB);animation:chev-in 1.6s cubic-bezier(.16,1,.3,1) .2s both}
+.hchev .h1c{left:calc(var(--ah) * -.1104);fill:url(#hcFillA);animation:chev-in 1.6s cubic-bezier(.16,1,.3,1) .05s both}
 html[data-chev="outline"] .hchev .h1c,html[data-chev="outline"] .hchev .h2c{fill:none;stroke:rgba(255,75,82,.55);stroke-width:1.5;vector-effect:non-scaling-stroke}
 @keyframes chev-in{from{transform:translate3d(-60%,0,0);opacity:0}}
 /* hero content drifts up and fades as you leave */
@@ -620,8 +620,8 @@ footer.foot{background:radial-gradient(50% 80% at 85% 0%,rgba(36,99,214,.32),rgb
           <linearGradient id="hcFillA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e31e24" stop-opacity="0"/><stop offset="1" stop-color="#e31e24" stop-opacity=".5"/></linearGradient>
           <linearGradient id="hcFillB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e31e24" stop-opacity="0"/><stop offset="1" stop-color="#e31e24" stop-opacity=".22"/></linearGradient>
         </defs></svg>
-        <svg class="h2c" viewBox="0 0 80 100" preserveAspectRatio="none"><polygon points="0,0 30,0 80,50 30,100 0,100 50,50"/></svg>
-        <svg class="h1c" viewBox="0 0 80 100" preserveAspectRatio="none"><polygon points="0,0 30,0 80,50 30,100 0,100 50,50"/></svg>
+        <svg class="h2c" viewBox="-60 -60 140 220"><polygon points="-60,-60 -30,-60 80,50 -30,160 -60,160 50,50"/></svg>
+        <svg class="h1c" viewBox="-60 -60 140 220"><polygon points="-60,-60 -30,-60 80,50 -30,160 -60,160 50,50"/></svg>
       </div>
       <div class="wrap in">
         <div class="copy">
