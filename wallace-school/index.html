@@ -52,6 +52,9 @@ a{color:inherit}
 p{margin:0}
 ::selection{background:var(--blue);color:#fff}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+.night :focus-visible,.hero :focus-visible,.top :focus-visible,.close :focus-visible,footer :focus-visible,.band :focus-visible{outline-color:#fff}
+html{accent-color:var(--red);scrollbar-color:rgba(10,19,48,.45) var(--paper)}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:var(--paper)}::-webkit-scrollbar-thumb{background:rgba(10,19,48,.38);border-radius:8px;border:3px solid var(--paper)}::-webkit-scrollbar-thumb:hover{background:rgba(10,19,48,.6)}
 .tnum{font-variant-numeric:tabular-nums}
 h1,h2,h3{font-family:var(--f);font-weight:var(--h-weight);letter-spacing:var(--h-track);line-height:1.04;margin:0;text-wrap:balance}
 h1{font-size:clamp(2.6rem,5.4vw,5.4rem)}
@@ -127,7 +130,7 @@ html[data-logochev="off"] .lg-c{display:none}
 .sheet .btn .lb{flex:1}
 
 /* Sections */
-main>section{position:relative;min-height:calc(var(--h,1) * 100svh);display:flex;flex-direction:column;justify-content:center;padding:clamp(88px,11vh,128px) 0}
+main>section{position:relative;display:flex;flex-direction:column;justify-content:center;padding:clamp(96px,13vh,152px) 0}
 .sec-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(36px,6vh,64px)}
 
 /* Hero: night ground with a livery-blue glow (like the closing panel), copy left,
@@ -265,14 +268,18 @@ html[data-chev="outline"] .hchev .h1c,html[data-chev="outline"] .hchev .h2c{fill
 .sprog i{position:absolute;left:0;top:0;width:4px;height:72px;background:var(--red);border-radius:2px 0 0 2px;transform:translate3d(0,calc(var(--sp,0) * (100vh - 72px)),0)}
 /* headings wipe in left to right */
 @property --wp{syntax:"<percentage>";inherits:false;initial-value:140%}
-.js-motion .wipe{--wp:-10%;-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--wp) - 35%),rgba(0,0,0,.08) var(--wp));mask-image:linear-gradient(90deg,#000 calc(var(--wp) - 35%),rgba(0,0,0,.08) var(--wp));transition:--wp 1.7s cubic-bezier(.33,0,.15,1)}
+.js-motion .wipe{--wp:-10%;-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--wp) - 35%),rgba(0,0,0,.18) var(--wp));mask-image:linear-gradient(90deg,#000 calc(var(--wp) - 35%),rgba(0,0,0,.18) var(--wp));transition:--wp 1.2s cubic-bezier(.22,1,.36,1)}
 .js-motion .wipe.is-in{--wp:140%}
 /* steps: pinned, big numerals pass behind (desktop) */
 .steps .panel{position:relative;overflow:hidden}
 .steps .panel>*:not(.ghost){position:relative;z-index:1}
 .ghost{position:absolute;right:clamp(12px,3vw,56px);top:62%;z-index:0;font:200 clamp(9rem,17vw,17rem)/.8 var(--f);letter-spacing:-.07em;color:rgba(255,255,255,.85);pointer-events:none;transform:translate3d(0,calc(-50% + var(--gy,0) * 1%),0);opacity:var(--go,1)}
-html.pinned .steps{height:300svh;min-height:0;display:block}
+html.pinned .steps{height:250svh;min-height:0;display:block}
 html.pinned .steps .split{position:sticky;top:0;height:100svh;min-height:0}
+html.pinned .steps .panel{padding-top:136px;padding-bottom:40px}
+html.pinned .steps .lede{margin-bottom:24px}
+html.pinned .stepper ul{margin:12px 0 14px}
+html.pinned .pk{margin-top:22px}
 @media (prefers-reduced-motion:reduce){.hchev svg{animation:none}.hero .in,.shot,.hchev{transform:none!important;opacity:1!important}}
 
 /* Audience: statement with red highlight, then three columns */
@@ -657,7 +664,7 @@ footer.foot{background:radial-gradient(50% 80% at 85% 0%,rgba(36,99,214,.32),rgb
     <div class="wrap">
       <div class="top-row">
         <h2 class="statement" id="who-title">A training school, <span class="red">not a broker.</span> Our own lorries, our own instructors.</h2>
-        <p class="lede scrub">Book with us directly and you train in Wallace vehicles with Wallace instructors, whether you are starting out, moving up or training a whole team.</p>
+        <p class="lede">Book with us directly and you train in Wallace vehicles with Wallace instructors, whether you are starting out, moving up or training a whole team.</p>
       </div>
       <div class="aud">
         <a class="fx" href="https://www.wallaceschool.co.uk/driver-training/hgv-driver-training"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3.2v2.8h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg></span><h3>New drivers</h3><p>From provisional licence to your first lorry test, with the paperwork arranged for you.</p><span class="go">Start here<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
@@ -808,7 +815,7 @@ footer.foot{background:radial-gradient(50% 80% at 85% 0%,rgba(36,99,214,.32),rgb
     <div class="wrap">
       <div class="sec-head">
         <h2 id="nums-title">Sixty years of lorry training</h2>
-        <p class="lede scrub">Fully accredited, fully owned and spread around London, so the training fits round your life.</p>
+        <p class="lede">Fully accredited, fully owned and spread around London, so the training fits round your life.</p>
       </div>
       <div class="grid">
         <div class="cell fx"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div class="n tnum">1963</div><p>The year Wallace started training drivers</p></div>
@@ -825,7 +832,7 @@ footer.foot{background:radial-gradient(50% 80% at 85% 0%,rgba(36,99,214,.32),rgb
     <div class="wrap">
       <div>
         <h2 id="centres-title">Seven centres around the M25</h2>
-        <p class="lede scrub">Every centre has its own lorries and instructors, so you train close to home.</p>
+        <p class="lede">Every centre has its own lorries and instructors, so you train close to home.</p>
         <ul class="clist" aria-label="Training centres">
           <li data-pin="luton"><i></i>Luton</li>
           <li data-pin="watford"><i></i>Watford</li>
