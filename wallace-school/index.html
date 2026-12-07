@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var d=document.documentElement,K=['accent','pair','tone','courses','width','chev','logochev'],q=new URLSearchParams(location.search),admin=q.get('user')==='admin';try{if(admin)sessionStorage.setItem('ws-admin','1');else if(sessionStorage.getItem('ws-admin')==='1')admin=true;}catch(e){}if(admin){d.classList.add('is-admin');try{var s=JSON.parse(localStorage.getItem('ws-playground-v9')||'{}');K.forEach(function(k){if(s[k])d.setAttribute('data-'+k,s[k]);});}catch(e){}}K.forEach(function(k){if(q.get(k))d.setAttribute('data-'+k,q.get(k));});})();</script>
+<script>(function(){var d=document.documentElement,K=['accent','pair','tone','courses','width','chev','logochev'],q=new URLSearchParams(location.search),admin=q.get('user')==='admin';try{sessionStorage.removeItem('ws-admin');}catch(e){}if(admin){d.classList.add('is-admin');try{var s=JSON.parse(localStorage.getItem('ws-playground-v9')||'{}');K.forEach(function(k){if(s[k])d.setAttribute('data-'+k,s[k]);});}catch(e){}}K.forEach(function(k){if(q.get(k))d.setAttribute('data-'+k,q.get(k));});})();</script>
 <title>HGV and LGV Driver Training in London | Wallace School of Transport (concept)</title>
 <meta name="description" content="HGV, LGV, Driver CPC, forklift, HIAB and ADR training from Wallace School of Transport. Our own lorries and instructors at seven centres across London and the South East since 1963.">
 <meta name="page-type" content="service">
@@ -982,7 +982,7 @@ footer.foot{background:radial-gradient(50% 80% at 85% 0%,rgba(36,99,214,.32),rgb
     <option value="rows">2 · Photo rows with course pills</option>
     <option value="index">3 · Big course index</option>
   </select></label>
-  <div class="row"><button class="reset" type="button">Reset to defaults</button><span class="hint">Admin only · saved in this browser</span></div>
+  <div class="row"><button class="reset" type="button">Reset to defaults</button><span class="hint">Shown only with ?user=admin</span></div>
 </form>
 
 <script>
