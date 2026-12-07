@@ -104,11 +104,12 @@ em.hl{font-style:normal;color:var(--blue)}
 .bar nav{display:flex;gap:clamp(4px,1.2vw,20px);margin:0 auto}
 .bar nav a{display:flex;align-items:center;min-height:48px;padding:0 16px;font-size:16.5px;text-decoration:none;color:#fff;border-radius:var(--r);transition:background-color .2s,color .2s}
 .bar nav a:hover{background:rgba(255,255,255,.1)}
-.bar .tel{font-size:14.5px;font-weight:500;text-decoration:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;color:#fff;border-radius:var(--r);background:rgba(255,255,255,.1);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background-color .2s}
+.bar .tel{font-size:14.5px;font-weight:500;text-decoration:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;color:#fff;border-radius:var(--r);background:rgba(255,255,255,.1);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background-color .2s}
 .bar .tel:hover{background:rgba(255,255,255,.18)}
 .bar .tel svg{width:16px;height:16px}
-.bar .btn{min-height:44px}
-.bar .btn .ar{width:44px;background:var(--red);color:#fff}
+.bar .btn{min-height:48px;margin-left:14px}
+.bar .btn .lb{padding:0 24px}
+.bar .btn .ar{width:48px;background:var(--red);color:#fff}
 .bar .btn .lb{background:#fff;color:var(--ink)}
 .bar .btn:hover .lb{background:var(--mist)}
 .bar .btn:hover .ar{background:#c11d25}
@@ -244,14 +245,14 @@ html[data-width="full"] .hero .wrap{max-width:none}
 /* ---- Motion after the Lodisna reference ---- */
 /* red chevron sweeping through the hero */
 .chev{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.chev svg{position:absolute;left:clamp(-30px,1vw,20px);bottom:-2vh;width:min(30vw,440px);aspect-ratio:1;overflow:visible;transform:translate3d(calc(var(--sy,0) * .42px),calc(var(--sy,0) * -.42px),0);will-change:transform}
+.chev svg{position:absolute;left:-6vw;top:50%;height:min(78vh,760px);aspect-ratio:130/100;overflow:visible;transform:translate3d(calc(var(--sy,0) * .9px),-50%,0);will-change:transform}
 .chev .c{animation:chev-in 1.9s cubic-bezier(.16,1,.3,1) both}
 .chev .c2{animation-delay:.18s}
 .chev .c1 polygon{fill:none;stroke:url(#chevStroke);stroke-width:1.6;vector-effect:non-scaling-stroke}
 .chev .c2 polygon{fill:none;stroke:url(#chevStroke);stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:.55}
 html[data-chev="gradient"] .chev .c1 polygon{fill:url(#chevFill);stroke:none}
 html[data-chev="gradient"] .chev .c2 polygon{fill:url(#chevFill);stroke:none;opacity:.5}
-@keyframes chev-in{from{transform:translate3d(-14%,14%,0);opacity:0}to{transform:none;opacity:1}}
+@keyframes chev-in{from{transform:translate3d(-22%,0,0);opacity:0}to{transform:none;opacity:1}}
 /* hero content drifts up and fades as you leave */
 .hero .in{transform:translate3d(0,calc(var(--sy,0) * -.22px),0);opacity:calc(1 - var(--sy,0) / 1100)}
 .shot{transform:scale(calc(1 + var(--sy,0) * .00012))}
@@ -611,13 +612,13 @@ footer.foot{background:radial-gradient(50% 80% at 85% 0%,rgba(36,99,214,.32),rgb
       <img data-k="scania" alt="" data-clean="https://images.unsplash.com/photo-1670509295484-df0c2512fec4?auto=format&fit=crop&w=2400&q=80">
       <img data-k="tipper" src="https://images.unsplash.com/photo-1627408840712-d008e21dfdd5?auto=format&fit=crop&w=2400&q=72" alt="" loading="lazy">
         </figure>
-      <div class="chev" aria-hidden="true"><svg viewBox="0 0 100 100">
+      <div class="chev" aria-hidden="true"><svg viewBox="0 0 130 100">
         <defs>
-          <linearGradient id="chevStroke" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="100" y2="0"><stop offset=".5" stop-color="#ff4b52" stop-opacity="0"/><stop offset=".8" stop-color="#ff4b52" stop-opacity=".4"/><stop offset="1" stop-color="#ff4b52" stop-opacity=".75"/></linearGradient>
-          <linearGradient id="chevFill" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="100" y2="0"><stop offset=".5" stop-color="#e31e24" stop-opacity="0"/><stop offset="1" stop-color="#e31e24" stop-opacity=".38"/></linearGradient>
+          <linearGradient id="chevStroke" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="130" y2="0"><stop offset="0" stop-color="#ff4b52" stop-opacity="0"/><stop offset=".3" stop-color="#ff4b52" stop-opacity=".12"/><stop offset="1" stop-color="#ff4b52" stop-opacity=".8"/></linearGradient>
+          <linearGradient id="chevFill" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="130" y2="0"><stop offset="0" stop-color="#e31e24" stop-opacity="0"/><stop offset="1" stop-color="#e31e24" stop-opacity=".42"/></linearGradient>
         </defs>
-        <g class="c c2" transform="translate(-24 24)"><polygon points="0,0 100,0 100,100 78,78 78,22 22,22"/></g>
-        <g class="c c1"><polygon points="0,0 100,0 100,100 78,78 78,22 22,22"/></g>
+        <g class="c c2"><polygon points="0,0 30,0 80,50 30,100 0,100 50,50"/></g>
+        <g class="c c1" transform="translate(50 0)"><polygon points="0,0 30,0 80,50 30,100 0,100 50,50"/></g>
       </svg></div>
       <div class="wrap in">
         <div class="copy">
