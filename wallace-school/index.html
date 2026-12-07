@@ -451,13 +451,13 @@ html.pinned .dots i{--df:var(--fp,0)}
 .post p{color:var(--muted);font-size:15px}
 
 /* Close */
-.close{padding:12px!important;background:var(--paper)}
-.close .panel{position:relative;min-height:calc(100svh - 24px);border-radius:var(--r-lg);overflow:hidden;background:var(--night);color:#fff;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:clamp(28px,5vw,72px);padding:clamp(88px,11vh,120px) clamp(20px,5vw,72px)}
+.close{padding:clamp(64px,10vh,112px) var(--gut)!important;background:var(--paper);min-height:auto!important}
+.close .panel{position:relative;width:100%;max-width:var(--wrap);margin:0 auto;box-sizing:border-box;min-height:0;border-radius:var(--r-lg);overflow:hidden;background:var(--night);color:#fff;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:clamp(28px,5vw,72px);padding:clamp(88px,11vh,120px) clamp(20px,5vw,72px)}
 .close .panel::before{content:"";position:absolute;right:-20%;top:-30%;width:80%;height:120%;border-radius:50%;background:radial-gradient(closest-side,rgba(36,99,214,.55),rgba(36,99,214,0));pointer-events:none}
 .close .panel>*{position:relative}
 .close h2{font-size:clamp(2.4rem,4.6vw,4.6rem)}
 .close p{color:var(--muted-night);margin-top:18px;max-width:44ch}
-.close .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.close .acts{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
 .close figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:519/346;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .close figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .close figure:hover img{transform:scale(1.03)}
@@ -510,7 +510,7 @@ footer.foot{background:radial-gradient(50% 80% at 85% 0%,rgba(36,99,214,.32),rgb
   .crow{grid-template-columns:1fr}
   .cindex{grid-template-columns:1fr}
   main>section{min-height:auto}
-  .close .panel{min-height:calc(100svh - 24px)}
+  .close .panel{min-height:0}
   .rings{flex-wrap:wrap}
   .foot-grid{grid-template-columns:1fr 1fr}
   .foot-grid>div:first-child{grid-column:1/-1}
