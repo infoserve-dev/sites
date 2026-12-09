@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-hover="b d" data-menu="line">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1000,7 +1000,7 @@
     })();
   </script>
   <style>
-    /* ===== Hover options (admin panel test). No data-hover = the current hover. ===== */
+    /* ===== Hover options. Default is B + D on cards and M1 on the menu (set on <html>); the admin panel can switch them. ===== */
     @media (hover: hover) and (pointer: fine) {
       /* Shared by every option: no picture zoom, so the artwork is never cropped; quick, consistent timing */
       html[data-hover] :is(.hc, .ktile, .nfeat, .ncard, .card, .posts a) { transition: transform .2s var(--ease), box-shadow .25s var(--ease); }
@@ -1057,8 +1057,8 @@
     <label>Hero gradient <select data-k="fade"><option value="">None</option><option value="top">Top</option><option value="bottom">Bottom</option><option value="both">Top and bottom</option></select></label>
     <label>Crop marks <select data-k="crop"><option value="">On</option><option value="off">Off</option></select></label>
     <label>Frame colour <select data-k="frame"><option value="">Cream</option><option value="white">White</option></select></label>
-    <label>Card hover <select data-k="hover"><option value="">Current (lift + zoom)</option><option value="a">A. Quiet lift</option><option value="b">B. Gallery light</option><option value="c">C. Mount widens</option><option value="d">D. Caption draw</option><option value="b d">B + D</option><option value="a d">A + D</option></select></label>
-    <label>Menu hover <select data-k="menu"><option value="">Current (fade)</option><option value="line">M1. Underline draw</option><option value="italic">M2. Italic swap</option><option value="dim">M3. Dim the others</option><option value="dot">M4. Dot</option></select></label>
+    <label>Card hover <select data-k="hover"><option value="">Old (lift + zoom)</option><option value="a">A. Quiet lift</option><option value="b">B. Gallery light</option><option value="c">C. Mount widens</option><option value="d">D. Caption draw</option><option value="b d">B + D (default)</option><option value="a d">A + D</option></select></label>
+    <label>Menu hover <select data-k="menu"><option value="">Old (fade)</option><option value="line">M1. Underline draw (default)</option><option value="italic">M2. Italic swap</option><option value="dim">M3. Dim the others</option><option value="dot">M4. Dot</option></select></label>
   </div>
   <script>
     (function () {
@@ -1068,7 +1068,7 @@
       var panel = document.querySelector('.adm'), open = document.querySelector('.adm-open');
       panel.hidden = false;
       panel.querySelectorAll('select').forEach(function (sel) {
-        var k = sel.getAttribute('data-k'); sel.value = q.get(k) || '';
+        var k = sel.getAttribute('data-k'); sel.value = q.get(k) || root.getAttribute('data-' + k) || '';
         sel.addEventListener('change', function () {
           if (sel.value) { root.setAttribute('data-' + k, sel.value); q.set(k, sel.value); } else { root.removeAttribute('data-' + k); q.delete(k); }
           history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
