@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB" data-menu="line" data-max="1600">
+<html lang="en-GB" data-menu="line" data-max="2600">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1003,11 +1003,12 @@
     })();
   </script>
   <style>
-    /* ===== Max width (admin panel test): caps the content between the outer grid lines; backgrounds stay full width ===== */
+    /* ===== Max width: caps the content between the outer grid lines on very wide screens; backgrounds stay full width. Default 2600px (full width on normal screens); the admin panel can switch it. ===== */
     html[data-max="1440"] { --max-w: 1440px; }
     html[data-max="1600"] { --max-w: 1600px; }
     html[data-max="1720"] { --max-w: 1720px; }
-    html:is([data-max="1440"], [data-max="1600"], [data-max="1720"]) { --pad: max(var(--pad-base), (100vw - var(--max-w)) / 2); --page: min(100vw, var(--max-w) + 96px); }
+    html[data-max="2600"] { --max-w: 2600px; }
+    html:is([data-max="1440"], [data-max="1600"], [data-max="1720"], [data-max="2600"]) { --pad: max(var(--pad-base), (100vw - var(--max-w)) / 2); --page: min(100vw, var(--max-w) + 96px); }
     /* ===== Hover options. Default: cards lift + zoom with the hero crop marks brightening; M1 underline on the menu (data-menu on <html>). The admin panel can switch them. ===== */
     @property --cm-c { syntax: "<color>"; inherits: true; initial-value: transparent; }
     .hero-car .hc::after { transition: --cm-c .25s ease; }
@@ -1069,7 +1070,7 @@
     <label>Crop marks <select data-k="crop"><option value="">On</option><option value="off">Off</option></select></label>
     <label>Frame colour <select data-k="frame"><option value="">Cream</option><option value="white">White</option></select></label>
     <label>Card hover <select data-k="hover"><option value="">Lift + zoom + crop marks (default)</option><option value="a">A. Quiet lift</option><option value="b">B. Gallery light</option><option value="c">C. Mount widens</option><option value="d">D. Caption draw</option><option value="b d">B + D</option><option value="a d">A + D</option></select></label>
-    <label>Max width <select data-k="max"><option value="off">Off (full width)</option><option value="1440">1440px</option><option value="1600">1600px (default)</option><option value="1720">1720px</option></select></label>
+    <label>Max width <select data-k="max"><option value="off">Off (full width)</option><option value="1440">1440px</option><option value="1600">1600px</option><option value="1720">1720px</option><option value="2600">2600px (default)</option></select></label>
     <label>Menu hover <select data-k="menu"><option value="">Old (fade)</option><option value="line">M1. Underline draw (default)</option><option value="italic">M2. Italic swap</option><option value="dim">M3. Dim the others</option><option value="dot">M4. Dot</option></select></label>
   </div>
   <script>
