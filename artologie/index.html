@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB" data-menu="line">
+<html lang="en-GB" data-menu="line" data-max="1600">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,7 +27,9 @@
       --shadow: color-mix(in srgb, var(--blue) 45%, transparent);
       --serif: 'loretta-display', 'loretta', Georgia, serif;
       --sans: 'Instrument Sans', system-ui, sans-serif;
-      --pad: clamp(20px, 3.3vw, 48px);
+      --pad-base: clamp(20px, 3.3vw, 48px); /* side spacing below the max width */
+      --pad: var(--pad-base); /* grows on wide screens when data-max caps the page */
+      --page: 100vw; /* page width used to size the hero; capped by data-max */
       --ease: cubic-bezier(.23, 1, .32, 1);
     }
     * { box-sizing: border-box; }
@@ -60,7 +62,7 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='5' seed='11' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23fff' surfaceScale='2.4'%3E%3CfeDistantLight azimuth='225' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"); background-size: 420px; }
 
     /* The open grid: three hairline columns through the paper sections */
-    .grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--pad) * 2); padding: clamp(64px, 8vw, 120px) calc(var(--pad) * 1.5); border-top: 1px solid var(--line); }
+    .grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--pad-base) * 2); padding: clamp(64px, 8vw, 120px) calc(var(--pad) + var(--pad-base) / 2); border-top: 1px solid var(--line); }
     .grid::before { content: ""; position: absolute; inset: 0 var(--pad); pointer-events: none; border-left: 1px solid var(--line); border-right: 1px solid var(--line);
       background: linear-gradient(var(--line), var(--line)) 50% 0 / 1px 100% no-repeat; }
     .grid > * { position: relative; }
@@ -93,8 +95,8 @@
     .hero-mark { position: absolute; left: -1.4vw; right: -1.4vw; bottom: 0; opacity: var(--word-op, .07); aspect-ratio: 4040 / 388; translate: 0 var(--mark-crop, 14%); background: var(--paper); -webkit-mask: url(img/artologie-wordmark.svg) center / 100% 100% no-repeat; mask: url(img/artologie-wordmark.svg) center / 100% 100% no-repeat; pointer-events: none; animation: rise 1.4s var(--ease) both; display: none; }
     html[data-word="mark"] .hero-mark { display: block; }
     html[data-word="mark"] .hero-word { display: none; }
-    .hero-copy { position: absolute; z-index: 4; left: calc(25% + var(--pad) / 2); top: calc(var(--hl-top, 104px) + (100% - var(--hl-top, 104px)) / 2); translate: -50% -50%; width: fit-content; max-width: calc(50vw - var(--pad) * 2 - 40px); display: grid; gap: 36px; }
-    .hero-copy h1 { font: 400 clamp(46px, 6.5vw - 31px, 120px)/.94 var(--serif); letter-spacing: -.025em; white-space: nowrap; } /* big two-line strapline: sized so "Everyday Wonder." fills the left half */
+    .hero-copy { position: absolute; z-index: 4; left: calc(25% + var(--pad) / 2); top: calc(var(--hl-top, 104px) + (100% - var(--hl-top, 104px)) / 2); translate: -50% -50%; width: fit-content; max-width: calc(var(--page) / 2 - var(--pad-base) * 2 - 40px); display: grid; gap: 36px; }
+    .hero-copy h1 { font: 400 clamp(46px, var(--page) * .065 - 31px, 120px)/.94 var(--serif); letter-spacing: -.025em; white-space: nowrap; } /* big two-line strapline: sized so "Everyday Wonder." fills the left half */
     .hero-copy .intro-p { max-width: 34em; margin-left: clamp(16px, 1.6vw, 40px); } /* intro set in from the headline, narrower than it */
     .hero-copy p { font: 400 var(--body)/1.55 var(--sans); max-width: calc(40ch + 60px); }
     .hero-copy .intro-p { text-indent: 0; }
@@ -111,7 +113,7 @@
 
 
     /* Hero carousel: white cards drifting left to right across the blue, in front of the big word */
-    .hero-car { position: absolute; z-index: 3; left: calc(50% + .5px); right: 0; top: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 0 26px; overflow: hidden; -webkit-mask-image: linear-gradient(transparent 0, transparent var(--hl-top, 104px), #000 var(--hl-top, 104px)); mask-image: linear-gradient(transparent 0, transparent var(--hl-top, 104px), #000 var(--hl-top, 104px)); }
+    .hero-car { position: absolute; z-index: 3; left: calc(50% + .5px); right: calc(var(--pad) - var(--pad-base)); top: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 0 26px; overflow: hidden; -webkit-mask-image: linear-gradient(transparent 0, transparent var(--hl-top, 104px), #000 var(--hl-top, 104px)); mask-image: linear-gradient(transparent 0, transparent var(--hl-top, 104px), #000 var(--hl-top, 104px)); }
     .hc-track { display: flex; flex-direction: column; gap: 28px; animation: up var(--dur, 64s) linear infinite; }
     .hc-track.t1 { align-items: flex-end; }
     .hc-track.t2 { align-items: flex-start; --dur: 52s; animation-delay: -14s; } /* stagger by offsetting the loop, so no empty gap at the top on load */
@@ -205,7 +207,7 @@
     /* Big faint ARTOLOGIE word at the foot of the hero switched off: it clashed with the stamp */
     .hero-word, .hero-mark { display: none !important; }
     /* The round stamp, large and faint behind the hero text (as on the main sandbox, hero D) */
-    .hero-seal { position: absolute; z-index: 1; left: -9vw; bottom: -16vw; width: min(46vw, 760px); aspect-ratio: 1; color: color-mix(in srgb, var(--paper) 9%, transparent); pointer-events: none; }
+    .hero-seal { position: absolute; z-index: 1; left: calc(var(--pad) - var(--pad-base) - var(--page) * .09); bottom: calc(var(--page) * -.16); width: min(var(--page) * .46, 760px); aspect-ratio: 1; color: color-mix(in srgb, var(--paper) 9%, transparent); pointer-events: none; }
     .hero-seal svg { width: 100%; height: 100%; display: block; }
 
 
@@ -326,7 +328,7 @@
     .assure a { text-decoration: underline; text-underline-offset: 3px; }
 
     /* Wendy: blue panel, photo and story */
-    .wendy { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--pad) * 2); align-items: center; padding: clamp(64px, 8vw, 120px) calc(var(--pad) * 1.5); background: var(--blue); color: var(--white); overflow: hidden; }
+    .wendy { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--pad-base) * 2); align-items: center; padding: clamp(64px, 8vw, 120px) calc(var(--pad) + var(--pad-base) / 2); background: var(--blue); color: var(--white); overflow: hidden; }
     .wendy::after { content: ""; position: absolute; inset: 0 var(--pad); pointer-events: none; border-left: 1px solid var(--hl); border-right: 1px solid var(--hl); background: linear-gradient(var(--hl), var(--hl)) 50% 0 / 1px 100% no-repeat; --hl: color-mix(in srgb, var(--paper) 16%, transparent); }
     .w-fig { position: relative; z-index: 1; margin: 0; padding: var(--hc-pad) var(--hc-pad) calc(var(--hc-pad) - 4px); background: var(--frame); color: var(--blue); }
     .w-fig img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
@@ -341,13 +343,13 @@
     .w-links a:hover .ring { background: var(--white); color: var(--blue); transform: translateX(3px); }
 
     /* Quote band */
-    .quote { position: relative; padding: clamp(80px, 10vw, 160px) calc(var(--pad) * 1.5); border-top: 1px solid var(--line); text-align: center; }
+    .quote { position: relative; padding: clamp(80px, 10vw, 160px) calc(var(--pad) + var(--pad-base) / 2); border-top: 1px solid var(--line); text-align: center; }
     .quote::before { content: ""; position: absolute; inset: 0 var(--pad); pointer-events: none; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
     .quote blockquote { margin: 0 auto; }
     .quote blockquote p { max-width: 13ch; margin: 0 auto; text-wrap: balance; }
     .quote blockquote p { font: 400 clamp(44px, 6vw, 96px)/1.02 var(--serif); letter-spacing: -.02em; }
     /* Sign-up sits on the page grid: heading in the left column, text and form in the right */
-    .quote { text-align: left; padding-left: calc(var(--pad) * 1.5); padding-right: calc(var(--pad) * 1.5); }
+    .quote { text-align: left; padding-left: calc(var(--pad) + var(--pad-base) / 2); padding-right: calc(var(--pad) + var(--pad-base) / 2); }
     .quote::before { background: none; }
     .signup { max-width: 620px; margin: 0 auto; grid-template-columns: 1fr; grid-template-areas: "h" "p" "f"; row-gap: 22px; justify-items: center; text-align: center; }
     .su-h { grid-area: h; max-width: 14ch; }
@@ -362,8 +364,8 @@
     /* New in */
     .intro { display: grid; gap: 22px; align-content: start; }
     .intro .small { margin-top: 4px; }
-    .row-wrap { margin-right: calc(var(--pad) * -1.5); overflow: hidden; }
-    .row { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px calc(var(--pad) * 1.5) 22px 0; scrollbar-width: none; }
+    .row-wrap { margin-right: calc((var(--pad) + var(--pad-base) / 2) * -1); overflow: hidden; }
+    .row { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px calc(var(--pad) + var(--pad-base) / 2) 22px 0; scrollbar-width: none; }
     .row::-webkit-scrollbar { display: none; }
     .card { flex: 0 0 clamp(200px, 15.6vw, 236px); scroll-snap-align: start; display: grid; gap: 4px; padding: var(--hc-pad) var(--hc-pad) calc(var(--hc-pad) - 4px); background: var(--frame); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
     .card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px -18px var(--shadow); }
@@ -383,7 +385,7 @@
     /* Artists: names standing upright, hover to see their work */
     .artists { grid-template-rows: auto auto; row-gap: 36px; padding-bottom: 0; }
     .artists .right { align-self: start; padding-top: 10px; max-width: 40ch; justify-self: end; }
-    .names { grid-column: 1 / -1; position: relative; display: flex; justify-content: space-between; align-items: flex-end; height: clamp(340px, 34vw, 500px); margin: 0 calc(var(--pad) * -.6); padding-bottom: 28px; }
+    .names { grid-column: 1 / -1; position: relative; display: flex; justify-content: space-between; align-items: flex-end; height: clamp(340px, 34vw, 500px); margin: 0 calc(var(--pad-base) * -.6); padding-bottom: 28px; }
     .names a { position: relative; z-index: 2; writing-mode: vertical-rl; rotate: 180deg; font: 400 clamp(20px, 2vw, 32px)/1 var(--serif); letter-spacing: -.01em; white-space: nowrap; transition: color .15s ease; }
     .names a.has::after { display: none; } .names a.x::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-top: 10px; border-radius: 50%; background: currentColor; opacity: .5; }
     .names a:hover, .names a.on { color: var(--blue); font-style: italic; font-synthesis: style; }
@@ -402,7 +404,7 @@
     .peek span { display: block; margin-top: 8px; font-size: 12px; color: var(--slate); }
 
     /* Blue panel: kinds of work fanned across the page */
-    .kinds { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--pad) * 2); min-height: clamp(560px, 50vw, 760px); padding: clamp(48px, 5vw, 72px) calc(var(--pad) * 1.5); background: var(--blue); color: var(--white); overflow: hidden; }
+    .kinds { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--pad-base) * 2); min-height: clamp(560px, 50vw, 760px); padding: clamp(48px, 5vw, 72px) calc(var(--pad) + var(--pad-base) / 2); background: var(--blue); color: var(--white); overflow: hidden; }
     .fan { position: absolute; inset: 0; }
     .fan a { position: absolute; left: var(--x); top: var(--y); transform-origin: left bottom; rotate: var(--r); display: flex; align-items: baseline; gap: 6px; font: 400 clamp(13px, 1.15vw, 17px)/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; transition: rotate .7s var(--ease), color .2s; }
     .fan a sup { font-size: .62em; opacity: .55; letter-spacing: 0; text-transform: none; }
@@ -410,7 +412,7 @@
     .fan a:hover::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px; background: currentColor; }
     .kinds .cols { grid-column: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-content: start; font-size: 12px; line-height: 1.55; position: relative; z-index: 2; }
     .kinds .cols p + p { margin-top: 12px; }
-    .kinds .sign { position: absolute; left: calc(var(--pad) * 1.5); bottom: clamp(40px, 4.4vw, 64px); display: flex; gap: 18px; align-items: flex-start; max-width: 480px; }
+    .kinds .sign { position: absolute; left: calc(var(--pad) + var(--pad-base) / 2); bottom: clamp(40px, 4.4vw, 64px); display: flex; gap: 18px; align-items: flex-start; max-width: 480px; }
     .kinds .sign .a { flex: none; width: 30px; height: 27px; margin-top: 4px; background: currentColor; -webkit-mask: url(img/artologie-a.svg) center / contain no-repeat; mask: url(img/artologie-a.svg) center / contain no-repeat; }
     .kinds .sign p { font: 400 clamp(22px, 2.05vw, 32px)/1.18 var(--serif); }
 
@@ -458,7 +460,7 @@
     .posts a:hover .ring { background: var(--blue); color: var(--white); }
 
     /* Footer */
-    .foot { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--pad) * 2); row-gap: 70px; padding: 44px calc(var(--pad) * 1.5) 26px; background: var(--white); }
+    .foot { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--pad-base) * 2); row-gap: 70px; padding: 44px calc(var(--pad) + var(--pad-base) / 2) 26px; background: var(--white); }
     .foot .blurb { font-size: 12px; line-height: 1.5; max-width: 34ch; }
     .foot nav h3, .foot .else h3 { font: 400 12px/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--slate); margin-bottom: 22px; }
     .foot nav ul, .foot .else ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 20px; font: 400 clamp(16px, 1.3vw, 19px)/1.1 var(--serif); }
@@ -1001,6 +1003,11 @@
     })();
   </script>
   <style>
+    /* ===== Max width (admin panel test): caps the content between the outer grid lines; backgrounds stay full width ===== */
+    html[data-max="1440"] { --max-w: 1440px; }
+    html[data-max="1600"] { --max-w: 1600px; }
+    html[data-max="1720"] { --max-w: 1720px; }
+    html:is([data-max="1440"], [data-max="1600"], [data-max="1720"]) { --pad: max(var(--pad-base), (100vw - var(--max-w)) / 2); --page: min(100vw, var(--max-w) + 96px); }
     /* ===== Hover options. Default: cards lift + zoom with the hero crop marks brightening; M1 underline on the menu (data-menu on <html>). The admin panel can switch them. ===== */
     @property --cm-c { syntax: "<color>"; inherits: true; initial-value: transparent; }
     .hero-car .hc::after { transition: --cm-c .25s ease; }
@@ -1062,11 +1069,12 @@
     <label>Crop marks <select data-k="crop"><option value="">On</option><option value="off">Off</option></select></label>
     <label>Frame colour <select data-k="frame"><option value="">Cream</option><option value="white">White</option></select></label>
     <label>Card hover <select data-k="hover"><option value="">Lift + zoom + crop marks (default)</option><option value="a">A. Quiet lift</option><option value="b">B. Gallery light</option><option value="c">C. Mount widens</option><option value="d">D. Caption draw</option><option value="b d">B + D</option><option value="a d">A + D</option></select></label>
+    <label>Max width <select data-k="max"><option value="off">Off (full width)</option><option value="1440">1440px</option><option value="1600">1600px (default)</option><option value="1720">1720px</option></select></label>
     <label>Menu hover <select data-k="menu"><option value="">Old (fade)</option><option value="line">M1. Underline draw (default)</option><option value="italic">M2. Italic swap</option><option value="dim">M3. Dim the others</option><option value="dot">M4. Dot</option></select></label>
   </div>
   <script>
     (function () {
-      var root = document.documentElement, q = new URLSearchParams(location.search), keys = ['fade', 'crop', 'frame', 'hover', 'menu'];
+      var root = document.documentElement, q = new URLSearchParams(location.search), keys = ['fade', 'crop', 'frame', 'hover', 'menu', 'max'];
       keys.forEach(function (k) { if (q.get(k)) root.setAttribute('data-' + k, q.get(k)); });
       if (!q.has('admin')) return;
       var panel = document.querySelector('.adm'), open = document.querySelector('.adm-open');
