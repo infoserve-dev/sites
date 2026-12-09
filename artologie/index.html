@@ -21,6 +21,8 @@
       --logo: 1.3;
       --body: clamp(16px, 1.15vw, 18px); /* one size for all paragraph text */
       --white: #FFFFFF;  /* Blank Page */
+      --frame: #F6F5F1;  /* cream mount around artwork, from V1 */
+      --hc-pad: clamp(12px, 1.5vw, 22px); /* V1 mount thickness on the hero frames */
       --line: color-mix(in srgb, var(--blue) 18%, transparent);
       --shadow: color-mix(in srgb, var(--blue) 45%, transparent);
       --serif: 'loretta-display', 'loretta', Georgia, serif;
@@ -114,8 +116,27 @@
     .hc-track.t2 { align-items: flex-start; --dur: 52s; animation-delay: -14s; } /* stagger by offsetting the loop, so no empty gap at the top on load */
     .hero-car:hover .hc-track { animation-play-state: paused; }
     @keyframes up { to { transform: translateY(calc(-50% - 14px)); } }
-    .hc { flex: none; position: relative; width: calc(var(--wd, 90%) * var(--img, .72)); display: block; padding: 10px 10px 12px; background: var(--white); color: var(--blue); box-shadow: 0 14px 30px -16px rgba(0,0,0,.45); transition: transform .45s var(--ease); }
+    .hc { flex: none; position: relative; width: calc(var(--wd, 90%) * var(--img, .72)); display: block; padding: var(--hc-pad) var(--hc-pad) calc(var(--hc-pad) - 4px); background: var(--frame); color: var(--blue); box-shadow: 0 14px 30px -16px rgba(0,0,0,.45); transition: transform .45s var(--ease); }
     .hc:hover { transform: translateY(-6px); }
+    /* Crop marks just outside each hero frame (from V1, shorter) */
+    .hero-car .hc::after { content: ""; position: absolute; --cm-l: 8px; --cm-g: 5px; --cm-c: color-mix(in srgb, var(--paper) 55%, transparent); --o: calc(var(--cm-l) + var(--cm-g)); inset: calc(var(--o) * -1); pointer-events: none;
+      background:
+        linear-gradient(var(--cm-c), var(--cm-c)) left 0 top var(--o) / var(--cm-l) 1px no-repeat,
+        linear-gradient(var(--cm-c), var(--cm-c)) left var(--o) top 0 / 1px var(--cm-l) no-repeat,
+        linear-gradient(var(--cm-c), var(--cm-c)) right 0 top var(--o) / var(--cm-l) 1px no-repeat,
+        linear-gradient(var(--cm-c), var(--cm-c)) right var(--o) top 0 / 1px var(--cm-l) no-repeat,
+        linear-gradient(var(--cm-c), var(--cm-c)) left 0 bottom var(--o) / var(--cm-l) 1px no-repeat,
+        linear-gradient(var(--cm-c), var(--cm-c)) left var(--o) bottom 0 / 1px var(--cm-l) no-repeat,
+        linear-gradient(var(--cm-c), var(--cm-c)) right 0 bottom var(--o) / var(--cm-l) 1px no-repeat,
+        linear-gradient(var(--cm-c), var(--cm-c)) right var(--o) bottom 0 / 1px var(--cm-l) no-repeat;
+    }
+    html[data-crop="off"] .hero-car .hc::after { display: none; }
+    html[data-frame="white"] { --frame: var(--white); }
+    /* Test option (admin panel): fade the hero reel in at the top and/or out at the bottom */
+    .hero-car { --f-top: var(--hl-top, 104px); }
+    html[data-fade="top"] .hero-car { -webkit-mask-image: linear-gradient(transparent 0, transparent var(--f-top), #000 calc(var(--f-top) + 14%)); mask-image: linear-gradient(transparent 0, transparent var(--f-top), #000 calc(var(--f-top) + 14%)); }
+    html[data-fade="bottom"] .hero-car { -webkit-mask-image: linear-gradient(transparent 0, transparent var(--f-top), #000 var(--f-top), #000 86%, transparent); mask-image: linear-gradient(transparent 0, transparent var(--f-top), #000 var(--f-top), #000 86%, transparent); }
+    html[data-fade="both"] .hero-car { -webkit-mask-image: linear-gradient(transparent 0, transparent var(--f-top), #000 calc(var(--f-top) + 14%), #000 86%, transparent); mask-image: linear-gradient(transparent 0, transparent var(--f-top), #000 calc(var(--f-top) + 14%), #000 86%, transparent); }
     .hc .meta { position: absolute; z-index: 2; left: 18px; top: 18px; }
     .hc .chip { padding: 4px 8px 3px; font-size: 12px; letter-spacing: .07em; }
     .hc .meta { display: none; } /* category tags switched off */
@@ -171,7 +192,7 @@
     .on-blue :is(.ncard, .nfeat, .posts a, .vcard, figure) { color: var(--blue); --slate: color-mix(in srgb, var(--blue) 86%, var(--paper)); --line: color-mix(in srgb, var(--blue) 18%, transparent); }
     .on-blue :is(.k-all, .row-ctrl button):hover .ring { background: var(--white); color: var(--blue); }
     .on-blue .assure a { color: var(--white); }
-    .on-blue .about figure, .about.on-blue figure { background: var(--white); padding: 12px 12px 16px; }
+    .on-blue .about figure, .about.on-blue figure { background: var(--frame); padding: 12px 12px 16px; }
     .wendy.wendy { background: var(--paper); color: var(--blue); border-top: 1px solid var(--line); }
     .wendy::after { --hl: var(--line); }
     .wendy .w-chip { background: var(--blue); color: var(--white); }
@@ -257,7 +278,7 @@
     .k-all { display: inline-flex; align-items: center; gap: 12px; font: 400 clamp(19px, 1.4vw, 22px)/1 var(--serif); }
     .k-all:hover .ring { background: var(--blue); color: var(--white); transform: translateX(3px); }
     .k-grid { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-    .ktile { display: grid; grid-template-rows: auto auto auto 1fr; height: 100%; padding: 12px 12px 18px; background: var(--white); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+    .ktile { display: grid; grid-template-rows: auto auto auto 1fr; height: 100%; padding: 12px 12px 18px; background: var(--frame); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
     .ktile:hover { transform: translateY(-6px); box-shadow: 0 18px 36px -18px var(--shadow); }
     .k-art { display: block; aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: 16px; background: var(--paper); }
     .k-art img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
@@ -272,7 +293,7 @@
     /* New in: one featured work, four more, and a reassurance strip */
     .newin { row-gap: clamp(40px, 4vw, 64px); }
     .n-grid { grid-column: 1 / -1; display: grid; grid-template-columns: 1.5fr 1fr 1fr; grid-template-rows: auto auto; gap: 22px; }
-    .nfeat { grid-row: 1 / 3; display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; background: var(--white); padding: 14px; transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+    .nfeat { grid-row: 1 / 3; display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; background: var(--frame); padding: 14px; transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
     .nfeat .n-art { aspect-ratio: auto; height: 100%; min-height: 420px; }
     .nf-body { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 18px 10px 8px 28px; }
     .nf-body .chip { align-self: flex-start; margin-bottom: auto; }
@@ -287,7 +308,7 @@
     .nfeat.nfeat .nf-t { font-size: clamp(26px, 2.1vw, 34px); }
     .nfeat.nfeat .nf-pr { margin-top: 10px; }
     .nfeat.nfeat .nf-go { margin-top: 14px; padding-top: 14px; }
-    .ncard { display: grid; grid-template-rows: auto auto auto 1fr; padding: 12px 12px 16px; background: var(--white); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+    .ncard { display: grid; grid-template-rows: auto auto auto 1fr; padding: 12px 12px 16px; background: var(--frame); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
     .n-art { display: grid; place-items: center; aspect-ratio: 5 / 4; padding: 12px; margin-bottom: 14px; background: var(--paper); overflow: hidden; }
     .n-art img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 10px 18px -10px rgba(0,0,0,.35); transition: transform 1s var(--ease); }
     .nfeat .n-art img { max-height: 520px; }
@@ -305,7 +326,7 @@
     /* Wendy: blue panel, photo and story */
     .wendy { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--pad) * 2); align-items: center; padding: clamp(64px, 8vw, 120px) calc(var(--pad) * 1.5); background: var(--blue); color: var(--white); overflow: hidden; }
     .wendy::after { content: ""; position: absolute; inset: 0 var(--pad); pointer-events: none; border-left: 1px solid var(--hl); border-right: 1px solid var(--hl); background: linear-gradient(var(--hl), var(--hl)) 50% 0 / 1px 100% no-repeat; --hl: color-mix(in srgb, var(--paper) 16%, transparent); }
-    .w-fig { position: relative; z-index: 1; margin: 0; padding: 12px 12px 16px; background: var(--white); color: var(--blue); }
+    .w-fig { position: relative; z-index: 1; margin: 0; padding: 12px 12px 16px; background: var(--frame); color: var(--blue); }
     .w-fig img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
     .w-fig figcaption { margin-top: 12px; font-size: 13px; color: var(--slate); }
     .w-copy { position: relative; z-index: 1; display: grid; gap: 28px; align-content: center; justify-items: start; max-width: 560px; }
@@ -342,7 +363,7 @@
     .row-wrap { margin-right: calc(var(--pad) * -1.5); overflow: hidden; }
     .row { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px calc(var(--pad) * 1.5) 22px 0; scrollbar-width: none; }
     .row::-webkit-scrollbar { display: none; }
-    .card { flex: 0 0 clamp(200px, 15.6vw, 236px); scroll-snap-align: start; display: grid; gap: 4px; padding: 12px 12px 16px; background: var(--white); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+    .card { flex: 0 0 clamp(200px, 15.6vw, 236px); scroll-snap-align: start; display: grid; gap: 4px; padding: 12px 12px 16px; background: var(--frame); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
     .card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px -18px var(--shadow); }
     .card .meta { display: flex; justify-content: space-between; align-items: center; height: 16px; margin-bottom: 8px; }
     .card .meta span:last-child { font-size: 12px; color: var(--slate); letter-spacing: .04em; }
@@ -405,7 +426,10 @@
     /* Visit */
     .visit .left { display: grid; gap: 26px; align-content: start; }
     .visit .left .small { max-width: 48ch; font-size: var(--body); }
-    .visit .cards { display: grid; gap: 14px; align-content: start; }
+    .visit .cards { display: flex; flex-direction: column; gap: 14px; }
+    .visit .left .vcard { margin-top: 8px; } /* hours sit under the facts so both columns carry similar weight */
+    .visit .cards .vcard:first-child { flex: 1; display: flex; flex-direction: column; }
+    .visit .cards .vcard:first-child .v-map { flex: 1; height: auto; min-height: 220px; }
     .vcard { background: var(--white); padding: 14px 16px 18px; }
     .vcard .meta { display: flex; justify-content: space-between; margin-bottom: 14px; }
     .vcard .meta span:last-child { font-size: 12px; color: var(--slate); letter-spacing: .04em; }
@@ -474,6 +498,7 @@
     .sp p { margin: 0; color: #6A6A75; font-size: 12px; }
 
     @media (max-width: 900px) {
+      .hero-car { --f-top: 0px; }
       .nav { display: none; }
       .top .open { display: none; }
       .hero::after { background: linear-gradient(var(--hl), var(--hl)) 0 var(--hl-top, 104px) / 100% 1px no-repeat; }
@@ -661,8 +686,6 @@
         <h2 class="h-big" id="h-visit">Visit No.&nbsp;18.</h2>
         <p class="lead indent just" style="max-width: 26ch">The best way to see the work is in the room. Paint has a surface, glazes catch the light, silver has weight.</p>
         <ul class="v-facts"><li><b>Parking</b>Broad Street car park is a two-minute walk. One hour&rsquo;s parking on the street outside.</li><li><b>Dogs welcome</b>We&rsquo;re dog friendly, with country walks nearby.</li><li><b>Travelling?</b>Call or email before you set off. We&rsquo;re happy to arrange a visit outside opening hours.</li></ul>
-      </div>
-      <div class="cards rv">
         <div class="vcard"><div class="meta"><span class="chip">Hours</span><span data-today-label></span></div>
           <table class="hours" aria-label="Opening hours"><tbody>
             <tr data-days="1"><th>Monday</th><td>By appointment</td></tr>
@@ -672,6 +695,8 @@
             <tr data-days="0"><th>Sunday</th><td>Closed</td></tr>
           </tbody></table>
         </div>
+      </div>
+      <div class="cards rv">
         <div class="vcard"><div class="meta"><span class="chip">Find us</span><span>Opens in Google Maps</span></div>
           <iframe class="v-map" title="Map of Artologie on Cuckfield High Street" src="https://www.google.com/maps?q=Artologie,+High+St,+Cuckfield,+RH17+5JU&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           <a class="go" href="https://www.google.com/maps/search/?api=1&amp;query=Artologie+High+St+Cuckfield+RH17+5JU" target="_blank" rel="noopener"><span class="big">No.&nbsp;18 High Street,<br>Cuckfield, West Sussex<br>RH17 5JU.</span><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
@@ -971,6 +996,42 @@
         peek.dataset.mouse = '1'; peek.style.setProperty('--mx', x + 'px'); peek.style.setProperty('--my', y + 'px');
       });
       box.addEventListener('mouseleave', function () { names.forEach(function (n) { n.classList.remove('on'); }); peek.classList.remove('on'); });
+    })();
+  </script>
+  <!-- Admin test panel: only shown with ?admin=1 in the URL. Choices are written to the URL so a link can be shared. -->
+  <style>
+    .adm { position: fixed; left: 16px; bottom: 16px; z-index: 90; width: 250px; padding: 14px 16px 16px; background: #fff; color: #1D1C24; border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,.25); font: 400 13px/1.4 system-ui, sans-serif; display: grid; gap: 12px; }
+    .adm[hidden] { display: none; }
+    .adm h2 { display: flex; justify-content: space-between; align-items: center; font: 600 13px/1 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+    .adm h2 button { border: 0; background: none; font: 400 18px/1 system-ui; cursor: pointer; color: inherit; padding: 0 2px; }
+    .adm label { display: grid; gap: 5px; font-weight: 500; }
+    .adm select { height: 32px; padding: 0 8px; border: 1px solid #D5D5DC; border-radius: 8px; font: inherit; font-weight: 400; background: #fff; color: inherit; }
+    .adm-open { position: fixed; left: 16px; bottom: 16px; z-index: 90; height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: #1D1C24; color: #fff; font: 500 13px system-ui, sans-serif; cursor: pointer; }
+    .adm-open[hidden] { display: none; }
+  </style>
+  <button class="adm-open" type="button" hidden>Admin</button>
+  <div class="adm" role="region" aria-label="Admin test options" hidden>
+    <h2>Admin <button type="button" aria-label="Close admin panel">&times;</button></h2>
+    <label>Hero gradient <select data-k="fade"><option value="">None</option><option value="top">Top</option><option value="bottom">Bottom</option><option value="both">Top and bottom</option></select></label>
+    <label>Crop marks <select data-k="crop"><option value="">On</option><option value="off">Off</option></select></label>
+    <label>Frame colour <select data-k="frame"><option value="">Cream</option><option value="white">White</option></select></label>
+  </div>
+  <script>
+    (function () {
+      var root = document.documentElement, q = new URLSearchParams(location.search), keys = ['fade', 'crop', 'frame'];
+      keys.forEach(function (k) { if (q.get(k)) root.setAttribute('data-' + k, q.get(k)); });
+      if (!q.has('admin')) return;
+      var panel = document.querySelector('.adm'), open = document.querySelector('.adm-open');
+      panel.hidden = false;
+      panel.querySelectorAll('select').forEach(function (sel) {
+        var k = sel.getAttribute('data-k'); sel.value = q.get(k) || '';
+        sel.addEventListener('change', function () {
+          if (sel.value) { root.setAttribute('data-' + k, sel.value); q.set(k, sel.value); } else { root.removeAttribute('data-' + k); q.delete(k); }
+          history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+        });
+      });
+      panel.querySelector('h2 button').addEventListener('click', function () { panel.hidden = true; open.hidden = false; });
+      open.addEventListener('click', function () { panel.hidden = false; open.hidden = true; });
     })();
   </script>
 </body>
