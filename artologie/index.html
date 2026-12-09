@@ -118,7 +118,7 @@
     @keyframes up { to { transform: translateY(calc(-50% - 14px)); } }
     .hc { flex: none; position: relative; width: calc(var(--wd, 90%) * var(--img, .72)); display: block; padding: var(--hc-pad) var(--hc-pad) calc(var(--hc-pad) - 4px); background: var(--frame); color: var(--blue); box-shadow: 0 14px 30px -16px rgba(0,0,0,.45); transition: transform .45s var(--ease); }
     .hc:hover { transform: translateY(-6px); }
-    .hero-copy h1 em { font-style: italic; font-synthesis: style; } /* accent word in the strapline */
+    .hero-copy h1 em { font-style: italic; font-synthesis: style; color: #CFCBEA; } /* accent word in the strapline: italic, soft lavender */
     /* Crop marks just outside each hero frame (from V1, shorter) */
     .hero-car .hc::after { content: ""; position: absolute; --cm-l: 6px; --cm-g: 4px; --cm-c: color-mix(in srgb, var(--paper) 16%, transparent); /* same colour as the hero grid lines */ --o: calc(var(--cm-l) + var(--cm-g)); inset: calc(var(--o) * -1); pointer-events: none;
       background:
@@ -999,6 +999,47 @@
       box.addEventListener('mouseleave', function () { names.forEach(function (n) { n.classList.remove('on'); }); peek.classList.remove('on'); });
     })();
   </script>
+  <style>
+    /* ===== Hover options (admin panel test). No data-hover = the current hover. ===== */
+    @media (hover: hover) and (pointer: fine) {
+      /* Shared by every option: no picture zoom, so the artwork is never cropped; quick, consistent timing */
+      html[data-hover] :is(.hc, .ktile, .nfeat, .ncard, .card, .posts a) { transition: transform .2s var(--ease), box-shadow .25s var(--ease); }
+      html[data-hover] :is(.hc .art, .k-art, .n-art, .about figure) img { transition: transform .25s var(--ease), filter .25s ease; }
+      html[data-hover] :is(.hc, .ktile, .nfeat, .ncard, .card, .posts a):hover { transform: none; }
+      html[data-hover] :is(.hc, .ktile, .nfeat, .ncard, .about figure):hover img { transform: none; }
+
+      /* A. Quiet lift: 3px rise, slightly deeper shadow */
+      html[data-hover~="a"] :is(.hc, .ktile, .nfeat, .ncard, .card, .posts a):hover { transform: translateY(-3px); box-shadow: 0 16px 30px -18px var(--shadow); }
+
+      /* B. Gallery light: nothing moves; the shadow deepens, the picture brightens a touch, hero crop marks darken */
+      html[data-hover~="b"] :is(.hc, .ktile, .nfeat, .ncard, .card, .posts a):hover { box-shadow: 0 24px 44px -20px rgba(0,0,0,.5); }
+      html[data-hover~="b"] :is(.hc, .ktile, .nfeat, .ncard, .about figure):hover img { filter: brightness(1.06); }
+      html[data-hover~="b"] .hero-car .hc:hover::after { --cm-c: color-mix(in srgb, var(--paper) 70%, transparent); }
+
+      /* C. Mount widens: the picture steps back inside its frame, so the cream mount looks deeper */
+      html[data-hover~="c"] :is(.hc, .ktile, .nfeat, .ncard, .about figure):hover img { transform: scale(.95); }
+
+      /* D. Caption draw: a line draws under the title, left to right */
+      html[data-hover~="d"] :is(.hc .t, .n-t, .nf-t, .card .t) { justify-self: start; width: fit-content; max-width: 100%; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 2px; transition: background-size .25s var(--ease); }
+      html[data-hover~="d"] :is(.hc, .nfeat, .ncard, .card):hover :is(.t, .n-t, .nf-t) { background-size: 100% 1px; }
+
+      /* Menu options (data-menu) */
+      html[data-menu] :is(.nav a, .top .bag) { opacity: .82; transition: opacity .2s ease, background-size .2s var(--ease); }
+      /* M1. Underline draws from the left */
+      html[data-menu="line"] :is(.nav a, .top .bag) { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 3px; }
+      html[data-menu="line"] :is(.nav a, .top .bag):hover { opacity: 1; background-size: 100% 1px; }
+      /* M2. Italic swap */
+      html[data-menu="italic"] :is(.nav a, .top .bag):hover { opacity: 1; font-style: italic; font-synthesis: style; }
+      /* M3. Dim the others */
+      html[data-menu="dim"] .nav:hover a { opacity: .4; }
+      html[data-menu="dim"] .nav a:hover, html[data-menu="dim"] .top .bag:hover { opacity: 1; }
+      /* M4. Dot: a small dot appears under the word, like a gallery 'sold' dot */
+      html[data-menu="dot"] :is(.nav a, .top .bag) { position: relative; }
+      html[data-menu="dot"] :is(.nav a, .top .bag)::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; opacity: 0; scale: .4; transition: opacity .15s ease, scale .2s var(--ease); }
+      html[data-menu="dot"] :is(.nav a, .top .bag):hover { opacity: 1; }
+      html[data-menu="dot"] :is(.nav a, .top .bag):hover::after { opacity: 1; scale: 1; }
+    }
+  </style>
   <!-- Admin test panel: only shown with ?admin=1 in the URL. Choices are written to the URL so a link can be shared. -->
   <style>
     .adm { position: fixed; left: 16px; bottom: 16px; z-index: 90; width: 250px; padding: 14px 16px 16px; background: #fff; color: #1D1C24; border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,.25); font: 400 13px/1.4 system-ui, sans-serif; display: grid; gap: 12px; }
@@ -1016,10 +1057,12 @@
     <label>Hero gradient <select data-k="fade"><option value="">None</option><option value="top">Top</option><option value="bottom">Bottom</option><option value="both">Top and bottom</option></select></label>
     <label>Crop marks <select data-k="crop"><option value="">On</option><option value="off">Off</option></select></label>
     <label>Frame colour <select data-k="frame"><option value="">Cream</option><option value="white">White</option></select></label>
+    <label>Card hover <select data-k="hover"><option value="">Current (lift + zoom)</option><option value="a">A. Quiet lift</option><option value="b">B. Gallery light</option><option value="c">C. Mount widens</option><option value="d">D. Caption draw</option><option value="b d">B + D</option><option value="a d">A + D</option></select></label>
+    <label>Menu hover <select data-k="menu"><option value="">Current (fade)</option><option value="line">M1. Underline draw</option><option value="italic">M2. Italic swap</option><option value="dim">M3. Dim the others</option><option value="dot">M4. Dot</option></select></label>
   </div>
   <script>
     (function () {
-      var root = document.documentElement, q = new URLSearchParams(location.search), keys = ['fade', 'crop', 'frame'];
+      var root = document.documentElement, q = new URLSearchParams(location.search), keys = ['fade', 'crop', 'frame', 'hover', 'menu'];
       keys.forEach(function (k) { if (q.get(k)) root.setAttribute('data-' + k, q.get(k)); });
       if (!q.has('admin')) return;
       var panel = document.querySelector('.adm'), open = document.querySelector('.adm-open');
