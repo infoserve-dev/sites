@@ -1003,6 +1003,12 @@
     })();
   </script>
   <style>
+    /* ===== Texture (admin panel test): the hero's paper grain across the light sections too ===== */
+    html[data-tex="all"] { --tex-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='5' seed='11' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23fff' surfaceScale='2.4'%3E%3CfeDistantLight azimuth='225' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"); }
+    html[data-tex="all"] body { position: relative; }
+    html[data-tex="all"] body::before, html[data-tex="all"] .foot::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--tex-img); background-size: 420px; opacity: .35; mix-blend-mode: multiply; }
+    html[data-tex="all"] .wendy.wendy { background: transparent; }
+    html[data-tex="all"] .foot { position: relative; isolation: isolate; }
     /* ===== Max width: caps the content between the outer grid lines on very wide screens; backgrounds stay full width. Default 2200px (full width on normal screens); the admin panel can switch it. ===== */
     html[data-max="1440"] { --max-w: 1440px; }
     html[data-max="1600"] { --max-w: 1600px; }
@@ -1071,12 +1077,13 @@
     <label>Crop marks <select data-k="crop"><option value="">On</option><option value="off">Off</option></select></label>
     <label>Frame colour <select data-k="frame"><option value="">Cream</option><option value="white">White</option></select></label>
     <label>Card hover <select data-k="hover"><option value="">Lift + zoom + crop marks (default)</option><option value="a">A. Quiet lift</option><option value="b">B. Gallery light</option><option value="c">C. Mount widens</option><option value="d">D. Caption draw</option><option value="b d">B + D</option><option value="a d">A + D</option></select></label>
+    <label>Texture <select data-k="tex"><option value="">Hero and blue panels (default)</option><option value="all">Whole site</option></select></label>
     <label>Max width <select data-k="max"><option value="off">Off (full width)</option><option value="1440">1440px</option><option value="1600">1600px</option><option value="1720">1720px</option><option value="2200">2200px (default)</option><option value="2600">2600px</option></select></label>
     <label>Menu hover <select data-k="menu"><option value="">Old (fade)</option><option value="line">M1. Underline draw (default)</option><option value="italic">M2. Italic swap</option><option value="dim">M3. Dim the others</option><option value="dot">M4. Dot</option></select></label>
   </div>
   <script>
     (function () {
-      var root = document.documentElement, q = new URLSearchParams(location.search), keys = ['fade', 'crop', 'frame', 'hover', 'menu', 'max'];
+      var root = document.documentElement, q = new URLSearchParams(location.search), keys = ['fade', 'crop', 'frame', 'hover', 'menu', 'max', 'tex'];
       keys.forEach(function (k) { if (q.get(k)) root.setAttribute('data-' + k, q.get(k)); });
       if (!q.has('admin')) return;
       var panel = document.querySelector('.adm'), open = document.querySelector('.adm-open');
